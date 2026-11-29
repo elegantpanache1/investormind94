@@ -1825,9 +1825,9 @@ function switchHmap(which) {
 
 <!-- ══ SCREENER ══ -->
 <section class="section" id="screener" style="background:var(--bg);padding-top:48px;padding-bottom:48px">
-  <div class="section-eyebrow">Stock Screener</div>
-  <h2 class="section-title">Screen stocks, crypto & forex by <em>fundamentals & technicals</em></h2>
-  <p class="section-sub">Filter Pakistan (PSX), US, and global stocks — plus crypto and forex — by P/E, RSI, moving averages, volume and more.</p>
+  <div class="section-eyebrow">Asset Screener</div>
+  <h2 class="section-title">Screen any asset by <em>fundamentals & technicals</em></h2>
+  <p class="section-sub">Filter US, global & PSX stocks — plus crypto, forex and commodities — by P/E, RSI, moving averages, volume and more. Use the 🔍 search inside each tab to find any ticker instantly.</p>
 
   <!-- Screener tabs -->
   <div style="display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:0;overflow-x:auto" id="scr-tabs">
@@ -1835,6 +1835,7 @@ function switchHmap(which) {
     <button onclick="switchScr('global')" id="stab-global" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">🌍 GLOBAL</button>
     <button onclick="switchScr('crypto')" id="stab-crypto" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">₿ CRYPTO</button>
     <button onclick="switchScr('forex')"  id="stab-forex"  style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">💱 FOREX</button>
+    <button onclick="switchScr('comm')"   id="stab-comm"   style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">🏅 COMMODITIES</button>
     <button onclick="switchScr('psx')"    id="stab-psx"    style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">🇵🇰 PSX</button>
   </div>
 
@@ -1879,11 +1880,62 @@ function switchHmap(which) {
       </script>
     </div>
   </div>
+
+  <div id="scr-comm" style="display:none">
+    <div class="tradingview-widget-container" style="height:600px">
+      <div class="tradingview-widget-container__widget" style="height:600px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+      {
+        "width": "100%",
+        "height": 600,
+        "symbolsGroups": [
+          {
+            "name": "Metals",
+            "symbols": [
+              {"name":"TVC:GOLD","displayName":"Gold"},
+              {"name":"TVC:SILVER","displayName":"Silver"},
+              {"name":"TVC:PLATINUM","displayName":"Platinum"},
+              {"name":"TVC:PALLADIUM","displayName":"Palladium"},
+              {"name":"COMEX:HG1!","displayName":"Copper"},
+              {"name":"COMEX:ALI1!","displayName":"Aluminium"}
+            ]
+          },
+          {
+            "name": "Energy",
+            "symbols": [
+              {"name":"TVC:USOIL","displayName":"Crude Oil (WTI)"},
+              {"name":"TVC:UKOIL","displayName":"Crude Oil (Brent)"},
+              {"name":"NYMEX:NG1!","displayName":"Natural Gas"},
+              {"name":"NYMEX:RB1!","displayName":"Gasoline"},
+              {"name":"NYMEX:HO1!","displayName":"Heating Oil"}
+            ]
+          },
+          {
+            "name": "Agriculture",
+            "symbols": [
+              {"name":"CBOT:ZW1!","displayName":"Wheat"},
+              {"name":"CBOT:ZC1!","displayName":"Corn"},
+              {"name":"CBOT:ZS1!","displayName":"Soybeans"},
+              {"name":"CBOT:ZO1!","displayName":"Oats"},
+              {"name":"NYMEX:CC1!","displayName":"Cocoa"},
+              {"name":"NYMEX:KC1!","displayName":"Coffee"},
+              {"name":"NYMEX:SB1!","displayName":"Sugar"},
+              {"name":"NYMEX:CT1!","displayName":"Cotton"}
+            ]
+          }
+        ],
+        "colorTheme": "dark",
+        "isTransparent": true,
+        "locale": "en"
+      }
+      </script>
+    </div>
+  </div>
 </section>
 
 <script>
 function switchScr(which) {
-  ['psx','us','global','crypto','forex'].forEach(id => {
+  ['psx','us','global','crypto','forex','comm'].forEach(id => {
     const panel = document.getElementById('scr-'+id);
     const tab = document.getElementById('stab-'+id);
     if (panel) panel.style.display = id === which ? (id === 'psx' ? 'flex' : 'block') : 'none';
