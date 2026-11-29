@@ -1865,44 +1865,18 @@ function switchHmap(which) {
     <button onclick="switchScr('forex')"  id="stab-forex"  style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">💱 FOREX</button>
   </div>
 
-  <div id="scr-psx" style="height:600px">
-    <div class="tradingview-widget-container" style="height:600px">
-      <div class="tradingview-widget-container__widget" style="height:600px"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
-      {
-        "width": "100%",
-        "height": "600",
-        "symbolsGroups": [
-          {"name":"KSE-100 Blue Chips","symbols":[
-            {"name":"PSX:ENGRO","displayName":"Engro Corp"},
-            {"name":"PSX:LUCK","displayName":"Lucky Cement"},
-            {"name":"PSX:HBL","displayName":"Habib Bank"},
-            {"name":"PSX:MCB","displayName":"MCB Bank"},
-            {"name":"PSX:UBL","displayName":"United Bank"},
-            {"name":"PSX:OGDC","displayName":"OGDC"},
-            {"name":"PSX:PPL","displayName":"Pakistan Petroleum"},
-            {"name":"PSX:PSO","displayName":"Pakistan State Oil"},
-            {"name":"PSX:FFC","displayName":"Fauji Fertilizer"},
-            {"name":"PSX:HUBC","displayName":"Hub Power"},
-            {"name":"PSX:MEBL","displayName":"Meezan Bank"},
-            {"name":"PSX:TRG","displayName":"TRG Pakistan"},
-            {"name":"PSX:BAFL","displayName":"Bank Alfalah"},
-            {"name":"PSX:EFERT","displayName":"Engro Fertilizers"},
-            {"name":"PSX:NESTLE","displayName":"Nestlé Pakistan"},
-            {"name":"PSX:MARI","displayName":"Mari Petroleum"},
-            {"name":"PSX:BAHL","displayName":"Bank AL Habib"},
-            {"name":"PSX:ATRL","displayName":"Attock Refinery"},
-            {"name":"PSX:FCCL","displayName":"Fauji Cement"},
-            {"name":"PSX:MLCF","displayName":"Maple Leaf Cement"}
-          ]}
-        ],
-        "showSymbolLogo": true,
-        "isTransparent": true,
-        "colorTheme": "dark",
-        "locale": "en"
-      }
-      </script>
+  <div id="scr-psx" style="height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg2);border-radius:6px;border:1px solid var(--rule2)">
+    <div style="font-size:32px">🇵🇰</div>
+    <div style="font-size:15px;font-weight:700;color:var(--fg)">PSX / KSE-100 Stocks</div>
+    <div style="font-size:13px;color:var(--muted);text-align:center;max-width:400px;line-height:1.6">
+      TradingView does not support individual PSX stock data on free embeds.<br>
+      Use the <strong style="color:var(--gold)">search box above</strong> to look up PSX stocks by ticker,<br>or visit the full screener directly:
     </div>
+    <a href="https://www.tradingview.com/screener/?market=pakistan" target="_blank"
+      style="padding:10px 24px;background:var(--gold);color:#0a0804;font-weight:700;font-size:13px;border-radius:4px;text-decoration:none;letter-spacing:.04em">
+      Open PSX Screener on TradingView ↗
+    </a>
+    <div style="margin-top:8px;font-size:12px;color:var(--muted)">KSE-100 Index live chart is available in the <strong style="color:var(--gold2)">Market Snapshot</strong> section above</div>
   </div>
 
   <div id="scr-us" style="height:600px;display:none">
