@@ -1868,8 +1868,39 @@ function switchHmap(which) {
   <div id="scr-psx" style="height:600px">
     <div class="tradingview-widget-container" style="height:600px">
       <div class="tradingview-widget-container__widget" style="height:600px"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
-      {"width":"100%","height":"600","defaultColumn":"overview","defaultScreen":"general","market":"pakistan","showToolbar":true,"colorTheme":"dark","locale":"en","isTransparent":true}
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+      {
+        "width": "100%",
+        "height": "600",
+        "symbolsGroups": [
+          {"name":"KSE-100 Blue Chips","symbols":[
+            {"name":"PSX:ENGRO","displayName":"Engro Corp"},
+            {"name":"PSX:LUCK","displayName":"Lucky Cement"},
+            {"name":"PSX:HBL","displayName":"Habib Bank"},
+            {"name":"PSX:MCB","displayName":"MCB Bank"},
+            {"name":"PSX:UBL","displayName":"United Bank"},
+            {"name":"PSX:OGDC","displayName":"OGDC"},
+            {"name":"PSX:PPL","displayName":"Pakistan Petroleum"},
+            {"name":"PSX:PSO","displayName":"Pakistan State Oil"},
+            {"name":"PSX:FFC","displayName":"Fauji Fertilizer"},
+            {"name":"PSX:HUBC","displayName":"Hub Power"},
+            {"name":"PSX:MEBL","displayName":"Meezan Bank"},
+            {"name":"PSX:TRG","displayName":"TRG Pakistan"},
+            {"name":"PSX:BAFL","displayName":"Bank Alfalah"},
+            {"name":"PSX:EFERT","displayName":"Engro Fertilizers"},
+            {"name":"PSX:NESTLE","displayName":"Nestlé Pakistan"},
+            {"name":"PSX:MARI","displayName":"Mari Petroleum"},
+            {"name":"PSX:BAHL","displayName":"Bank AL Habib"},
+            {"name":"PSX:ATRL","displayName":"Attock Refinery"},
+            {"name":"PSX:FCCL","displayName":"Fauji Cement"},
+            {"name":"PSX:MLCF","displayName":"Maple Leaf Cement"}
+          ]}
+        ],
+        "showSymbolLogo": true,
+        "isTransparent": true,
+        "colorTheme": "dark",
+        "locale": "en"
+      }
       </script>
     </div>
   </div>
