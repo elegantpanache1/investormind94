@@ -1829,15 +1829,31 @@ function switchHmap(which) {
   <h2 class="section-title">Screen stocks, crypto & forex by <em>fundamentals & technicals</em></h2>
   <p class="section-sub">Filter Pakistan (PSX), US, and global stocks — plus crypto and forex — by P/E, RSI, moving averages, volume and more.</p>
 
-  <!-- Screener search -->
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-    <div style="position:relative;flex:1;max-width:400px">
+  <!-- Live Search Lookup -->
+  <div style="margin-bottom:24px">
+    <div style="position:relative;max-width:480px;margin-bottom:12px">
       <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none">🔍</span>
-      <input id="scr-search" type="text" placeholder="Search ticker or company name…" oninput="scrSearch(this.value)"
-        style="width:100%;padding:9px 12px 9px 36px;background:var(--bg2);border:1px solid var(--rule2);border-radius:4px;color:var(--fg);font-family:'Space Grotesk',sans-serif;font-size:13px;outline:none"
+      <input id="scr-search" type="text" placeholder="Search PSX, US stocks, crypto by name or ticker…" oninput="scrSearch(this.value)"
+        style="width:100%;padding:10px 12px 10px 36px;background:var(--bg2);border:1px solid var(--rule2);border-radius:4px;color:var(--fg);font-family:'Space Grotesk',sans-serif;font-size:13px;outline:none"
         onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--rule2)'">
     </div>
-    <div id="scr-search-hint" style="font-size:11px;color:var(--muted);display:none">Press Enter to search on TradingView</div>
+    <!-- Results table -->
+    <div id="scr-results" style="display:none;background:var(--bg2);border:1px solid var(--rule2);border-radius:6px;overflow:hidden;max-height:360px;overflow-y:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="border-bottom:1px solid var(--rule2)">
+            <th style="padding:10px 14px;text-align:left;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.06em;white-space:nowrap">TICKER</th>
+            <th style="padding:10px 14px;text-align:left;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.06em">NAME</th>
+            <th style="padding:10px 14px;text-align:left;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.06em">MARKET</th>
+            <th style="padding:10px 14px;text-align:right;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.06em">PRICE</th>
+            <th style="padding:10px 14px;text-align:right;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.06em">24H CHG</th>
+          </tr>
+        </thead>
+        <tbody id="scr-tbody"></tbody>
+      </table>
+      <div id="scr-no-results" style="display:none;padding:20px;text-align:center;color:var(--muted);font-size:13px">No results found</div>
+    </div>
+    <div id="scr-loading" style="display:none;padding:12px 0;color:var(--muted);font-size:12px">Loading prices…</div>
   </div>
 
   <!-- Screener tabs -->
@@ -1908,19 +1924,111 @@ function switchScr(which) {
   });
 }
 
+/* ── Screener live search ── */
+const SCR_ASSETS = [
+  /* PSX */
+  {t:'ENGRO',  n:'Engro Corporation',       m:'PSX', cg:null, yf:'ENGRO.KA'},
+  {t:'LUCK',   n:'Lucky Cement',            m:'PSX', cg:null, yf:'LUCK.KA'},
+  {t:'HBL',    n:'Habib Bank',              m:'PSX', cg:null, yf:'HBL.KA'},
+  {t:'MCB',    n:'MCB Bank',                m:'PSX', cg:null, yf:'MCB.KA'},
+  {t:'UBL',    n:'United Bank',             m:'PSX', cg:null, yf:'UBL.KA'},
+  {t:'OGDC',   n:'Oil & Gas Dev Co',        m:'PSX', cg:null, yf:'OGDC.KA'},
+  {t:'PPL',    n:'Pakistan Petroleum',      m:'PSX', cg:null, yf:'PPL.KA'},
+  {t:'PSO',    n:'Pakistan State Oil',      m:'PSX', cg:null, yf:'PSO.KA'},
+  {t:'FFC',    n:'Fauji Fertilizer',        m:'PSX', cg:null, yf:'FFC.KA'},
+  {t:'HUBC',   n:'Hub Power Company',       m:'PSX', cg:null, yf:'HUBC.KA'},
+  {t:'MEBL',   n:'Meezan Bank',             m:'PSX', cg:null, yf:'MEBL.KA'},
+  {t:'TRG',    n:'TRG Pakistan',            m:'PSX', cg:null, yf:'TRG.KA'},
+  {t:'BAFL',   n:'Bank Alfalah',            m:'PSX', cg:null, yf:'BAFL.KA'},
+  {t:'EFERT',  n:'Engro Fertilizers',       m:'PSX', cg:null, yf:'EFERT.KA'},
+  {t:'NESTLE', n:'Nestlé Pakistan',         m:'PSX', cg:null, yf:'NESTLE.KA'},
+  /* US */
+  {t:'AAPL',   n:'Apple Inc',               m:'US',  cg:null, yf:'AAPL'},
+  {t:'MSFT',   n:'Microsoft',               m:'US',  cg:null, yf:'MSFT'},
+  {t:'GOOGL',  n:'Alphabet',                m:'US',  cg:null, yf:'GOOGL'},
+  {t:'AMZN',   n:'Amazon',                  m:'US',  cg:null, yf:'AMZN'},
+  {t:'NVDA',   n:'NVIDIA',                  m:'US',  cg:null, yf:'NVDA'},
+  {t:'TSLA',   n:'Tesla',                   m:'US',  cg:null, yf:'TSLA'},
+  {t:'META',   n:'Meta Platforms',          m:'US',  cg:null, yf:'META'},
+  {t:'BRK-B',  n:'Berkshire Hathaway',      m:'US',  cg:null, yf:'BRK-B'},
+  {t:'JPM',    n:'JPMorgan Chase',          m:'US',  cg:null, yf:'JPM'},
+  {t:'V',      n:'Visa Inc',               m:'US',  cg:null, yf:'V'},
+  {t:'WMT',    n:'Walmart',                 m:'US',  cg:null, yf:'WMT'},
+  {t:'XOM',    n:'ExxonMobil',              m:'US',  cg:null, yf:'XOM'},
+  {t:'BAC',    n:'Bank of America',         m:'US',  cg:null, yf:'BAC'},
+  {t:'MA',     n:'Mastercard',              m:'US',  cg:null, yf:'MA'},
+  {t:'NFLX',   n:'Netflix',                 m:'US',  cg:null, yf:'NFLX'},
+  /* Crypto */
+  {t:'BTC',    n:'Bitcoin',                 m:'Crypto', cg:'bitcoin',       yf:null},
+  {t:'ETH',    n:'Ethereum',                m:'Crypto', cg:'ethereum',      yf:null},
+  {t:'BNB',    n:'BNB',                     m:'Crypto', cg:'binancecoin',   yf:null},
+  {t:'SOL',    n:'Solana',                  m:'Crypto', cg:'solana',        yf:null},
+  {t:'XRP',    n:'XRP',                     m:'Crypto', cg:'ripple',        yf:null},
+  {t:'DOGE',   n:'Dogecoin',                m:'Crypto', cg:'dogecoin',      yf:null},
+  {t:'ADA',    n:'Cardano',                 m:'Crypto', cg:'cardano',       yf:null},
+  {t:'AVAX',   n:'Avalanche',               m:'Crypto', cg:'avalanche-2',   yf:null},
+  {t:'TRX',    n:'TRON',                    m:'Crypto', cg:'tron',          yf:null},
+  {t:'DOT',    n:'Polkadot',                m:'Crypto', cg:'polkadot',      yf:null},
+  {t:'LINK',   n:'Chainlink',               m:'Crypto', cg:'chainlink',     yf:null},
+  {t:'LTC',    n:'Litecoin',                m:'Crypto', cg:'litecoin',      yf:null},
+  {t:'UNI',    n:'Uniswap',                 m:'Crypto', cg:'uniswap',       yf:null},
+  {t:'SHIB',   n:'Shiba Inu',               m:'Crypto', cg:'shiba-inu',     yf:null},
+  {t:'MATIC',  n:'Polygon',                 m:'Crypto', cg:'matic-network', yf:null},
+];
+
+let scrPrices = {};
+let scrFetched = false;
+
+async function fetchScrPrices() {
+  try {
+    const cgIds = SCR_ASSETS.filter(a=>a.cg).map(a=>a.cg).join(',');
+    const res = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${cgIds}&price_change_percentage=24h`);
+    const data = await res.json();
+    data.forEach(c => {
+      const asset = SCR_ASSETS.find(a=>a.cg===c.id);
+      if (asset) scrPrices[asset.t] = {price: c.current_price, chg: c.price_change_percentage_24h};
+    });
+  } catch(e){}
+  scrFetched = true;
+}
+
 function scrSearch(val) {
-  const hint = document.getElementById('scr-search-hint');
-  if (val.trim().length > 0) {
-    hint.style.display = 'block';
-    // On Enter key, open TradingView search
-    document.getElementById('scr-search').onkeydown = function(e) {
-      if (e.key === 'Enter' && val.trim()) {
-        window.open('https://www.tradingview.com/symbols/?q=' + encodeURIComponent(val.trim()), '_blank');
-      }
-    };
-  } else {
-    hint.style.display = 'none';
+  const results = document.getElementById('scr-results');
+  const tbody = document.getElementById('scr-tbody');
+  const noRes = document.getElementById('scr-no-results');
+  const q = val.trim().toLowerCase();
+  if (!q) { results.style.display='none'; return; }
+
+  if (!scrFetched) fetchScrPrices();
+
+  const matches = SCR_ASSETS.filter(a =>
+    a.t.toLowerCase().includes(q) || a.n.toLowerCase().includes(q) || a.m.toLowerCase().includes(q)
+  );
+
+  results.style.display = 'block';
+  if (matches.length === 0) {
+    tbody.innerHTML = '';
+    noRes.style.display = 'block';
+    return;
   }
+  noRes.style.display = 'none';
+
+  const mktColor = {PSX:'#c9a84c', US:'#60a5fa', Crypto:'#a78bfa'};
+  tbody.innerHTML = matches.map(a => {
+    const p = scrPrices[a.t];
+    const price = p ? (a.m==='PSX' ? 'PKR '+p.price?.toLocaleString() : '$'+p.price?.toLocaleString(undefined,{maximumFractionDigits:a.m==='Crypto'&&p.price<1?6:2})) : '—';
+    const chg = p?.chg != null ? p.chg.toFixed(2) : null;
+    const chgHtml = chg ? `<span style="color:${chg>=0?'var(--up)':'var(--dn)'}">${chg>=0?'+':''}${chg}%</span>` : '<span style="color:var(--muted)">—</span>';
+    const mc = mktColor[a.m]||'var(--muted)';
+    return `<tr style="border-bottom:1px solid var(--rule);cursor:pointer" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''"
+      onclick="window.open('https://www.tradingview.com/symbols/${a.t}/','_blank')">
+      <td style="padding:10px 14px;font-family:'DM Mono',monospace;font-weight:600;color:var(--gold2);font-size:12px">${a.t}</td>
+      <td style="padding:10px 14px;color:var(--fg)">${a.n}</td>
+      <td style="padding:10px 14px"><span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;background:${mc}22;color:${mc}">${a.m}</span></td>
+      <td style="padding:10px 14px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;color:var(--fg)">${price}</td>
+      <td style="padding:10px 14px;text-align:right;font-family:'DM Mono',monospace;font-size:12px">${chgHtml}</td>
+    </tr>`;
+  }).join('');
 }
 </script>
 
