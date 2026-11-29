@@ -1826,31 +1826,41 @@ function switchHmap(which) {
 <!-- ══ SCREENER ══ -->
 <section class="section" id="screener" style="background:var(--bg);padding-top:48px;padding-bottom:48px">
   <div class="section-eyebrow">Stock Screener</div>
-  <h2 class="section-title">Filter <em>PSX stocks</em> by fundamentals & technicals</h2>
-  <p class="section-sub">Screen all 500+ Pakistan Stock Exchange (KSE) stocks by P/E, RSI, moving averages, earnings, volume and more.</p>
+  <h2 class="section-title">Screen stocks, crypto & forex by <em>fundamentals & technicals</em></h2>
+  <p class="section-sub">Filter Pakistan (PSX), US, and global stocks — plus crypto and forex — by P/E, RSI, moving averages, volume and more.</p>
 
   <!-- Screener tabs -->
   <div style="display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:0;overflow-x:auto" id="scr-tabs">
-    <button onclick="switchScr('stock')" id="stab-stock" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid var(--gold);background:none;cursor:pointer;color:var(--gold);letter-spacing:.06em;white-space:nowrap">📊 STOCKS</button>
-    <button onclick="switchScr('crypto')" id="stab-crypto" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">₿ CRYPTO</button>
-    <button onclick="switchScr('forex')" id="stab-forex" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">💱 FOREX</button>
+    <button onclick="switchScr('psx')"    id="stab-psx"    style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid var(--gold);background:none;cursor:pointer;color:var(--gold);letter-spacing:.06em;white-space:nowrap">🇵🇰 PSX</button>
+    <button onclick="switchScr('us')"     id="stab-us"     style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">🇺🇸 US STOCKS</button>
+    <button onclick="switchScr('global')" id="stab-global" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">🌍 GLOBAL</button>
+    <button onclick="switchScr('crypto')" id="stab-crypto" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">₿ CRYPTO</button>
+    <button onclick="switchScr('forex')"  id="stab-forex"  style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 18px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">💱 FOREX</button>
   </div>
 
-  <div id="scr-stock" style="height:600px">
+  <div id="scr-psx" style="height:600px">
     <div class="tradingview-widget-container" style="height:600px">
       <div class="tradingview-widget-container__widget" style="height:600px"></div>
       <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
-      {
-        "width": "100%",
-        "height": "600",
-        "defaultColumn": "overview",
-        "defaultScreen": "general",
-        "market": "pakistan",
-        "showToolbar": true,
-        "colorTheme": "dark",
-        "locale": "en",
-        "isTransparent": true
-      }
+      {"width":"100%","height":"600","defaultColumn":"overview","defaultScreen":"general","market":"pakistan","showToolbar":true,"colorTheme":"dark","locale":"en","isTransparent":true}
+      </script>
+    </div>
+  </div>
+
+  <div id="scr-us" style="height:600px;display:none">
+    <div class="tradingview-widget-container" style="height:600px">
+      <div class="tradingview-widget-container__widget" style="height:600px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+      {"width":"100%","height":"600","defaultColumn":"overview","defaultScreen":"most_capitalized","market":"america","showToolbar":true,"colorTheme":"dark","locale":"en","isTransparent":true}
+      </script>
+    </div>
+  </div>
+
+  <div id="scr-global" style="height:600px;display:none">
+    <div class="tradingview-widget-container" style="height:600px">
+      <div class="tradingview-widget-container__widget" style="height:600px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+      {"width":"100%","height":"600","defaultColumn":"overview","defaultScreen":"most_capitalized","market":"global","showToolbar":true,"colorTheme":"dark","locale":"en","isTransparent":true}
       </script>
     </div>
   </div>
@@ -1859,17 +1869,7 @@ function switchHmap(which) {
     <div class="tradingview-widget-container" style="height:600px">
       <div class="tradingview-widget-container__widget" style="height:600px"></div>
       <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
-      {
-        "width": "100%",
-        "height": "600",
-        "defaultColumn": "overview",
-        "defaultScreen": "general",
-        "market": "crypto",
-        "showToolbar": true,
-        "colorTheme": "dark",
-        "locale": "en",
-        "isTransparent": true
-      }
+      {"width":"100%","height":"600","defaultColumn":"overview","defaultScreen":"top_capitalization","market":"crypto","showToolbar":true,"colorTheme":"dark","locale":"en","isTransparent":true}
       </script>
     </div>
   </div>
@@ -1878,17 +1878,7 @@ function switchHmap(which) {
     <div class="tradingview-widget-container" style="height:600px">
       <div class="tradingview-widget-container__widget" style="height:600px"></div>
       <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
-      {
-        "width": "100%",
-        "height": "600",
-        "defaultColumn": "overview",
-        "defaultScreen": "general",
-        "market": "forex",
-        "showToolbar": true,
-        "colorTheme": "dark",
-        "locale": "en",
-        "isTransparent": true
-      }
+      {"width":"100%","height":"600","defaultColumn":"overview","defaultScreen":"general","market":"forex","showToolbar":true,"colorTheme":"dark","locale":"en","isTransparent":true}
       </script>
     </div>
   </div>
@@ -1896,7 +1886,7 @@ function switchHmap(which) {
 
 <script>
 function switchScr(which) {
-  ['stock','crypto','forex'].forEach(id => {
+  ['psx','us','global','crypto','forex'].forEach(id => {
     const panel = document.getElementById('scr-'+id);
     const tab = document.getElementById('stab-'+id);
     if (panel) panel.style.display = id === which ? 'block' : 'none';
