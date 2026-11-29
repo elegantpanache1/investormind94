@@ -1,0 +1,3197 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--fg);transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:52px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--rule);z-index:999;padding:12px 0}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 24px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);text-decoration:none;border-bottom:1px solid var(--rule)}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--gold);background:var(--bg3)}
+@media(max-width:768px){.hamburger{display:flex}}
+
+<title>InvestorMind94 | Global Markets, Crypto, Gold & PSX Intelligence</title>
+<meta charset="UTF-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Real-time analysis across US stocks, Bitcoin, gold and Pakistan Stock Exchange (PSX/KSE-100) by @InvestorMind94. Free tools, weekly signals, and macro intelligence.">
+<meta name="keywords" content="PSX, KSE-100, Bitcoin, crypto, gold, US stocks, macro analysis, Pakistan stock market, InvestorMind">
+<meta name="author" content="InvestorMind94">
+<meta property="og:title" content="InvestorMind | Macro, Crypto, Gold & PSX Analysis">
+<meta property="og:description" content="Real-time market analysis across US stocks, Bitcoin, gold and PSX by @InvestorMind94.">
+<meta property="og:url" content="https://investormind94.com">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://investormind94.com/og-image-v3.jpg" />
+<meta name="twitter:image" content="https://investormind94.com/og-image-v3.jpg" />
+<meta name="twitter:site" content="@InvestorMind94">
+<meta name="twitter:title" content="InvestorMind | Macro, Crypto, Gold & PSX">
+<meta name="twitter:description" content="Real-time market analysis across US stocks, Bitcoin, gold and PSX by @InvestorMind94.">
+<link rel="canonical" href="https://investormind94.com">
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+</head><body>
+<style>
+/* ══ TOKENS ══ */
+:root {
+  --bg:      #080604;
+  --bg2:     #0e0b07;
+  --bg3:     #130f09;
+  --card:    #100d08;
+  --gold:    #c9a84c;
+  --gold2:   #e8c97a;
+  --gold3:   #a07830;
+  --fg:      #f0ebe0;
+  --muted:   #7a6e58;
+  --muted2:  #9e8f72;
+  --rule:    #1c1710;
+  --rule2:   #251f14;
+  --up:      #4ade80;
+  --dn:      #f87171;
+  --teal:    #2dd4bf;
+  color-scheme: dark;
+}
+
+/* deliberate single dark theme — no light variant */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(0px, env(safe-area-inset-left,0px));
+  padding-right: max(0px, env(safe-area-inset-right,0px));
+  padding-block: 0;
+}
+
+/* ══ TICKER ══ */
+.ticker-bar {
+  background: var(--gold);
+  overflow: hidden;
+  white-space: nowrap;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 0;
+  animation: tickRoll 30s linear infinite;
+  padding-left: 100vw;
+}
+@keyframes tickRoll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.tick-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0a0804;
+}
+.tick-sep { color: rgba(0,0,0,0.3); }
+.tick-up { color: #064e1a; }
+.tick-dn { color: #7f1d1d; }
+
+/* ══ NAV ══ */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 101;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+}
+.logo-im  { color: var(--gold); }
+.logo-rest { color: var(--fg); }
+.logo-94 {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 4px;
+  margin-top: 4px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+.nav-links li { cursor: pointer; transition: color .2s; }
+.nav-links li a { color: inherit; text-decoration: none; }
+.nav-links li:hover, .nav-links li.active { color: var(--gold); }
+
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.btn-ghost {
+  border: 1px solid var(--rule2);
+  color: var(--muted2);
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: all .2s;
+  text-transform: uppercase;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn-gold {
+  background: var(--gold);
+  color: #080604;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: none;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  text-transform: uppercase;
+  transition: background .2s;
+}
+.btn-gold:hover { background: var(--gold2); }
+
+/* ══ HERO ══ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  min-height: 520px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero-left {
+  padding: 72px 56px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  border-right: 1px solid var(--rule);
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  font-weight: 500;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+.hero-hl {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 900;
+  line-height: 1.07;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.hero-hl em { font-style: italic; color: var(--gold); }
+.hero-hl .underline-gold {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--muted2);
+  line-height: 1.7;
+  max-width: 440px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.social-icon {
+  width: 28px; height: 28px;
+  border: 1px solid var(--rule2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.social-icon:hover { border-color: var(--gold); }
+
+/* Hero right — live dashboard */
+.hero-right {
+  background: var(--bg2);
+  padding: 32px 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.dashboard-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(201,168,76,.12);
+  border: 1px solid rgba(201,168,76,.2);
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+.live-badge::before {
+  content:'';
+  width:5px;height:5px;
+  background:var(--gold);
+  border-radius:50%;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.mkt-rows { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+
+.mkt-row {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  gap: 14px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.mkt-row:hover { background: var(--bg3); }
+
+.mkt-flag { font-size: 20px; flex-shrink: 0; width: 28px; text-align: center; }
+
+.mkt-info { flex: 1; min-width: 0; }
+.mkt-name { font-size: 13px; font-weight: 600; color: var(--fg); }
+.mkt-desc { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+.mkt-nums { text-align: right; flex-shrink: 0; }
+.mkt-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.mkt-chg {
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.up { color: var(--up); }
+.dn { color: var(--dn); }
+
+/* Sparkline mini */
+.mkt-spark { width: 60px; height: 28px; flex-shrink: 0; transition: opacity .2s; }
+
+/* TradingView mini chart popup on hero rows */
+.mkt-row { position: relative; }
+.mkt-mini-popup {
+  display: none;
+  position: absolute;
+  right: 0; top: 100%;
+  width: 320px; height: 180px;
+  background: #131722;
+  border: 1px solid var(--rule2);
+  border-radius: 6px;
+  z-index: 200;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,.7);
+}
+.mkt-row:hover .mkt-mini-popup { display: block; }
+/* keep popup visible when cursor moves into it */
+.mkt-mini-popup:hover { display: block; }
+/* label on popup */
+.mkt-mini-label {
+  position: absolute;
+  top: 6px; left: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .07em;
+  color: var(--gold);
+  z-index: 2;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+/* ══ STATS STRIP ══ */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--rule);
+}
+.stat-cell {
+  padding: 24px 28px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--muted2);
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* ══ MARKETS SECTION ══ */
+.section {
+  padding: 72px 48px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+.section-title em { color: var(--gold); font-style: italic; }
+.section-sub {
+  font-size: 15px;
+  color: var(--muted2);
+  max-width: 540px;
+  margin-bottom: 40px;
+  line-height: 1.65;
+}
+
+/* Market tabs */
+.mkt-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.mkt-tab {
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.mkt-tab:hover { color: var(--fg); }
+.mkt-tab.on { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* Market grid */
+.mkt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.mkt-card {
+  background: var(--card);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.mkt-card:hover { background: var(--bg2); }
+.mkt-card-icon {
+  width: 44px; height: 44px;
+  border: 1px solid var(--rule2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.mkt-card-info { flex: 1; min-width: 0; }
+.mkt-card-name { font-size: 14px; font-weight: 600; color: var(--fg); margin-bottom: 2px; }
+.mkt-card-sub { font-size: 11px; color: var(--muted); }
+.mkt-card-nums { text-align: right; }
+.mkt-card-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.mkt-card-chg { font-size: 12px; font-weight: 700; margin-top: 3px; }
+
+/* ══ FEATURES ══ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 40px;
+}
+.feat-card {
+  background: var(--card);
+  padding: 32px 28px;
+}
+.feat-icon {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+.feat-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 8px;
+}
+.feat-desc { font-size: 13px; color: var(--muted2); line-height: 1.65; }
+.feat-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,.25);
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+/* ══ TOOLS ══ */
+.tools-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 0;
+}
+.tool-card {
+  background: var(--bg2);
+  border: 1px solid var(--rule2);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.tool-card:hover { border-color: var(--gold3); }
+.tool-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold3), var(--gold));
+}
+.tool-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--rule2);
+  position: absolute;
+  top: 20px; right: 24px;
+  line-height: 1;
+}
+.tool-icon { font-size: 28px; margin-bottom: 16px; }
+.tool-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.tool-desc { font-size: 13px; color: var(--muted2); line-height: 1.65; margin-bottom: 20px; }
+.tool-cta {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ══ ANALYSIS CTA ══ */
+.analysis-band {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--rule);
+  padding: 64px 48px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+}
+.analysis-left {}
+.analysis-kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.analysis-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 540px;
+  text-wrap: balance;
+}
+.analysis-title em { font-style: italic; color: var(--gold); }
+.analysis-sub { font-size: 14px; color: var(--muted2); margin-top: 10px; max-width: 480px; }
+.analysis-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ══ POSTS PREVIEW ══ */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.post-card {
+  background: var(--card);
+  padding: 28px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.post-card:hover { background: var(--bg2); }
+.post-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.tag-macro { color: #60a5fa; }
+.tag-crypto { color: var(--teal); }
+.tag-psx { color: var(--gold); }
+.tag-gold { color: #fbbf24; }
+.post-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 10px;
+  color: var(--fg);
+}
+.post-excerpt { font-size: 12px; color: var(--muted2); line-height: 1.65; }
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.post-dot { color: var(--rule2); }
+
+/* ══ NEWSLETTER ══ */
+.newsletter {
+  padding: 80px 48px;
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg2);
+}
+.newsletter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+.newsletter-title em { font-style: italic; color: var(--gold); }
+.newsletter-sub { font-size: 15px; color: var(--muted2); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  max-width: 440px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.newsletter-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 18px;
+  background: var(--card);
+  border: 1px solid var(--rule2);
+  color: var(--fg);
+  font-size: 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  outline: none;
+  transition: border-color .2s;
+}
+.newsletter-input::placeholder { color: var(--muted); }
+.newsletter-input:focus { border-color: var(--gold3); }
+.newsletter-note { font-size: 11px; color: var(--muted); margin-top: 12px; letter-spacing: 0.03em; }
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--rule);
+  padding: 48px 48px 32px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-brand { grid-column: span 1; }
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.footer-logo span { color: var(--fg); }
+.footer-tagline { font-size: 12px; color: var(--muted); line-height: 1.65; max-width: 200px; }
+.footer-col-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 14px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-links li { font-size: 13px; color: var(--muted); cursor: pointer; transition: color .2s; }
+.footer-links li:hover { color: var(--gold); }
+
+.footer-bottom {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-copy { font-size: 12px; color: var(--muted); }
+.footer-copy strong { color: var(--gold); }
+.footer-disc { font-size: 11px; color: var(--muted); max-width: 480px; line-height: 1.5; }
+
+/* ══ MOBILE ══ */
+@media (max-width: 768px) {
+  .nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  #analysis > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 40px 20px; }
+  .hero-right { display: none; }
+  .stats-strip { grid-template-columns: 1fr 1fr; }
+  .section { padding: 48px 20px; }
+  .mkt-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .tools-row { grid-template-columns: 1fr; }
+  .analysis-band { grid-template-columns: 1fr; padding: 40px 20px; }
+  .posts-grid { grid-template-columns: 1fr; }
+  .newsletter { padding: 48px 20px; }
+  footer { padding: 40px 20px 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .footer-brand { grid-column: span 2; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* ══ MARKET OVERVIEW CARDS ══ */
+.ov-panel {
+  background: var(--card);
+  border: 1px solid var(--rule2);
+  border-radius: 8px;
+  padding: 20px;
+}
+.ov-panel-hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.ov-panel-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.ov-panel-title {
+  font-size: 13px; font-weight: 600; color: var(--fg);
+}
+.ov-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ov-row:last-child { border-bottom: none; }
+.ov-row-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff;
+  flex-shrink: 0; font-family: 'DM Mono', monospace;
+}
+.ov-row-info { flex: 1; min-width: 0; }
+.ov-row-name { font-size: 12px; font-weight: 600; color: var(--fg); }
+.ov-row-tick { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); margin-top: 1px; letter-spacing: .05em; }
+.ov-row-right { text-align: right; flex-shrink: 0; }
+.ov-row-price { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: var(--fg); }
+.ov-row-chg { font-family: 'DM Mono', monospace; font-size: 11px; margin-top: 2px; }
+.ov-row-chg.up { color: var(--up); }
+.ov-row-chg.dn  { color: var(--dn); }
+.ov-row-chg.neu { color: var(--muted); }
+.ov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width:700px){ .ov-grid { grid-template-columns: 1fr; } }
+.ov-link { cursor: pointer; transition: background .15s, transform .1s; border-radius: 6px; margin: 0 -8px; padding-left: 8px; padding-right: 8px; }
+.ov-link:hover { background: rgba(201,168,76,.07); }
+.ov-link:hover .ov-row-name { color: var(--gold); }
+/* Modal */
+#asset-modal { transition: opacity .2s; }
+.modal-stat { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.modal-stat:last-child { border-bottom: none; }
+.modal-stat-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: .04em; }
+.modal-stat-val { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; color: var(--fg); }
+.modal-section-hd { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 14px 0 6px; }
+/* Chart type tab buttons */
+.chart-type-btn { font-family:'DM Mono',monospace; font-size:10px; padding:7px 14px; border:none; background:none; cursor:pointer; color:var(--muted); border-bottom:2px solid transparent; letter-spacing:.04em; transition:color .15s; }
+.chart-type-btn:hover { color:var(--fg); }
+.chart-type-btn.active-ct { color:var(--gold); border-bottom-color:var(--gold); }
+/* Legacy chip styles kept for JS compatibility */
+.ov-c.up { color: var(--up); }
+.ov-c.dn { color: var(--dn); }
+.ov-c.neu { color: var(--muted); }
+
+</style>
+
+<!-- ══ TICKER TAPE (TradingView) ══ -->
+<div style="height:46px;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--rule)">
+  <div class="tradingview-widget-container" style="height:46px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {
+      "symbols": [
+        {"proName":"TVC:GOLD","title":"Gold"},
+        {"proName":"TVC:SILVER","title":"Silver"},
+        {"proName":"TVC:USOIL","title":"Crude Oil"},
+        {"proName":"FX:EURUSD","title":"EUR/USD"},
+        {"proName":"FX:GBPUSD","title":"GBP/USD"},
+        {"proName":"FX:USDJPY","title":"USD/JPY"}
+      ],
+      "showSymbolLogo": true,
+      "isTransparent": true,
+      "displayMode": "adaptive",
+      "colorTheme": "dark",
+      "locale": "en"
+    }
+    </script>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <a href="index.html" class="logo">
+    <span class="logo-im">Investor</span><span class="logo-rest">Mind</span><span class="logo-94">94</span>
+  </a>
+  <ul class="nav-links">
+  <li><a href="#markets">Markets</a></li>
+  <li><a href="#heatmaps">Heatmaps</a></li>
+  <li><a href="#screener">Screener</a></li>
+  <li><a href="#forex">Forex</a></li>
+  <li><a href="#calendar">Calendar</a></li>
+  <li><a href="#analysis">News</a></li>
+  <li><a href="#tools">Tools</a></li>
+</ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-actions">
+    <button class="btn-ghost">Sign In</button>
+    <a href="https://x.com/InvestorMind94" target="_blank" class="btn-gold">Follow on X</a>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#markets">Markets</a>
+  <a href="#heatmaps">Heatmaps</a>
+  <a href="#screener">Screener</a>
+  <a href="#forex">Forex</a>
+  <a href="#calendar">Calendar</a>
+  <a href="#analysis">News</a>
+  <a href="#tools">Tools</a>
+  <a href="https://x.com/InvestorMind94" target="_blank" style="color:var(--gold)">Follow on X ↗</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      MACRO · CRYPTO · GOLD · PSX
+    </div>
+    <h1 class="hero-hl">
+      Where <em>serious</em> investors<br>
+      find their <span class="underline-gold">edge</span>
+    </h1>
+    <p class="hero-sub">
+      One clear view of global markets — Bitcoin and crypto, US equities, gold, forex and the Pakistan Stock Exchange. Follow the data, understand the macro picture, and make better-informed decisions.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-gold" href="#markets" style="display:inline-block;padding:12px 28px;font-size:13px;text-decoration:none">Explore Markets</a>
+      <a class="btn-ghost" href="#tools" style="display:inline-block;padding:12px 22px;font-size:13px;text-decoration:none">Explore Free Tools</a>
+    </div>
+    <div class="hero-social">
+      <span>Follow:</span>
+      <div class="social-icon">𝕏</div>
+      <div class="social-icon">▶</div>
+      <div class="social-icon">👻</div>
+      <span style="margin-left:4px">@InvestorMind94</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="dashboard-label">
+      MARKET SNAPSHOT
+      <span class="live-badge">UPDATING</span>
+    </div>
+    <div class="mkt-rows">
+
+      <div class="mkt-row" data-asset="btc">
+        <div class="mkt-flag">₿</div>
+        <div class="mkt-info">
+          <div class="mkt-name">Bitcoin</div>
+          <div class="mkt-desc">BTC/USD · Crypto</div>
+        </div>
+        <svg id="spark-btc" class="mkt-spark" viewBox="0 0 60 28" preserveAspectRatio="none">
+          <polyline points="0,24 10,20 20,22 30,14 40,10 50,6 60,3" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+        </svg>
+        <div class="mkt-nums">
+          <div class="mkt-price">$97,340</div>
+          <div class="mkt-chg up">▲ +3.1%</div>
+        </div>
+        <div class="mkt-mini-popup" id="mini-btc" data-tvsym="BINANCE:BTCUSDT" data-label="BTC/USD · 7D"></div>
+      </div>
+
+      <div class="mkt-row" data-asset="kse">
+        <div class="mkt-flag">🇵🇰</div>
+        <div class="mkt-info">
+          <div class="mkt-name">KSE-100</div>
+          <div class="mkt-desc">PSX · Pakistan</div>
+        </div>
+        <svg id="spark-kse" class="mkt-spark" viewBox="0 0 60 28" preserveAspectRatio="none">
+          <polyline points="0,20 10,18 20,16 30,14 40,12 50,10 60,8" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+        </svg>
+        <div class="mkt-nums">
+          <div class="mkt-price">82,450</div>
+          <div class="mkt-chg up">▲ +1.2%</div>
+        </div>
+        <div class="mkt-mini-popup" id="mini-kse" data-tvsym="PSX:KSE100INDEX" data-label="KSE-100 · 7D"></div>
+      </div>
+
+      <div class="mkt-row" data-asset="gold">
+        <div class="mkt-flag">🥇</div>
+        <div class="mkt-info">
+          <div class="mkt-name">Gold</div>
+          <div class="mkt-desc">XAU/USD · Spot</div>
+        </div>
+        <svg id="spark-gold" class="mkt-spark" viewBox="0 0 60 28" preserveAspectRatio="none">
+          <polyline points="0,10 10,12 20,14 30,12 40,16 50,18 60,20" fill="none" stroke="#f87171" stroke-width="1.5"/>
+        </svg>
+        <div class="mkt-nums">
+          <div class="mkt-price">$2,641</div>
+          <div class="mkt-chg dn">▼ -0.4%</div>
+        </div>
+        <div class="mkt-mini-popup" id="mini-gold" data-tvsym="TVC:GOLD" data-label="XAU/USD · 7D"></div>
+      </div>
+
+      <div class="mkt-row" data-asset="sp">
+        <div class="mkt-flag">🇺🇸</div>
+        <div class="mkt-info">
+          <div class="mkt-name">S&amp;P 500</div>
+          <div class="mkt-desc">US Stocks · Macro</div>
+        </div>
+        <svg id="spark-sp" class="mkt-spark" viewBox="0 0 60 28" preserveAspectRatio="none">
+          <polyline points="0,22 10,18 20,20 30,16 40,14 50,12 60,10" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+        </svg>
+        <div class="mkt-nums">
+          <div class="mkt-price">5,912</div>
+          <div class="mkt-chg up">▲ +0.7%</div>
+        </div>
+        <div class="mkt-mini-popup" id="mini-sp" data-tvsym="AMEX:SPY" data-label="S&P 500 (SPY) · 7D"></div>
+      </div>
+
+      <div class="mkt-row" data-asset="eth">
+        <div class="mkt-flag">Ξ</div>
+        <div class="mkt-info">
+          <div class="mkt-name">Ethereum</div>
+          <div class="mkt-desc">ETH/USD · Crypto</div>
+        </div>
+        <svg id="spark-eth" class="mkt-spark" viewBox="0 0 60 28" preserveAspectRatio="none">
+          <polyline points="0,26 10,20 20,22 30,15 40,12 50,8 60,5" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+        </svg>
+        <div class="mkt-nums">
+          <div class="mkt-price">$3,480</div>
+          <div class="mkt-chg up">▲ +2.6%</div>
+        </div>
+        <div class="mkt-mini-popup" id="mini-eth" data-tvsym="BINANCE:ETHUSDT" data-label="ETH/USD · 7D"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="market-data-note"><span class="note-dot"></span> Market figures are indicative and may be delayed. Interactive charts and market widgets are provided by TradingView; always verify prices before trading.</div>
+
+<!-- ══ CRYPTO TICKER BANNER ══ -->
+<div style="display:flex;justify-content:center;background:var(--bg3);border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2);padding:6px 0 2px">
+<div style="width:min(680px,100%);padding:0 16px">
+  <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:var(--gold3);text-align:center;margin-bottom:4px;text-transform:uppercase">₿ Crypto</div>
+  <div class="tradingview-widget-container" style="height:46px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {
+      "symbols": [
+        {"proName":"BINANCE:BTCUSDT","title":"BTC"},
+        {"proName":"BINANCE:ETHUSDT","title":"ETH"},
+        {"proName":"BINANCE:BNBUSDT","title":"BNB"},
+        {"proName":"BINANCE:SOLUSDT","title":"SOL"},
+        {"proName":"BINANCE:XRPUSDT","title":"XRP"},
+        {"proName":"BINANCE:DOGEUSDT","title":"DOGE"},
+        {"proName":"BINANCE:ADAUSDT","title":"ADA"},
+        {"proName":"BINANCE:TRXUSDT","title":"TRX"},
+        {"proName":"BINANCE:AVAXUSDT","title":"AVAX"},
+        {"proName":"BINANCE:SHIBUSDT","title":"SHIB"},
+        {"proName":"BINANCE:DOTUSDT","title":"DOT"},
+        {"proName":"BINANCE:LINKUSDT","title":"LINK"},
+        {"proName":"BINANCE:MATICUSDT","title":"MATIC"},
+        {"proName":"BINANCE:LTCUSDT","title":"LTC"},
+        {"proName":"BINANCE:UNIUSDT","title":"UNI"}
+      ],
+      "showSymbolLogo": true,
+      "isTransparent": true,
+      "displayMode": "adaptive",
+      "colorTheme": "dark",
+      "locale": "en"
+    }
+    </script>
+  </div>
+</div>
+</div>
+
+<!-- ══ STATS STRIP ══ -->
+<div class="stats-strip">
+  <div class="stat-cell">
+    <div class="stat-val">500+</div>
+    <div class="stat-label">PSX Stocks Covered</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-val">100+</div>
+    <div class="stat-label">Crypto Assets Live</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-val">4</div>
+    <div class="stat-label">Markets in One Place</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-val">Free</div>
+    <div class="stat-label">Always at Core</div>
+  </div>
+</div>
+
+<!-- Lightweight Charts library -->
+<!-- TradingView Advanced Chart Widget -->
+<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+
+<!-- ══ ASSET CHART MODAL ══ -->
+<div id="asset-modal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);backdrop-filter:blur(8px)" onclick="if(event.target===this)closeAssetModal()">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(1040px,96vw);height:min(620px,92vh);background:var(--card);border:1px solid var(--rule2);border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+
+    <!-- Modal header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--rule);flex-shrink:0;gap:12px">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0">
+        <div id="modal-icon" style="width:38px;height:38px;border-radius:9px;background:#1a2a3a;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;font-family:'DM Mono',monospace;flex-shrink:0"></div>
+        <div style="min-width:0">
+          <div id="modal-name" style="font-size:15px;font-weight:700;color:var(--fg);white-space:nowrap"></div>
+          <div id="modal-tick" style="font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.07em"></div>
+        </div>
+        <div style="padding-left:12px;border-left:1px solid var(--rule)">
+          <div id="modal-price" style="font-family:'DM Mono',monospace;font-size:20px;font-weight:700;color:var(--fg)"></div>
+          <div id="modal-chg" style="font-family:'DM Mono',monospace;font-size:11px;margin-top:1px"></div>
+        </div>
+        <!-- OHLC tooltip (shown when hovering chart) -->
+        <div id="modal-ohlc" style="padding-left:12px;border-left:1px solid var(--rule);font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);display:none;line-height:1.6"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <!-- Timeframe buttons -->
+        <div id="modal-tf-bar" style="display:flex;gap:3px"></div>
+        <a id="modal-tv-link" href="#" target="_blank" rel="noopener" style="font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);border:1px solid rgba(201,168,76,.4);padding:5px 9px;border-radius:4px;text-decoration:none;letter-spacing:.04em;white-space:nowrap">↗ TradingView</a>
+        <button onclick="closeAssetModal()" style="background:none;border:1px solid var(--rule2);color:var(--muted);padding:5px 10px;border-radius:4px;cursor:pointer;font-size:13px;line-height:1" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--muted)'">✕</button>
+      </div>
+    </div>
+
+    <!-- Chart + sidebar -->
+    <div style="display:grid;grid-template-columns:1fr 252px;flex:1;min-height:0;overflow:hidden">
+      <div id="modal-chart" style="position:relative;background:#000">
+        <div id="tv-widget-container" style="width:100%;height:100%"></div>
+      </div>
+      <div id="modal-sidebar" style="border-left:1px solid var(--rule);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:2px;background:var(--bg2)"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ TV MARKET OVERVIEW WIDGET ══ -->
+<section style="background:#131722;padding:48px 0 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 48px">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:6px">⚡ Live Markets</div>
+    <h2 style="font-size:clamp(18px,2.5vw,26px);font-weight:700;color:var(--fg);margin:0 0 24px">Global Market Overview</h2>
+    <!-- TradingView Market Overview Widget -->
+    <div class="tradingview-widget-container" style="height:660px;margin-bottom:40px;background:#131722">
+      <div class="tradingview-widget-container__widget" style="height:660px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+      {
+        "colorTheme": "dark",
+        "dateRange": "12M",
+        "showChart": true,
+        "locale": "en",
+        "largeChartUrl": "",
+        "isTransparent": false,
+        "showSymbolLogo": true,
+        "showFloatingTooltip": false,
+        "width": "100%",
+        "height": "660",
+        "tabs": [
+          {
+            "title": "Crypto",
+            "symbols": [
+              {"s":"BINANCE:BTCUSDT","d":"Bitcoin"},
+              {"s":"BINANCE:ETHUSDT","d":"Ethereum"},
+              {"s":"CRYPTOCAP:BTC.D","d":"BTC Dominance"}
+            ],
+            "originalTitle": "Crypto"
+          },
+          {
+            "title": "Indices",
+            "symbols": [
+              {"s":"SP:SPX","d":"S&P 500"},
+              {"s":"NASDAQ:NDX","d":"Nasdaq 100"},
+              {"s":"DJ:DJI","d":"Dow Jones"},
+              {"s":"PSX:KSE100INDEX","d":"KSE-100"}
+            ],
+            "originalTitle": "Indices"
+          },
+          {
+            "title": "Commodities",
+            "symbols": [
+              {"s":"TVC:GOLD","d":"Gold"},
+              {"s":"TVC:SILVER","d":"Silver"},
+              {"s":"NYMEX:CL1!","d":"Crude Oil WTI"},
+              {"s":"NYMEX:NG1!","d":"Natural Gas"}
+            ],
+            "originalTitle": "Commodities"
+          },
+          {
+            "title": "Forex",
+            "symbols": [
+              {"s":"FX:EURUSD","d":"EUR/USD"},
+              {"s":"FX:GBPUSD","d":"GBP/USD"},
+              {"s":"FX:USDJPY","d":"USD/JPY"},
+              {"s":"FX:USDPKR","d":"USD/PKR"},
+              {"s":"TVC:DXY","d":"DXY"}
+            ],
+            "originalTitle": "Forex"
+          },
+          {
+            "title": "Bonds",
+            "symbols": [
+              {"s":"TVC:US10Y","d":"US 10Y Yield"},
+              {"s":"TVC:US02Y","d":"US 2Y Yield"},
+              {"s":"TVC:US30Y","d":"US 30Y Yield"}
+            ],
+            "originalTitle": "Bonds"
+          }
+        ]
+      }
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARKET OVERVIEW (custom card panels) ══ -->
+<section style="background:var(--bg);padding:0 0 40px">
+  <div style="max-width:1200px;margin:0 auto;padding:0 48px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:6px">⚡ Live Data</div>
+        <h2 style="font-size:clamp(18px,2.5vw,26px);font-weight:700;color:var(--fg);margin:0">Market Dashboard</h2>
+      </div>
+      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)" id="ov-updated">Updating…</span>
+    </div>
+
+    <!-- Grid of panels -->
+    <div class="ov-grid">
+
+      <!-- PANEL: Major Indices -->
+      <div class="ov-panel">
+        <div class="ov-panel-hd">
+          <span class="ov-panel-icon" style="background:#1a2a3a">📊</span>
+          <span class="ov-panel-title">Major Indices</span>
+        </div>
+        <div class="ov-row ov-link" id="ov-sp" onclick="openAsset('sp')">
+          <div class="ov-row-icon" style="background:#1565c0">500</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">S&amp;P 500</div>
+            <div class="ov-row-tick">SPX</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">5,912</div>
+            <div class="ov-row-chg up">+0.70%</div>
+          </div>
+        </div>
+        <div class="ov-row ov-link" id="ov-ndx" onclick="openAsset('ndx')">
+          <div class="ov-row-icon" style="background:#1a3a1a">100</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">Nasdaq 100</div>
+            <div class="ov-row-tick">NDX</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">20,840</div>
+            <div class="ov-row-chg up">+0.90%</div>
+          </div>
+        </div>
+        <div class="ov-row ov-link" id="ov-dji" onclick="openAsset('dji')">
+          <div class="ov-row-icon" style="background:#2a1a3a">DJI</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">Dow Jones</div>
+            <div class="ov-row-tick">DJI</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">44,200</div>
+            <div class="ov-row-chg up">+0.50%</div>
+          </div>
+        </div>
+        <div class="ov-row ov-link" id="ov-kse" onclick="openAsset('kse')">
+          <div class="ov-row-icon" style="background:#003a00">🇵🇰</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">KSE-100</div>
+            <div class="ov-row-tick">PSX</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">82,450</div>
+            <div class="ov-row-chg up">+1.20%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Crypto Market Cap (right side — big feature card) -->
+      <div class="ov-panel">
+        <div class="ov-panel-hd">
+          <span class="ov-panel-icon" style="background:#1a1a3a">🌐</span>
+          <span class="ov-panel-title">Crypto Market</span>
+          <span style="margin-left:auto;font-family:'DM Mono',monospace;font-size:9px;background:var(--bg2);color:var(--muted);padding:2px 7px;border-radius:3px;border:1px solid var(--rule)">TOTAL</span>
+        </div>
+        <!-- Total market cap big display -->
+        <div style="padding:16px 0 12px;border-bottom:1px solid var(--rule)">
+          <div style="font-family:'DM Mono',monospace;font-size:28px;font-weight:700;color:var(--fg)" id="ov-mcap-big">$3.41T</div>
+          <div style="margin-top:4px" id="ov-mcap-chg"><span style="font-family:'DM Mono',monospace;font-size:12px" class="up">+2.10%</span></div>
+        </div>
+        <!-- BTC + ETH rows -->
+        <div class="ov-row ov-link" id="ov-btc" onclick="openAsset('btc')">
+          <div class="ov-row-icon" style="background:#2a1f00;color:#f7931a">₿</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">Bitcoin</div>
+            <div class="ov-row-tick">BTCUSD</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">$97,340</div>
+            <div class="ov-row-chg up">+3.10%</div>
+          </div>
+        </div>
+        <div class="ov-row ov-link" id="ov-eth" onclick="openAsset('eth')">
+          <div class="ov-row-icon" style="background:#1a1a2a;color:#8a8aff">Ξ</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">Ethereum</div>
+            <div class="ov-row-tick">ETHUSD</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">$3,480</div>
+            <div class="ov-row-chg up">+2.60%</div>
+          </div>
+        </div>
+        <!-- BTC Dominance bar -->
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)">
+          <div style="font-size:11px;color:var(--fg);font-weight:600;margin-bottom:8px">Bitcoin dominance</div>
+          <div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:6px">
+            <span>● Bitcoin <span id="ov-btc-dom" style="color:var(--fg)">59.1%</span></span>
+            <span style="color:#8a8aff">● Ethereum <span id="ov-eth-dom" style="color:var(--fg)">9.9%</span></span>
+            <span style="color:#ef4444">● Others <span id="ov-other-dom" style="color:var(--fg)">31.0%</span></span>
+          </div>
+          <div style="display:flex;height:5px;border-radius:3px;overflow:hidden;gap:2px">
+            <div id="ov-dom-btc-bar" style="background:#3b82f6;flex:59.1"></div>
+            <div id="ov-dom-eth-bar" style="background:#8a8aff;flex:9.9"></div>
+            <div id="ov-dom-other-bar" style="background:#ef4444;flex:31.0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Commodities -->
+      <div class="ov-panel">
+        <div class="ov-panel-hd">
+          <span class="ov-panel-icon" style="background:#2a2000">🏅</span>
+          <span class="ov-panel-title">Commodities</span>
+        </div>
+        <div class="ov-row ov-link" id="ov-gold" onclick="openAsset('gold')">
+          <div class="ov-row-icon" style="background:#2a2000;color:#f59e0b">Au</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">Gold</div>
+            <div class="ov-row-tick">XAU/USD</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">$2,641</div>
+            <div class="ov-row-chg dn">-0.40%</div>
+          </div>
+        </div>
+        <div class="ov-row ov-link" id="ov-silver" onclick="openAsset('silver')">
+          <div class="ov-row-icon" style="background:#1e1e1e;color:#9ca3af">Ag</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">Silver</div>
+            <div class="ov-row-tick">XAG/USD</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">$30.42</div>
+            <div class="ov-row-chg dn">-0.60%</div>
+          </div>
+        </div>
+        <div class="ov-row ov-link" id="ov-oil" onclick="openAsset('oil')">
+          <div class="ov-row-icon" style="background:#1a0a00;color:#ea580c">🛢</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">Crude Oil (WTI)</div>
+            <div class="ov-row-tick">WTI</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">$68.4</div>
+            <div class="ov-row-chg dn">-0.80%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: Macro -->
+      <div class="ov-panel">
+        <div class="ov-panel-hd">
+          <span class="ov-panel-icon" style="background:#001a2a">🏦</span>
+          <span class="ov-panel-title">Macro / FX</span>
+        </div>
+        <div class="ov-row ov-link" id="ov-dxy" onclick="openAsset('dxy')">
+          <div class="ov-row-icon" style="background:#001a2a;color:#60a5fa;font-size:9px">DXY</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">US Dollar Index</div>
+            <div class="ov-row-tick">DXY</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">104.2</div>
+            <div class="ov-row-chg dn">-0.20%</div>
+          </div>
+        </div>
+        <div class="ov-row ov-link" id="ov-10y" onclick="openAsset('y10')" >
+          <div class="ov-row-icon" style="background:#001a0a;color:#34d399;font-size:9px">10Y</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">US 10Y Yield</div>
+            <div class="ov-row-tick">DGS10</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">4.42%</div>
+            <div class="ov-row-chg up">+2bp</div>
+          </div>
+        </div>
+        <div class="ov-row ov-link" id="ov-2y" onclick="openAsset('y2')">
+          <div class="ov-row-icon" style="background:#001a0a;color:#6ee7b7;font-size:9px">2Y</div>
+          <div class="ov-row-info">
+            <div class="ov-row-name">US 2Y Yield</div>
+            <div class="ov-row-tick">DGS2</div>
+          </div>
+          <div class="ov-row-right">
+            <div class="ov-row-price">4.18%</div>
+            <div class="ov-row-chg neu">+0bp</div>
+          </div>
+        </div>
+        <!-- Yield curve spread -->
+        <div style="margin-top:10px;padding:10px 0 2px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">Yield Curve (10Y–2Y)</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;font-weight:600" id="ov-spread" class="up">+24bp</span>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </div>
+</section>
+
+<!-- ══ MARKETS SECTION ══ -->
+<section class="section" id="markets">
+  <div class="section-eyebrow">Live Markets</div>
+  <h2 class="section-title">Every market that <em>moves your money</em></h2>
+  <p class="section-sub">US stocks, crypto, gold, and PSX — all in one place with live prices, charts, and macro context from an active trader.</p>
+
+  <div class="mkt-tabs">
+    <div class="mkt-tab on" onclick="switchTab(this,'all')">All Markets</div>
+    <div class="mkt-tab" onclick="switchTab(this,'crypto')">₿ Crypto</div>
+    <div class="mkt-tab" onclick="switchTab(this,'psx')">🇵🇰 PSX</div>
+    <div class="mkt-tab" onclick="switchTab(this,'gold')">🥇 Gold</div>
+    <div class="mkt-tab" onclick="switchTab(this,'us')">📈 US Stocks</div>
+  </div>
+
+  <div class="mkt-grid">
+    <!-- CRYPTO -->
+    <div class="mkt-card" data-cat="crypto" onclick="openAsset('btc')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon">₿</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Bitcoin</div>
+          <div class="mkt-card-sub">BTC/USD · Top crypto by market cap</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"BINANCE:BTCUSDT","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="crypto" onclick="openAsset('eth')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon">Ξ</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Ethereum</div>
+          <div class="mkt-card-sub">ETH/USD · DeFi & smart contracts layer</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"BINANCE:ETHUSDT","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <!-- PSX -->
+    <div class="mkt-card" data-cat="psx" onclick="openAsset('kse')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon">🇵🇰</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">KSE-100 Index</div>
+          <div class="mkt-card-sub">Pakistan Stock Exchange · 100 blue chips</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"PSX:KSE100INDEX","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="psx" onclick="openAsset('engro')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon" style="font-size:11px;background:#004400;color:#4ade80">ENGRO</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Engro Corporation</div>
+          <div class="mkt-card-sub">PSX · Largest PSX conglomerate</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"PSX:ENGRO","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="psx" onclick="openAsset('hbl')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon" style="font-size:11px;background:#002244;color:#60a5fa">HBL</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Habib Bank</div>
+          <div class="mkt-card-sub">PSX · Pakistan's largest bank</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"PSX:HBL","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <!-- GOLD / COMMODITIES -->
+    <div class="mkt-card" data-cat="gold" onclick="openAsset('gold')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon">🥇</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Gold Spot</div>
+          <div class="mkt-card-sub">XAU/USD · Safe haven & inflation hedge</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"TVC:GOLD","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="gold" onclick="openAsset('silver')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon">🥈</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Silver Spot</div>
+          <div class="mkt-card-sub">XAG/USD · Industrial & monetary metal</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"TVC:SILVER","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <!-- US STOCKS -->
+    <div class="mkt-card" data-cat="us" onclick="openAsset('sp')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon" style="font-size:10px;background:#1565c0">S&P</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">S&amp;P 500</div>
+          <div class="mkt-card-sub">US equities · 500 largest companies</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"SP:SPX","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="us" onclick="openAsset('ndx')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon" style="font-size:10px;background:#1a3a1a">NDX</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Nasdaq 100</div>
+          <div class="mkt-card-sub">Tech-heavy index · Top 100 non-financial</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"NASDAQ:NDX","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="us" onclick="openAsset('nvda')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon" style="font-size:10px;background:#1a2a00;color:#84cc16">NVDA</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">NVIDIA</div>
+          <div class="mkt-card-sub">NASDAQ · AI & GPU chip leader</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"NASDAQ:NVDA","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="us" onclick="openAsset('aapl')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon" style="font-size:10px;background:#1c1c1e;color:#e5e5ea">AAPL</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Apple</div>
+          <div class="mkt-card-sub">NASDAQ · World's largest company</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"NASDAQ:AAPL","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="us" onclick="openAsset('msft')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon" style="font-size:10px;background:#001a3a;color:#60a5fa">MSFT</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Microsoft</div>
+          <div class="mkt-card-sub">NASDAQ · Cloud & AI mega cap</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"NASDAQ:MSFT","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="us" onclick="openAsset('amzn')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon" style="font-size:10px;background:#1a1000;color:#f59e0b">AMZN</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Amazon</div>
+          <div class="mkt-card-sub">NASDAQ · E-commerce & AWS cloud</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"NASDAQ:AMZN","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+    <div class="mkt-card" data-cat="us" onclick="openAsset('tsla')" style="cursor:pointer;display:block;padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 16px 0">
+        <div class="mkt-card-icon" style="font-size:10px;background:#1a0000;color:#f87171">TSLA</div>
+        <div class="mkt-card-info">
+          <div class="mkt-card-name">Tesla</div>
+          <div class="mkt-card-sub">NASDAQ · EV & energy disruptor</div>
+        </div>
+      </div>
+      <div class="tradingview-widget-container" style="height:80px;pointer-events:none">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {"symbol":"NASDAQ:TSLA","width":"100%","height":80,"locale":"en","dateRange":"3M","colorTheme":"dark","isTransparent":true,"autosize":true,"largeChartUrl":"","noTimeScale":true,"chartOnly":true}
+        </script>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HEATMAPS ══ -->
+<section class="section" id="heatmaps" style="background:var(--bg2);padding-top:48px;padding-bottom:48px">
+  <div class="section-eyebrow">Visual Screeners</div>
+  <h2 class="section-title">Market <em>heatmaps</em> at a glance</h2>
+  <p class="section-sub">Spot what's hot, what's cold, and where money is rotating — across stocks, crypto, and ETFs.</p>
+
+  <!-- Heatmap tabs -->
+  <div style="display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:0;overflow-x:auto" id="hmap-tabs">
+    <button onclick="switchHmap('crypto')" id="htab-crypto" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid var(--gold);background:none;cursor:pointer;color:var(--gold);letter-spacing:.06em;white-space:nowrap">₿ CRYPTO</button>
+    <button onclick="switchHmap('stocks')" id="htab-stocks" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">📊 STOCKS</button>
+    <button onclick="switchHmap('etf')" id="htab-etf" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">🏦 ETFs</button>
+  </div>
+
+  <!-- Crypto Heatmap -->
+  <div id="hmap-crypto" style="height:500px">
+    <div class="tradingview-widget-container" style="height:500px">
+      <div class="tradingview-widget-container__widget" style="height:500px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js" async>
+      {
+        "dataSource": "Crypto",
+        "blockSize": "market_cap_calc",
+        "blockColor": "change",
+        "locale": "en",
+        "symbolUrl": "",
+        "colorTheme": "dark",
+        "isTransparent": true,
+        "hasTopBar": true,
+        "isDataSetEnabled": false,
+        "isZoomEnabled": true,
+        "hasSymbolTooltip": true,
+        "isMonoSize": false,
+        "width": "100%",
+        "height": "500"
+      }
+      </script>
+    </div>
+  </div>
+
+  <!-- Stock Heatmap -->
+  <div id="hmap-stocks" style="height:500px;display:none">
+    <div class="tradingview-widget-container" style="height:500px">
+      <div class="tradingview-widget-container__widget" style="height:500px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>
+      {
+        "exchanges": [],
+        "dataSource": "SPX500",
+        "grouping": "sector",
+        "blockSize": "market_cap_basic",
+        "blockColor": "change",
+        "locale": "en",
+        "symbolUrl": "",
+        "colorTheme": "dark",
+        "isTransparent": true,
+        "hasTopBar": true,
+        "isDataSetEnabled": true,
+        "isZoomEnabled": true,
+        "hasSymbolTooltip": true,
+        "isMonoSize": false,
+        "width": "100%",
+        "height": "500"
+      }
+      </script>
+    </div>
+  </div>
+
+  <!-- ETF Heatmap -->
+  <div id="hmap-etf" style="height:500px;display:none">
+    <div class="tradingview-widget-container" style="height:500px">
+      <div class="tradingview-widget-container__widget" style="height:500px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-etf-heatmap.js" async>
+      {
+        "dataSource": "AllUSEtf",
+        "blockSize": "aum",
+        "blockColor": "change",
+        "locale": "en",
+        "symbolUrl": "",
+        "colorTheme": "dark",
+        "isTransparent": true,
+        "hasTopBar": true,
+        "isDataSetEnabled": true,
+        "isZoomEnabled": true,
+        "hasSymbolTooltip": true,
+        "isMonoSize": false,
+        "width": "100%",
+        "height": "500"
+      }
+      </script>
+    </div>
+  </div>
+</section>
+
+<script>
+function switchHmap(which) {
+  ['crypto','stocks','etf'].forEach(id => {
+    const panel = document.getElementById('hmap-'+id);
+    const tab = document.getElementById('htab-'+id);
+    if (panel) panel.style.display = id === which ? 'block' : 'none';
+    if (tab) {
+      tab.style.borderBottomColor = id === which ? 'var(--gold)' : 'transparent';
+      tab.style.color = id === which ? 'var(--gold)' : 'var(--muted)';
+    }
+  });
+}
+</script>
+
+<!-- ══ FEATURES ══ -->
+<section class="section" id="features" style="background:var(--bg2)">
+  <div class="section-eyebrow">What You Get</div>
+  <h2 class="section-title">Built by a trader, <em>for traders</em></h2>
+  <p class="section-sub">Not a news aggregator. Real analysis, real tools, real positions — from someone with 2 years active in these markets.</p>
+
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">Macro Analysis</div>
+      <div class="feat-desc">Fed rate decisions, DXY moves, and global macro shifts explained in plain language with direct implications for your portfolio.</div>
+      <span class="feat-tag">US FOCUS</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">₿</div>
+      <div class="feat-title">Crypto Intelligence</div>
+      <div class="feat-desc">On-chain signals, BTC cycle analysis, altcoin screeners, and market structure breakdowns. No hype — only data-driven takes.</div>
+      <span class="feat-tag">BTC · ETH · ALTS</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🥇</div>
+      <div class="feat-title">Gold & Commodities</div>
+      <div class="feat-desc">XAU/XAG with real-rate and DXY correlation, oil price impact on PSX, and commodity supercycle tracking.</div>
+      <span class="feat-tag">XAU · XAG · OIL</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🇵🇰</div>
+      <div class="feat-title">PSX Deep Dive</div>
+      <div class="feat-desc">KSE-100 live charts, dividend stock screener, earnings calendar, and sector rotation analysis for Pakistani investors.</div>
+      <span class="feat-tag">KSE-100</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🧮</div>
+      <div class="feat-title">Portfolio Projector</div>
+      <div class="feat-desc">Enter your PSX holdings, monthly additions, and target return — see your financial freedom date calculated to the year.</div>
+      <span class="feat-tag">FREE TOOL</span>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📱</div>
+      <div class="feat-title">Social Signals</div>
+      <div class="feat-desc">Live market commentary on X, TikTok, and Snapchat. Follow @InvestorMind94 for instant trade ideas and macro alerts.</div>
+      <span class="feat-tag">X · TIKTOK · SNAP</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TOOLS ══ -->
+<section class="section" id="tools">
+  <div class="section-eyebrow">Free Tools</div>
+  <h2 class="section-title">Tools that give you an <em>unfair advantage</em></h2>
+  <p class="section-sub">Built from scratch. No login required. Shareable with anyone.</p>
+
+  <div class="tools-row">
+    <div class="tool-card">
+      <div class="tool-num">01</div>
+      <div class="tool-icon">🧮</div>
+      <div class="tool-title">PSX Portfolio Projector</div>
+      <div class="tool-desc">Input your current portfolio value, monthly savings, expected return, and time horizon. Get your financial freedom date with a year-by-year breakdown. The only tool of its kind for Pakistani investors.</div>
+      <div class="tool-cta">Open Tool →</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-num">02</div>
+      <div class="tool-icon">📈</div>
+      <div class="tool-title">Dividend Yield Screener</div>
+      <div class="tool-desc">Screen all 500+ PSX stocks by dividend yield, payout history, and sector. Filter for the highest-yielding blue chips suitable for passive income building.</div>
+      <div class="tool-cta" style="color:var(--muted)">Coming Soon</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-num">03</div>
+      <div class="tool-icon">🌐</div>
+      <div class="tool-title">Macro Dashboard</div>
+      <div class="tool-desc">US CPI, Fed Funds Rate, DXY, 10Y yield — all in one panel. See how macro shifts affect BTC, gold, and PSX in real time with historical correlation overlays.</div>
+      <div class="tool-cta" style="color:var(--muted)">Coming Soon</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-num">04</div>
+      <div class="tool-icon">🔔</div>
+      <div class="tool-title">Price Alert System</div>
+      <div class="tool-desc">Set custom price alerts for PSX stocks, BTC, ETH, gold, and S&P 500. Get notified via WhatsApp or email when your levels are hit.</div>
+      <div class="tool-cta" style="color:var(--muted)">Coming Soon</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SCREENER ══ -->
+<section class="section" id="screener" style="background:var(--bg);padding-top:48px;padding-bottom:48px">
+  <div class="section-eyebrow">Stock Screener</div>
+  <h2 class="section-title">Filter stocks by <em>fundamentals & technicals</em></h2>
+  <p class="section-sub">Screen US stocks, indices, forex and crypto by any indicator — P/E, RSI, moving averages, earnings, and more.</p>
+
+  <!-- Screener tabs -->
+  <div style="display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:0;overflow-x:auto" id="scr-tabs">
+    <button onclick="switchScr('stock')" id="stab-stock" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid var(--gold);background:none;cursor:pointer;color:var(--gold);letter-spacing:.06em;white-space:nowrap">📊 STOCKS</button>
+    <button onclick="switchScr('crypto')" id="stab-crypto" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">₿ CRYPTO</button>
+    <button onclick="switchScr('forex')" id="stab-forex" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">💱 FOREX</button>
+  </div>
+
+  <div id="scr-stock" style="height:600px">
+    <div class="tradingview-widget-container" style="height:600px">
+      <div class="tradingview-widget-container__widget" style="height:600px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+      {
+        "width": "100%",
+        "height": "600",
+        "defaultColumn": "overview",
+        "defaultScreen": "general",
+        "market": "america",
+        "showToolbar": true,
+        "colorTheme": "dark",
+        "locale": "en",
+        "isTransparent": true
+      }
+      </script>
+    </div>
+  </div>
+
+  <div id="scr-crypto" style="height:600px;display:none">
+    <div class="tradingview-widget-container" style="height:600px">
+      <div class="tradingview-widget-container__widget" style="height:600px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+      {
+        "width": "100%",
+        "height": "600",
+        "defaultColumn": "overview",
+        "defaultScreen": "general",
+        "market": "crypto",
+        "showToolbar": true,
+        "colorTheme": "dark",
+        "locale": "en",
+        "isTransparent": true
+      }
+      </script>
+    </div>
+  </div>
+
+  <div id="scr-forex" style="height:600px;display:none">
+    <div class="tradingview-widget-container" style="height:600px">
+      <div class="tradingview-widget-container__widget" style="height:600px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+      {
+        "width": "100%",
+        "height": "600",
+        "defaultColumn": "overview",
+        "defaultScreen": "general",
+        "market": "forex",
+        "showToolbar": true,
+        "colorTheme": "dark",
+        "locale": "en",
+        "isTransparent": true
+      }
+      </script>
+    </div>
+  </div>
+</section>
+
+<script>
+function switchScr(which) {
+  ['stock','crypto','forex'].forEach(id => {
+    const panel = document.getElementById('scr-'+id);
+    const tab = document.getElementById('stab-'+id);
+    if (panel) panel.style.display = id === which ? 'block' : 'none';
+    if (tab) {
+      tab.style.borderBottomColor = id === which ? 'var(--gold)' : 'transparent';
+      tab.style.color = id === which ? 'var(--gold)' : 'var(--muted)';
+    }
+  });
+}
+</script>
+
+<!-- ══ CRYPTO MARKET ══ -->
+<section class="section" id="crypto-market" style="background:var(--bg2);padding-top:48px;padding-bottom:48px">
+  <div class="section-eyebrow">Crypto Rankings</div>
+  <h2 class="section-title">Cryptocurrency <em>market cap</em> rankings</h2>
+  <p class="section-sub">Top coins ranked by market cap with live price, 24h change, volume, and market cap. Updated in real time.</p>
+  <div class="tradingview-widget-container" style="height:600px">
+    <div class="tradingview-widget-container__widget" style="height:600px"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-cryptocurrency-market.js" async>
+    {
+      "width": "100%",
+      "height": "600",
+      "defaultColumn": "overview",
+      "screener_type": "crypto_mkt",
+      "displayCurrency": "USD",
+      "colorTheme": "dark",
+      "locale": "en",
+      "isTransparent": true
+    }
+    </script>
+  </div>
+</section>
+
+<!-- ══ STOCK MARKET MOVERS ══ -->
+<section class="section" id="movers" style="background:var(--bg);padding-top:48px;padding-bottom:48px">
+  <div class="section-eyebrow">US Markets</div>
+  <h2 class="section-title">Today's top <em>gainers & losers</em></h2>
+  <p class="section-sub">The day's biggest movers in US equities — top 5 gaining, losing, and most active stocks updated with market activity.</p>
+  <div class="tradingview-widget-container" style="height:500px">
+    <div class="tradingview-widget-container__widget" style="height:500px"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js" async>
+    {
+      "colorTheme": "dark",
+      "dateRange": "12M",
+      "exchange": "US",
+      "showChart": true,
+      "locale": "en",
+      "largeChartUrl": "",
+      "isTransparent": true,
+      "showSymbolLogo": false,
+      "showFloatingTooltip": false,
+      "width": "100%",
+      "height": "500",
+      "plotLineColorGrowing": "rgba(41, 98, 255, 1)",
+      "plotLineColorFalling": "rgba(41, 98, 255, 1)",
+      "gridLineColor": "rgba(28, 23, 16, 1)",
+      "scaleFontColor": "rgba(120, 110, 90, 1)",
+      "belowLineFillColorGrowing": "rgba(41, 98, 255, 0.12)",
+      "belowLineFillColorFalling": "rgba(41, 98, 255, 0.12)",
+      "belowLineFillColorGrowingBottom": "rgba(41, 98, 255, 0)",
+      "belowLineFillColorFallingBottom": "rgba(41, 98, 255, 0)",
+      "symbolActiveColor": "rgba(41, 98, 255, 0.12)"
+    }
+    </script>
+  </div>
+</section>
+
+<!-- ══ FOREX ══ -->
+<section class="section" id="forex" style="background:var(--bg2);padding-top:48px;padding-bottom:48px">
+  <div class="section-eyebrow">Currency Markets</div>
+  <h2 class="section-title">Forex <em>cross rates</em> & heatmap</h2>
+  <p class="section-sub">Real-time currency movements — see which currencies are strengthening and weakening against each other.</p>
+
+  <div style="display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:0;overflow-x:auto" id="fx-tabs">
+    <button onclick="switchFx('cross')" id="ftab-cross" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid var(--gold);background:none;cursor:pointer;color:var(--gold);letter-spacing:.06em;white-space:nowrap">💱 CROSS RATES</button>
+    <button onclick="switchFx('heatmap')" id="ftab-heatmap" style="font-family:'DM Mono',monospace;font-size:11px;padding:10px 20px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:var(--muted);letter-spacing:.06em;white-space:nowrap">🌡 HEATMAP</button>
+  </div>
+
+  <div id="fx-cross" style="height:450px">
+    <div class="tradingview-widget-container" style="height:450px">
+      <div class="tradingview-widget-container__widget" style="height:450px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-forex-cross-rates.js" async>
+      {
+        "width": "100%",
+        "height": "450",
+        "currencies": ["EUR","USD","JPY","GBP","CHF","AUD","CAD","NZD"],
+        "isTransparent": true,
+        "colorTheme": "dark",
+        "locale": "en",
+        "backgroundColor": "#080604"
+      }
+      </script>
+    </div>
+  </div>
+
+  <div id="fx-heatmap" style="height:450px;display:none">
+    <div class="tradingview-widget-container" style="height:450px">
+      <div class="tradingview-widget-container__widget" style="height:450px"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-forex-heat-map.js" async>
+      {
+        "width": "100%",
+        "height": "450",
+        "currencies": ["EUR","USD","JPY","GBP","CHF","AUD","CAD","NZD","HKD"],
+        "isTransparent": true,
+        "colorTheme": "dark",
+        "locale": "en",
+        "backgroundColor": "#080604"
+      }
+      </script>
+    </div>
+  </div>
+</section>
+
+<script>
+function switchFx(which) {
+  ['cross','heatmap'].forEach(id => {
+    const panel = document.getElementById('fx-'+id);
+    const tab = document.getElementById('ftab-'+id);
+    if (panel) panel.style.display = id === which ? 'block' : 'none';
+    if (tab) {
+      tab.style.borderBottomColor = id === which ? 'var(--gold)' : 'transparent';
+      tab.style.color = id === which ? 'var(--gold)' : 'var(--muted)';
+    }
+  });
+}
+</script>
+
+<!-- ══ MARKET DATA TABLE ══ -->
+<section class="section" id="market-data" style="background:var(--bg);padding-top:48px;padding-bottom:48px">
+  <div class="section-eyebrow">Live Data</div>
+  <h2 class="section-title">Global market <em>data table</em></h2>
+  <p class="section-sub">OHLC data, price change, and volume across global markets in a sortable, filterable table.</p>
+  <div class="tradingview-widget-container" style="height:600px">
+    <div class="tradingview-widget-container__widget" style="height:600px"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+    {
+      "width": "100%",
+      "height": "600",
+      "symbolsGroups": [
+        {
+          "name": "Indices",
+          "originalName": "Indices",
+          "symbols": [
+            {"name":"SP:SPX","displayName":"S&P 500"},
+            {"name":"NASDAQ:NDX","displayName":"Nasdaq 100"},
+            {"name":"DJ:DJI","displayName":"Dow Jones"},
+            {"name":"PSX:KSE100INDEX","displayName":"KSE-100"}
+          ]
+        },
+        {
+          "name": "Crypto",
+          "originalName": "Crypto",
+          "symbols": [
+            {"name":"BINANCE:BTCUSDT","displayName":"Bitcoin"},
+            {"name":"BINANCE:ETHUSDT","displayName":"Ethereum"},
+            {"name":"BINANCE:BNBUSDT","displayName":"BNB"},
+            {"name":"BINANCE:SOLUSDT","displayName":"Solana"}
+          ]
+        },
+        {
+          "name": "Commodities",
+          "originalName": "Commodities",
+          "symbols": [
+            {"name":"TVC:GOLD","displayName":"Gold"},
+            {"name":"TVC:SILVER","displayName":"Silver"},
+            {"name":"NYMEX:CL1!","displayName":"Crude Oil"},
+            {"name":"NYMEX:NG1!","displayName":"Natural Gas"}
+          ]
+        },
+        {
+          "name": "Bonds",
+          "originalName": "Bonds",
+          "symbols": [
+            {"name":"TVC:US10Y","displayName":"US 10Y"},
+            {"name":"TVC:US02Y","displayName":"US 2Y"},
+            {"name":"TVC:DXY","displayName":"DXY"}
+          ]
+        }
+      ],
+      "showSymbolLogo": true,
+      "isTransparent": true,
+      "colorTheme": "dark",
+      "locale": "en",
+      "backgroundColor": "#080604"
+    }
+    </script>
+  </div>
+</section>
+
+<!-- ══ ECONOMIC CALENDAR ══ -->
+<section class="section" id="calendar" style="background:var(--bg2);padding-top:48px;padding-bottom:48px">
+  <div class="section-eyebrow">Events</div>
+  <h2 class="section-title">Economic <em>calendar</em></h2>
+  <p class="section-sub">Upcoming central bank decisions, CPI releases, NFP, earnings, and other market-moving events.</p>
+  <div class="tradingview-widget-container" style="height:600px">
+    <div class="tradingview-widget-container__widget" style="height:600px"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+    {
+      "colorTheme": "dark",
+      "isTransparent": true,
+      "width": "100%",
+      "height": "600",
+      "locale": "en",
+      "importanceFilter": "-1,0,1",
+      "countryFilter": "ar,au,br,ca,cn,de,es,fr,gb,id,il,in,it,jp,kr,mx,ng,nz,pk,tr,us,za"
+    }
+    </script>
+  </div>
+</section>
+
+<!-- ══ ANALYSIS CTA BAND ══ -->
+<div class="analysis-band">
+  <div class="analysis-left">
+    <div class="analysis-kicker">WEEKLY ANALYSIS</div>
+    <h3 class="analysis-title">Get the <em>macro picture</em> every week — free</h3>
+    <p class="analysis-sub">Every Sunday: what moved markets, what to watch next week, and my personal view on BTC, gold, and PSX. No spam, unsubscribe anytime.</p>
+  </div>
+  <div class="analysis-btns">
+    <button class="btn-gold" style="padding:14px 32px;font-size:13px">Subscribe Free</button>
+    <button class="btn-ghost" style="padding:14px 24px;font-size:13px">See Past Issues</button>
+  </div>
+</div>
+
+<!-- ══ MARKET NEWS ══ -->
+<section class="section" id="analysis" style="background:var(--bg)">
+  <div class="section-eyebrow">Market News</div>
+  <h2 class="section-title">Top stories from <em>the markets</em></h2>
+  <p class="section-sub">Breaking news across crypto, equities, forex, and macro — curated by TradingView in real time.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px">
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:12px">₿ Crypto & Macro</div>
+      <div class="tradingview-widget-container" style="height:500px">
+        <div class="tradingview-widget-container__widget" style="height:500px"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+        {
+          "feedMode": "market",
+          "market": "crypto",
+          "isTransparent": true,
+          "displayMode": "regular",
+          "width": "100%",
+          "height": "500",
+          "colorTheme": "dark",
+          "locale": "en"
+        }
+        </script>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:12px">📊 Stocks & Indices</div>
+      <div class="tradingview-widget-container" style="height:500px">
+        <div class="tradingview-widget-container__widget" style="height:500px"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+        {
+          "feedMode": "market",
+          "market": "stock",
+          "isTransparent": true,
+          "displayMode": "regular",
+          "width": "100%",
+          "height": "500",
+          "colorTheme": "dark",
+          "locale": "en"
+        }
+        </script>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ══ -->
+<section class="newsletter">
+  <h2 class="newsletter-title">Stay ahead of the <em>market</em></h2>
+  <p class="newsletter-sub">Weekly macro brief + PSX watchlist + crypto signals. Free. Straight to your inbox every Sunday morning.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Your email address">
+    <button class="btn-gold" style="padding:12px 24px;font-size:13px;white-space:nowrap" onclick="handleSub()">Subscribe Free</button>
+  </div>
+  <p class="newsletter-note" id="sub-note">No spam. Unsubscribe anytime. Read by investors in Pakistan, UAE, and beyond.</p>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Investor<span>Mind</span> <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);font-weight:400">94</span></div>
+      <p class="footer-tagline">Macro & crypto intelligence for investors who take markets seriously. Based in Dubai, UAE.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Markets</div>
+      <ul class="footer-links">
+        <li>PSX / KSE-100</li>
+        <li>Bitcoin & Crypto</li>
+        <li>Gold & Silver</li>
+        <li>US Stocks</li>
+        <li>Commodities</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Tools</div>
+      <ul class="footer-links">
+        <li>Portfolio Projector</li>
+        <li>Dividend Screener</li>
+        <li>Macro Dashboard</li>
+        <li>Price Alerts</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow</div>
+      <ul class="footer-links">
+        <li>X / Twitter</li>
+        <li>TikTok</li>
+        <li>Snapchat</li>
+        <li>Newsletter</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <strong>InvestorMind</strong>. All rights reserved.</p>
+    <p class="footer-disc">Not financial advice. All content is for educational and informational purposes only. Data shown is indicative and may be delayed. Always do your own research before making investment decisions.</p>
+  </div>
+</footer>
+
+<script>
+function switchTab(el, market) {
+  document.querySelectorAll('.mkt-tab').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.mkt-card').forEach(card => {
+    const cat = card.dataset.cat || 'all';
+    card.style.display = (market === 'all' || cat === market) ? 'block' : 'none';
+  });
+}
+
+function handleSub() {
+  const note = document.getElementById('sub-note');
+  note.textContent = '✓ You\'re on the list. First issue arrives this Sunday.';
+  note.style.color = '#c9a84c';
+}
+
+/* ══ LIVE PRICE ENGINE ══ */
+const PRICES = {
+  btc:  { price: 97340,  chg: 3.1,  up: true  },
+  eth:  { price: 3480,   chg: 2.6,  up: true  },
+  gold: { price: 2641,   chg: -0.4, up: false },
+  sp:   { price: 5912,   chg: 0.7,  up: true  },
+  xag:  { price: 30.42,  chg: -0.6, up: false },
+  kse:  { price: 82450,  chg: 1.2,  up: true  },
+};
+
+function fmt(n, dec=0) {
+  return n.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+}
+
+function applyPrice(key, price, chgPct) {
+  const up = chgPct >= 0;
+  const chgStr = (up ? '▲ +' : '▼ ') + Math.abs(chgPct).toFixed(1) + '%';
+  document.querySelectorAll(`[data-price="${key}"]`).forEach(el => {
+    el.textContent = el.dataset.prefix + fmt(price, el.dataset.dec ? parseInt(el.dataset.dec) : 0);
+  });
+  document.querySelectorAll(`[data-chg="${key}"]`).forEach(el => {
+    el.textContent = chgStr;
+    el.className = el.className.replace(/\b(up|dn)\b/g, '') + ' ' + (up ? 'up' : 'dn');
+  });
+}
+
+async function fetchCrypto() {
+  try {
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true', {cache:'no-store'});
+    const d = await r.json();
+    if (d.bitcoin) {
+      PRICES.btc = {price: d.bitcoin.usd, chg: parseFloat(d.bitcoin.usd_24h_change.toFixed(1)), up: d.bitcoin.usd_24h_change >= 0};
+      applyPrice('btc', PRICES.btc.price, PRICES.btc.chg);
+    }
+    if (d.ethereum) {
+      PRICES.eth = {price: d.ethereum.usd, chg: parseFloat(d.ethereum.usd_24h_change.toFixed(1)), up: d.ethereum.usd_24h_change >= 0};
+      applyPrice('eth', PRICES.eth.price, PRICES.eth.chg);
+    }
+  } catch(e) { /* keep fallback */ }
+}
+
+async function fetchGold() {
+  try {
+    /* Use Frankfurter as a free proxy for XAU — it tracks gold via currency cross */
+    const r = await fetch('https://api.frankfurter.app/latest?from=XAU&to=USD', {cache:'no-store'});
+    const d = await r.json();
+    if (d.rates && d.rates.USD) {
+      const price = parseFloat(d.rates.USD.toFixed(2));
+      /* Frankfurter doesn't give 24h change — keep last known chg */
+      PRICES.gold.price = price;
+      applyPrice('gold', price, PRICES.gold.chg);
+    }
+  } catch(e) { /* keep fallback */ }
+}
+
+function updateTicker() {
+  /* Ticker is now a TradingView Ticker Tape widget — no DOM update needed */
+}
+
+/* ══ MARKET OVERVIEW DATA ══ */
+const OV = {
+  btc:   { p: 97340,   chg: 3.1,   fmt: v => '$'+fmt(v) },
+  eth:   { p: 3480,    chg: 2.6,   fmt: v => '$'+fmt(v) },
+  mcap:  { p: 3.41e12, chg: 2.1,   fmt: v => '$'+fmtTcap(v) },
+  sp:    { p: 5912,    chg: 0.7,   fmt: v => fmt(v) },
+  ndx:   { p: 20840,   chg: 0.9,   fmt: v => fmt(v) },
+  dji:   { p: 44200,   chg: 0.5,   fmt: v => fmt(v) },
+  gold:  { p: 2641,    chg: -0.4,  fmt: v => '$'+fmt(v) },
+  silver:{ p: 30.42,   chg: -0.6,  fmt: v => '$'+v.toFixed(2) },
+  oil:   { p: 68.4,    chg: -0.8,  fmt: v => '$'+v.toFixed(1) },
+  dxy:   { p: 104.2,   chg: -0.2,  fmt: v => v.toFixed(1) },
+  y10:   { p: 4.42,    chg: 0.02,  fmt: v => v.toFixed(2)+'%', bpChg: true },
+  y2:    { p: 4.18,    chg: 0.00,  fmt: v => v.toFixed(2)+'%', bpChg: true },
+  kse:   { p: 82450,   chg: 1.2,   fmt: v => fmt(v) },
+};
+
+function fmtTcap(v) {
+  if (v >= 1e12) return (v/1e12).toFixed(2)+'T';
+  if (v >= 1e9)  return (v/1e9).toFixed(1)+'B';
+  return fmt(v);
+}
+
+function updateOvRow(id, key) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const d = OV[key];
+  const isUp = d.chg >= 0;
+  const pEl = el.querySelector('.ov-row-price');
+  const cEl = el.querySelector('.ov-row-chg');
+  if (pEl) pEl.textContent = d.fmt(d.p);
+  if (cEl) {
+    if (d.bpChg) {
+      cEl.textContent = (isUp ? '+' : '') + Math.round(d.chg*100)+'bp';
+    } else {
+      cEl.textContent = (isUp ? '+' : '') + d.chg.toFixed(2)+'%';
+    }
+    cEl.className = 'ov-row-chg ' + (Math.abs(d.chg) < 0.005 ? 'neu' : isUp ? 'up' : 'dn');
+  }
+}
+
+function updateAllOvChips() {
+  updateOvRow('ov-btc',    'btc');
+  updateOvRow('ov-eth',    'eth');
+  updateOvRow('ov-sp',     'sp');
+  updateOvRow('ov-ndx',    'ndx');
+  updateOvRow('ov-dji',    'dji');
+  updateOvRow('ov-gold',   'gold');
+  updateOvRow('ov-silver', 'silver');
+  updateOvRow('ov-oil',    'oil');
+  updateOvRow('ov-dxy',    'dxy');
+  updateOvRow('ov-10y',    'y10');
+  updateOvRow('ov-kse',    'kse');
+
+  /* Total market cap big display */
+  const mcapBig = document.getElementById('ov-mcap-big');
+  const mcapChg = document.getElementById('ov-mcap-chg');
+  if (mcapBig) mcapBig.textContent = '$' + fmtTcap(OV.mcap.p);
+  if (mcapChg) {
+    const isUp = OV.mcap.chg >= 0;
+    mcapChg.innerHTML = `<span class="${isUp?'up':'dn'}" style="font-family:'DM Mono',monospace;font-size:12px">${isUp?'+':''}${OV.mcap.chg.toFixed(2)}%</span>`;
+  }
+
+  /* BTC Dominance bar */
+  if (OV.btcDom) {
+    const btcD = OV.btcDom, ethD = OV.ethDom || 10, otherD = 100 - btcD - ethD;
+    const bd = document.getElementById('ov-btc-dom'), ed = document.getElementById('ov-eth-dom'), od = document.getElementById('ov-other-dom');
+    const bb = document.getElementById('ov-dom-btc-bar'), eb = document.getElementById('ov-dom-eth-bar'), ob = document.getElementById('ov-dom-other-bar');
+    if (bd) bd.textContent = btcD.toFixed(1)+'%';
+    if (ed) ed.textContent = ethD.toFixed(1)+'%';
+    if (od) od.textContent = otherD.toFixed(1)+'%';
+    if (bb) bb.style.flex = btcD;
+    if (eb) eb.style.flex = ethD;
+    if (ob) ob.style.flex = otherD;
+  }
+
+  /* Yield spread */
+  if (OV.y2) {
+    const spread = OV.y10.p - OV.y2.p;
+    const spreadEl = document.getElementById('ov-spread');
+    if (spreadEl) {
+      const bp = Math.round(spread * 100);
+      spreadEl.textContent = (bp >= 0 ? '+' : '') + bp + 'bp';
+      spreadEl.className = spread >= 0 ? 'up' : 'dn';
+    }
+  }
+
+  /* 2Y row */
+  updateOvRow('ov-2y', 'y2');
+
+  const el = document.getElementById('ov-updated');
+  if (el) el.textContent = '⚡ ' + new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+}
+
+async function fetchCryptoGlobal() {
+  try {
+    const r = await fetch('https://api.coingecko.com/api/v3/global', {cache:'no-store'});
+    const d = await r.json();
+    const g = d.data;
+    if (g) {
+      OV.mcap.p = g.total_market_cap?.usd || OV.mcap.p;
+      OV.mcap.chg = parseFloat((g.market_cap_change_percentage_24h_usd || OV.mcap.chg).toFixed(2));
+      if (g.market_cap_percentage?.btc) OV.btcDom = g.market_cap_percentage.btc;
+      if (g.market_cap_percentage?.eth) OV.ethDom = g.market_cap_percentage.eth;
+    }
+  } catch(e) {}
+}
+
+async function fetchFredOv() {
+  /* FRED for 10Y and 2Y Treasury yields — FRED allows CORS from browsers */
+  const KEY = '117a648263901bfe0c44693926ce8b57';
+  const fetchSeries = async (id) => {
+    const url = `https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${KEY}&file_type=json&sort_order=desc&limit=3`;
+    const r = await fetch(url, {cache:'no-store'});
+    if (!r.ok) throw new Error('FRED '+r.status);
+    const j = await r.json();
+    const obs = (j.observations||[]).filter(o => o.value !== '.' && o.value !== null);
+    return obs.length ? parseFloat(obs[0].value) : null;
+  };
+  try {
+    const [y10, y2] = await Promise.allSettled([
+      fetchSeries('DGS10'),
+      fetchSeries('DGS2'),
+    ]);
+    if (y10.status === 'fulfilled' && y10.value != null) {
+      const prev = OV.y10.p;
+      OV.y10.p = y10.value;
+      OV.y10.chg = parseFloat((y10.value - prev).toFixed(2));
+    }
+    if (y2.status === 'fulfilled' && y2.value != null) {
+      const prev2 = OV.y2.p;
+      OV.y2.p = y2.value;
+      OV.y2.chg = parseFloat((y2.value - prev2).toFixed(2));
+    }
+  } catch(e) {}
+}
+
+async function fetchIndices() {
+  /* Use allorigins CORS proxy to get Yahoo Finance data for US indices + KSE */
+  const fetchYahoo = async (sym) => {
+    const encoded = encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/spark?symbols=${sym}&range=1d&interval=1d`);
+    const r = await fetch(`https://api.allorigins.win/get?url=${encoded}`, {cache:'no-store'});
+    if (!r.ok) throw new Error('proxy '+r.status);
+    const wrapper = await r.json();
+    return JSON.parse(wrapper.contents);
+  };
+
+  /* Fallback: try direct Yahoo first (sometimes works), then proxy */
+  const tryFetch = async (sym) => {
+    try {
+      const direct = await fetch(`https://query1.finance.yahoo.com/v8/finance/spark?symbols=${sym}&range=1d&interval=1d`, {cache:'no-store', mode:'cors'});
+      if (direct.ok) return await direct.json();
+    } catch(e) {}
+    return fetchYahoo(sym);
+  };
+
+  const parseQuote = (data, sym) => {
+    const result = data?.spark?.result?.find(s => s.symbol === sym);
+    if (!result?.response?.[0]) return null;
+    const q = result.response[0].meta;
+    if (!q?.regularMarketPrice) return null;
+    const price = q.regularMarketPrice;
+    const prev  = q.chartPreviousClose || q.previousClose || price;
+    const chg   = prev ? parseFloat(((price - prev) / prev * 100).toFixed(2)) : 0;
+    return { price, chg };
+  };
+
+  /* Fetch SP500, Nasdaq, Dow in one call */
+  try {
+    const d = await tryFetch('%5EGSPC%2C%5ENDX%2C%5EDJI');
+    const sp  = parseQuote(d, '^GSPC');
+    const ndx = parseQuote(d, '^NDX');
+    const dji = parseQuote(d, '^DJI');
+    if (sp)  { OV.sp.p  = Math.round(sp.price);  OV.sp.chg  = sp.chg; }
+    if (ndx) { OV.ndx.p = Math.round(ndx.price); OV.ndx.chg = ndx.chg; }
+    if (dji) { OV.dji.p = Math.round(dji.price); OV.dji.chg = dji.chg; }
+  } catch(e) {}
+
+  /* KSE-100 via Yahoo (PSX:^KSE100) */
+  try {
+    const d = await tryFetch('%5EKSE100');
+    const kse = parseQuote(d, '^KSE100');
+    if (kse) { OV.kse.p = Math.round(kse.price); OV.kse.chg = kse.chg; }
+  } catch(e) {}
+
+  /* DXY via Yahoo */
+  try {
+    const d = await tryFetch('DX-Y.NYB');
+    const dxy = parseQuote(d, 'DX-Y.NYB');
+    if (dxy) OV.dxy.p = parseFloat(dxy.price.toFixed(2));
+  } catch(e) {}
+
+  PRICES.sp = {price: OV.sp.p, chg: OV.sp.chg, up: OV.sp.chg >= 0};
+}
+
+async function fetchCommoditiesOv() {
+  /* Silver from Frankfurter (XAG) */
+  try {
+    const r = await fetch('https://api.frankfurter.app/latest?from=XAG&to=USD', {cache:'no-store'});
+    const d = await r.json();
+    if (d.rates?.USD) OV.silver.p = parseFloat(d.rates.USD.toFixed(2));
+  } catch(e) {}
+  /* Oil — WTI via Yahoo Finance */
+  try {
+    const r = await fetch('https://query1.finance.yahoo.com/v8/finance/spark?symbols=CL%3DF&range=1d&interval=1d', {cache:'no-store'});
+    if (r.ok) {
+      const d = await r.json();
+      const result = d?.spark?.result?.find(s => s.symbol === 'CL=F');
+      const price = result?.response?.[0]?.meta?.regularMarketPrice;
+      if (price) OV.oil.p = parseFloat(price.toFixed(1));
+    }
+  } catch(e) {}
+}
+
+async function refreshAll() {
+  await Promise.allSettled([
+    fetchCrypto(),
+    fetchCryptoGlobal(),
+    fetchGold(),
+    fetchFredOv(),
+    fetchIndices(),
+    fetchCommoditiesOv(),
+  ]);
+  /* Sync gold to OV */
+  OV.gold.p = PRICES.gold.price;
+  OV.btc.p  = PRICES.btc.price;  OV.btc.chg  = PRICES.btc.chg;
+  OV.eth.p  = PRICES.eth.price;  OV.eth.chg  = PRICES.eth.chg;
+  OV.kse.p  = PRICES.kse.price;  OV.kse.chg  = PRICES.kse.chg;
+  OV.silver.p = PRICES.xag.price || OV.silver.p;
+
+  updateAllOvChips();
+  updateTicker();
+  /* Apply all current prices to DOM elements */
+  Object.entries(PRICES).forEach(([k, v]) => applyPrice(k, v.price, v.chg));
+}
+
+/* Add data attributes to price elements so the engine can find them */
+function tagElements() {
+  /* Hero dashboard rows + market cards — target by content proximity */
+  const map = [
+    {sel: '.mkt-row:nth-child(1) .mkt-price', key:'btc', prefix:'$', dec:0},
+    {sel: '.mkt-row:nth-child(1) .mkt-chg',   key:'btc', type:'chg'},
+    {sel: '.mkt-row:nth-child(2) .mkt-price', key:'kse', prefix:'',  dec:0},
+    {sel: '.mkt-row:nth-child(2) .mkt-chg',   key:'kse', type:'chg'},
+    {sel: '.mkt-row:nth-child(3) .mkt-price', key:'gold',prefix:'$', dec:0},
+    {sel: '.mkt-row:nth-child(3) .mkt-chg',   key:'gold',type:'chg'},
+    {sel: '.mkt-row:nth-child(4) .mkt-price', key:'sp',  prefix:'',  dec:0},
+    {sel: '.mkt-row:nth-child(4) .mkt-chg',   key:'sp',  type:'chg'},
+    {sel: '.mkt-row:nth-child(5) .mkt-price', key:'eth', prefix:'$', dec:0},
+    {sel: '.mkt-row:nth-child(5) .mkt-chg',   key:'eth', type:'chg'},
+    /* Market grid cards — price/change now shown by TradingView Mini Chart widgets */
+  ];
+  map.forEach(({sel, key, prefix='', dec=0, type}) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    if (type === 'chg') { el.dataset.chg = key; }
+    else { el.dataset.price = key; el.dataset.prefix = prefix; el.dataset.dec = dec; }
+  });
+}
+
+/* ══ ASSET MODAL ══ */
+const ASSET_META = {
+  /* Crypto */
+  btc:    { name:'Bitcoin',         tick:'BTCUSD',  tvReal:'BINANCE:BTCUSDT', etf:null,            tvLink:'https://www.tradingview.com/symbols/BTCUSD/', icon:'₿',   iconBg:'#2a1f00', iconColor:'#f7931a', type:'crypto' },
+  eth:    { name:'Ethereum',        tick:'ETHUSD',  tvReal:'BINANCE:ETHUSDT', etf:null,            tvLink:'https://www.tradingview.com/symbols/ETHUSD/', icon:'Ξ',   iconBg:'#1a1a2a', iconColor:'#8a8aff', type:'crypto' },
+  /* Indices — real symbol + ETF comparison */
+  sp:     { name:'S&P 500',         tick:'SPX',     tvReal:'SP:SPX',          etf:{sym:'AMEX:SPY',   label:'SPY ETF'},  tvLink:'https://www.tradingview.com/symbols/SPX/',    icon:'500', iconBg:'#1565c0', iconColor:'#fff',    type:'index' },
+  ndx:    { name:'Nasdaq 100',      tick:'NDX',     tvReal:'NASDAQ:NDX',      etf:{sym:'NASDAQ:QQQ', label:'QQQ ETF'},  tvLink:'https://www.tradingview.com/symbols/NDX/',    icon:'100', iconBg:'#1a3a1a', iconColor:'#fff',    type:'index' },
+  dji:    { name:'Dow Jones',       tick:'DJI',     tvReal:'DJ:DJI',          etf:{sym:'AMEX:DIA',   label:'DIA ETF'},  tvLink:'https://www.tradingview.com/symbols/DJI/',    icon:'DJI', iconBg:'#2a1a3a', iconColor:'#fff',    type:'index' },
+  kse:    { name:'KSE-100',         tick:'PSX',     tvReal:'PSX:KSE100INDEX', etf:null,            tvLink:'https://www.tradingview.com/symbols/PSX-KSE100/', icon:'🇵🇰', iconBg:'#003a00', iconColor:'#fff', type:'index' },
+  /* Commodities */
+  gold:   { name:'Gold',            tick:'XAU/USD', tvReal:'TVC:GOLD',        etf:{sym:'AMEX:GLD',   label:'GLD ETF'},  tvLink:'https://www.tradingview.com/symbols/XAUUSD/', icon:'Au',  iconBg:'#2a2000', iconColor:'#f59e0b', type:'commodity' },
+  silver: { name:'Silver',          tick:'XAG/USD', tvReal:'TVC:SILVER',      etf:{sym:'AMEX:SLV',   label:'SLV ETF'},  tvLink:'https://www.tradingview.com/symbols/XAGUSD/', icon:'Ag',  iconBg:'#1e1e1e', iconColor:'#9ca3af', type:'commodity' },
+  oil:    { name:'Crude Oil (WTI)', tick:'WTI',     tvReal:'NYMEX:CL1!',      etf:{sym:'AMEX:USO',   label:'USO ETF'},  tvLink:'https://www.tradingview.com/symbols/USOIL/',  icon:'🛢',  iconBg:'#1a0a00', iconColor:'#ea580c', type:'commodity' },
+  /* Macro */
+  dxy:    { name:'US Dollar Index', tick:'DXY',     tvReal:'TVC:DXY',         etf:{sym:'AMEX:UUP',   label:'UUP ETF'},  tvLink:'https://www.tradingview.com/symbols/DXY/',    icon:'DXY', iconBg:'#001a2a', iconColor:'#60a5fa', type:'macro' },
+  y10:    { name:'US 10Y Yield',    tick:'DGS10',   tvReal:'TVC:US10Y',       etf:{sym:'NASDAQ:TLT', label:'TLT ETF'},  tvLink:'https://www.tradingview.com/symbols/US10Y/',  icon:'10Y', iconBg:'#001a0a', iconColor:'#34d399', type:'macro' },
+  y2:     { name:'US 2Y Yield',     tick:'DGS2',    tvReal:'TVC:US02Y',       etf:{sym:'NASDAQ:SHY', label:'SHY ETF'},  tvLink:'https://www.tradingview.com/symbols/US02Y/',  icon:'2Y',  iconBg:'#001a0a', iconColor:'#6ee7b7', type:'macro' },
+  /* US Stocks */
+  nvda:   { name:'NVIDIA',          tick:'NVDA',    tvReal:'NASDAQ:NVDA',     etf:null, tvLink:'https://www.tradingview.com/symbols/NASDAQ-NVDA/', icon:'N', iconBg:'#1a2a00', iconColor:'#84cc16', type:'stock' },
+  aapl:   { name:'Apple',           tick:'AAPL',    tvReal:'NASDAQ:AAPL',     etf:null, tvLink:'https://www.tradingview.com/symbols/NASDAQ-AAPL/', icon:'A', iconBg:'#1c1c1e', iconColor:'#e5e5ea', type:'stock' },
+  msft:   { name:'Microsoft',       tick:'MSFT',    tvReal:'NASDAQ:MSFT',     etf:null, tvLink:'https://www.tradingview.com/symbols/NASDAQ-MSFT/', icon:'M', iconBg:'#001a3a', iconColor:'#60a5fa', type:'stock' },
+  amzn:   { name:'Amazon',          tick:'AMZN',    tvReal:'NASDAQ:AMZN',     etf:null, tvLink:'https://www.tradingview.com/symbols/NASDAQ-AMZN/', icon:'Az', iconBg:'#1a1000', iconColor:'#f59e0b', type:'stock' },
+  tsla:   { name:'Tesla',           tick:'TSLA',    tvReal:'NASDAQ:TSLA',     etf:null, tvLink:'https://www.tradingview.com/symbols/NASDAQ-TSLA/', icon:'T', iconBg:'#1a0000', iconColor:'#f87171', type:'stock' },
+  /* PSX Stocks */
+  engro:  { name:'Engro Corporation', tick:'ENGRO', tvReal:'PSX:ENGRO',       etf:null, tvLink:'https://www.tradingview.com/symbols/PSX-ENGRO/', icon:'E', iconBg:'#004400', iconColor:'#4ade80', type:'stock' },
+  hbl:    { name:'Habib Bank',      tick:'HBL',     tvReal:'PSX:HBL',         etf:null, tvLink:'https://www.tradingview.com/symbols/PSX-HBL/',   icon:'H', iconBg:'#002244', iconColor:'#60a5fa', type:'stock' },
+};
+
+const ASSET_FUNDAMENTALS = {
+  btc:    [['Market Cap','mcap'],['24h Volume','vol_btc'],['Circulating Supply','~19.8M BTC'],['Max Supply','21M BTC'],['All-Time High','$108,364'],['Halving Cycle','~Apr 2028']],
+  eth:    [['Market Cap','mcap_eth'],['24h Volume','vol_eth'],['Circulating Supply','~120.5M ETH'],['Consensus','Proof of Stake'],['All-Time High','$4,878'],['ETH/BTC Ratio','~0.036']],
+  sp:     [['Companies','503'],['Annual Div. Yield','~1.3%'],['P/E Ratio (ttm)','~27x'],['YTD Return','+24%'],['Market Cap','~$46T'],['Sector Leader','Tech (32%)']],
+  ndx:    [['Companies','100'],['P/E Ratio (ttm)','~34x'],['YTD Return','+28%'],['Top Weight','AAPL ~9%'],['Market Cap','~$22T'],['Rebalanced','Quarterly']],
+  dji:    [['Companies','30'],['Div. Yield','~1.7%'],['P/E Ratio (ttm)','~25x'],['YTD Return','+18%'],['Price-Weighted','Yes'],['Oldest Index','Since 1896']],
+  kse:    [['Listed Cos.','550+'],['Market Cap','~PKR 15T'],['Div. Yield','~5%'],['YTD Return','+82%'],['Currency','PKR'],['Exchange','PSX, Karachi']],
+  gold:   [['Asset Type','Safe Haven'],['Annual Return (5yr)','~+12%'],['vs USD corr.','Negative'],['Central Bank Demand','Record high 2024'],['Supply Growth','~1.7%/yr'],['Use Case','Store of Value']],
+  silver: [['Industrial Use','~56% of demand'],['Gold/Silver Ratio','~87x'],['Annual Supply','~1.0B oz'],['vs Gold corr.','+0.75'],['Key Sectors','Solar, EVs, Electronics'],['Supply Growth','~2%/yr']],
+  oil:    [['Grade','WTI Light Sweet'],['OPEC+ Quota','~40M bpd'],['US Production','~13.5M bpd'],['Inventory (EIA)','Weekly'],['vs DXY corr.','Negative'],['Key Driver','China demand']],
+  dxy:    [['Currency Basket','6 currencies'],['EUR Weight','57.6%'],['JPY Weight','13.6%'],['GBP Weight','11.9%'],['Base Year','1973 = 100'],['vs Gold corr.','Negative']],
+  y10:    [['Issuer','US Treasury'],['Coupon','Fixed at issue'],['vs Inflation','Real yield watch'],['Fed Funds Rate','5.25–5.50%'],['Maturity','10 years'],['Auction','Monthly']],
+  y2:     [['Issuer','US Treasury'],['Fed Sensitive','Most sensitive'],['vs 10Y spread','Yield curve'],['Maturity','2 years'],['Auction','Monthly'],['Signal','Recession watch']],
+};
+
+/* ═══════════════════════════════════════════
+   LIGHTWEIGHT CHARTS — MODAL ENGINE
+   ═══════════════════════════════════════════ */
+
+let _tvWidget = null;     // TradingView widget instance
+let _lwSeries = null;     // active series
+let _currentKey = null;   // asset key
+let _currentTf  = '3M';   // timeframe
+let _currentType= 'candle'; // chart style
+let _currentEtf = false;  // showing ETF tab?
+
+/* ── Timeframe → days mapping ── */
+const TF_DAYS = { '1W':7, '1M':30, '3M':90, '6M':180, '1Y':365, '5Y':1825 };
+
+/* ── TradingView Widget ── */
+
+function renderTVWidget(key) {
+  const meta = ASSET_META[key];
+  const container = document.getElementById('tv-widget-container');
+  if (!container) return;
+
+  /* Destroy previous widget */
+  if (_tvWidget) { try { _tvWidget.remove(); } catch(e){} _tvWidget = null; }
+  container.innerHTML = '';
+
+  const isDark = document.documentElement.dataset.theme !== 'light';
+
+  _tvWidget = new TradingView.widget({
+    container_id: 'tv-widget-container',
+    symbol: meta.tvReal,
+    interval: 'D',
+    timezone: 'Etc/UTC',
+    theme: 'dark',
+    style: '1',           /* 1 = Candles */
+    locale: 'en',
+    toolbar_bg: '#080604',
+    enable_publishing: false,
+    hide_top_toolbar: false,
+    hide_legend: false,
+    save_image: false,
+    allow_symbol_change: true,
+    withdateranges: true,
+    hide_side_toolbar: false,
+    details: false,
+    hotlist: false,
+    calendar: false,
+    width: '100%',
+    height: '100%',
+    backgroundColor: '#080604',
+    gridColor: '#1c1710',
+    overrides: {
+      'paneProperties.background': '#080604',
+      'paneProperties.backgroundType': 'solid',
+      'paneProperties.vertGridProperties.color': '#1c1710',
+      'paneProperties.horzGridProperties.color': '#1c1710',
+      'scalesProperties.textColor': '#7a6e58',
+      'mainSeriesProperties.candleStyle.upColor': '#4ade80',
+      'mainSeriesProperties.candleStyle.downColor': '#f87171',
+      'mainSeriesProperties.candleStyle.borderUpColor': '#4ade80',
+      'mainSeriesProperties.candleStyle.borderDownColor': '#f87171',
+      'mainSeriesProperties.candleStyle.wickUpColor': '#4ade80',
+      'mainSeriesProperties.candleStyle.wickDownColor': '#f87171',
+    },
+  });
+}
+
+/* Keep these stubs so other code that calls them doesn't break */
+function buildTfBar() {}
+function switchChartType() {}
+function renderChart(key) { renderTVWidget(key); }
+
+/* ── OLD OHLC fetchers (kept for reference, no longer used by chart) ── */
+
+/* CoinGecko */
+async function fetchOHLC_Crypto(coin, days, wantCandle) {
+  if (wantCandle) {
+    const d = days <= 1 ? 1 : days <= 7 ? 7 : days <= 30 ? 30 : days <= 90 ? 90 : days <= 180 ? 180 : 365;
+    const res = await fetch(`https://api.coingecko.com/api/v3/coins/${coin}/ohlc?vs_currency=usd&days=${d}`,
+      { headers:{ 'Accept':'application/json' } });
+    if (!res.ok) throw new Error('CoinGecko OHLC '+res.status);
+    const raw = await res.json();
+    if (!Array.isArray(raw) || !raw.length) throw new Error('Empty CG OHLC');
+    /* deduplicate same-day bars (CG returns multiple per day for short ranges) */
+    const seen = new Set();
+    return raw.filter(([t])=>{ const d=String(Math.floor(t/86400000)); return seen.has(d)?false:seen.add(d); })
+              .map(([t,o,h,l,c])=>({ time:Math.floor(t/1000), open:o, high:h, low:l, close:c }));
+  } else {
+    const d = Math.min(days, 365);
+    const res = await fetch(`https://api.coingecko.com/api/v3/coins/${coin}/market_chart?vs_currency=usd&days=${d}&interval=daily`,
+      { headers:{ 'Accept':'application/json' } });
+    if (!res.ok) throw new Error('CoinGecko line '+res.status);
+    const data = await res.json();
+    return data.prices.map(([t,v])=>({ time: Math.floor(t/1000), value:v }));
+  }
+}
+
+/* Stooq — free, CORS-friendly CSV feed, no key needed.
+   Works for: SPY, QQQ, DIA, GLD, SLV, USO, UUP, TLT, SHY (ETFs),
+   and many indices as ^SPX, ^NDX, ^DJI, GC.F, SI.F, CL.F  */
+async function fetchOHLC_Stooq(ticker, days) {
+  /* Stooq CSV: d,o,h,l,c,v — newest row first */
+  const start = new Date(Date.now() - (days+30)*86400000).toISOString().slice(0,10).replace(/-/g,'');
+  const url = `https://stooq.com/q/d/l/?s=${encodeURIComponent(ticker)}&d1=${start}&i=d`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Stooq '+res.status);
+  const text = await res.text();
+  const lines = text.trim().split('\n').slice(1); // skip header
+  if (!lines.length || lines[0].startsWith('No data')) throw new Error('Stooq no data');
+  const bars = [];
+  for (const line of lines) {
+    const [date, o, h, l, c] = line.split(',');
+    if (!date || !c || c === 'null') continue;
+    bars.push({ time: date, open:+o, high:+h, low:+l, close:+c });
+  }
+  bars.sort((a,b) => a.time < b.time ? -1 : 1);
+  return bars.slice(-days);
+}
+
+async function fetchOHLC_FRED(series, days) {
+  /* FRED daily observations — line data only (no OHLC for yields/DXY) */
+  const startDate = new Date(Date.now() - (days+30) * 86400000).toISOString().slice(0,10);
+  const url = `https://api.stlouisfed.org/fred/series/observations?series_id=${series}&observation_start=${startDate}&sort_order=asc&api_key=117a648263901bfe0c44693926ce8b57&file_type=json`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('FRED '+res.status);
+  const data = await res.json();
+  const obs = data.observations.filter(o => o.value !== '.').map(o => ({ time:o.date, value:+o.value }));
+  if (!obs.length) throw new Error('FRED empty');
+  return obs;
+}
+
+/* ── Fetch dispatcher ── */
+async function fetchChartData(key, days, useEtf, chartType) {
+  const meta = ASSET_META[key];
+  const wantCandle = chartType === 'candle';
+
+  if (useEtf && meta.etf) {
+    /* ETF via Stooq — always has OHLC */
+    const ticker = meta.etf.sym.split(':')[1].toLowerCase();
+    return { data: await fetchOHLC_Stooq(ticker, days), isLine: false, src: meta.etf.label + ' · Stooq' };
+  }
+
+  if (meta.type === 'crypto') {
+    const coin = key === 'btc' ? 'bitcoin' : 'ethereum';
+    const isLine = !wantCandle;
+    return { data: await fetchOHLC_Crypto(coin, days, wantCandle), isLine, src: 'CoinGecko' };
+  }
+
+  if (meta.type === 'index') {
+    /* Stooq index tickers */
+    const tickers = { sp:'^spx', ndx:'^ndq', dji:'^dji', kse:'kse100.pk' };
+    return { data: await fetchOHLC_Stooq(tickers[key]||'^spx', days), isLine: false, src: 'Stooq' };
+  }
+
+  if (meta.type === 'commodity') {
+    const tickers = { gold:'gc.f', silver:'si.f', oil:'cl.f' };
+    return { data: await fetchOHLC_Stooq(tickers[key]||'gc.f', days), isLine: false, src: 'Stooq' };
+  }
+
+  if (meta.type === 'macro') {
+    const fredMap = { dxy:'DTWEXBGS', y10:'DGS10', y2:'DGS2' };
+    if (fredMap[key]) {
+      return { data: await fetchOHLC_FRED(fredMap[key], days), isLine: true, src: 'FRED · St. Louis Fed' };
+    }
+  }
+
+  throw new Error('No data source for ' + key);
+}
+
+/* ── Build / update LW chart ── */
+function buildLWChart(container) {
+  if (_lwChart) { try { _lwChart.remove(); } catch(e){} _lwChart = null; _lwSeries = null; }
+  _lwChart = LightweightCharts.createChart(container, {
+    width:  container.clientWidth  || 700,
+    height: container.clientHeight || 360,
+    layout: { background:{ color:'#080604' }, textColor:'#7a6e58' },
+    grid:   { vertLines:{ color:'#1c1710' }, horzLines:{ color:'#1c1710' } },
+    crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+    rightPriceScale: { borderColor:'#251f14' },
+    timeScale: { borderColor:'#251f14', timeVisible:true, secondsVisible:false },
+    handleScroll: true,
+    handleScale:  true,
+  });
+  /* Responsive resize */
+  const ro = new ResizeObserver(entries => {
+    for (const e of entries) {
+      if (_lwChart) _lwChart.applyOptions({ width: e.contentRect.width, height: e.contentRect.height });
+    }
+  });
+  ro.observe(container);
+  container._lwRO = ro;
+  return _lwChart;
+}
+
+function addSeries(chart, type, isLine) {
+  const up = '#4ade80', dn = '#f87171', gold = '#c9a84c';
+  if (isLine || type === 'line') {
+    return chart.addLineSeries({ color: gold, lineWidth:2, priceLineVisible:false });
+  }
+  if (type === 'area') {
+    return chart.addAreaSeries({ lineColor: gold, topColor:'rgba(201,168,76,.3)', bottomColor:'rgba(201,168,76,.02)', lineWidth:2, priceLineVisible:false });
+  }
+  /* candle */
+  return chart.addCandlestickSeries({
+    upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn,
+    wickUpColor: up, wickDownColor: dn, priceLineVisible:false,
+  });
+}
+
+async function renderChart(key, tf, chartType, useEtf) {
+  const lwEl    = document.getElementById('lw-chart');
+  const loading = document.getElementById('chart-loading');
+  const errDiv  = document.getElementById('chart-error');
+  const ohlcEl  = document.getElementById('modal-ohlc');
+  const srcEl   = document.getElementById('modal-data-src');
+
+  if (!lwEl) return;
+  loading.style.display = 'flex';
+  errDiv.style.display  = 'none';
+  ohlcEl.style.display  = 'none';
+
+  try {
+    const days = TF_DAYS[tf] || 90;
+    const { data, isLine, src } = await fetchChartData(key, days, useEtf, chartType);
+    if (!data || data.length === 0) throw new Error('Empty dataset');
+
+    loading.style.display = 'none';
+    srcEl.textContent = src;
+
+    buildLWChart(lwEl);
+    _lwSeries = addSeries(_lwChart, chartType, isLine);
+    _lwSeries.setData(data);
+    _lwChart.timeScale().fitContent();
+
+    /* Crosshair OHLC tooltip */
+    _lwChart.subscribeCrosshairMove(param => {
+      if (!param.time || !param.seriesData?.size) { ohlcEl.style.display='none'; return; }
+      const bar = param.seriesData.get(_lwSeries);
+      if (!bar) return;
+      if (bar.value !== undefined) {
+        ohlcEl.innerHTML = `<span style="color:var(--fg)">${bar.value.toFixed(4)}</span>`;
+      } else {
+        const c = bar.close >= bar.open ? '#4ade80' : '#f87171';
+        ohlcEl.innerHTML = `O <span style="color:${c}">${fmt2(bar.open)}</span>  H <span style="color:#4ade80">${fmt2(bar.high)}</span>  L <span style="color:#f87171">${fmt2(bar.low)}</span>  C <span style="color:${c}">${fmt2(bar.close)}</span>`;
+      }
+      ohlcEl.style.display = 'block';
+    });
+
+  } catch(err) {
+    console.warn('Chart data error:', err);
+    loading.style.display = 'none';
+    errDiv.style.display = 'flex';
+    document.getElementById('chart-err-link').href = ASSET_META[key]?.tvLink || '#';
+    srcEl.textContent = '';
+  }
+}
+
+function fmt2(v) {
+  if (v == null) return '—';
+  return v >= 1000 ? v.toLocaleString(undefined,{maximumFractionDigits:2}) : v.toPrecision(5);
+}
+
+/* ── Timeframe button builder ── */
+function buildTfBar(key, useEtf) {
+  const bar = document.getElementById('modal-tf-bar');
+  bar.innerHTML = '';
+  const tfs = ['1W','1M','3M','6M','1Y','5Y'];
+  tfs.forEach(tf => {
+    const b = document.createElement('button');
+    b.textContent = tf;
+    b.dataset.tf = tf;
+    const active = tf === _currentTf;
+    b.style.cssText = `font-family:'DM Mono',monospace;font-size:9px;padding:4px 8px;border:1px solid ${active?'rgba(201,168,76,.5)':'var(--rule2)'};background:${active?'rgba(201,168,76,.12)':'none'};color:${active?'var(--gold)':'var(--muted)'};border-radius:3px;cursor:pointer;letter-spacing:.04em`;
+    b.onclick = () => {
+      _currentTf = tf;
+      buildTfBar(key, useEtf);
+      renderChart(key, tf, _currentType, useEtf);
+    };
+    bar.appendChild(b);
+  });
+}
+
+/* ── Chart type switcher (candle/line/area tabs) ── */
+function switchChartType(type, btn) {
+  _currentType = type;
+  document.querySelectorAll('.chart-type-btn').forEach(b => b.classList.remove('active-ct'));
+  if (btn) btn.classList.add('active-ct');
+  renderChart(_currentKey, _currentTf, type, _currentEtf);
+}
+
+/* ── ETF tab switcher (in sidebar footer) ── */
+function switchToEtf(useEtf) {
+  _currentEtf = useEtf;
+  document.querySelectorAll('.etf-tab-btn').forEach(b => {
+    const isActive = b.dataset.etf === String(useEtf);
+    b.style.borderBottomColor = isActive ? '#c9a84c' : 'transparent';
+    b.style.color = isActive ? '#c9a84c' : '#7a6e58';
+  });
+  buildTfBar(_currentKey, useEtf);
+  renderChart(_currentKey, _currentTf, _currentType, useEtf);
+}
+
+/* ── Main open function ── */
+function openAsset(key) {
+  const meta = ASSET_META[key];
+  if (!meta) return;
+  _currentKey  = key;
+  _currentEtf  = false;
+
+  /* ── Header ── */
+  const iconEl = document.getElementById('modal-icon');
+  iconEl.textContent = meta.icon;
+  iconEl.style.background = meta.iconBg;
+  iconEl.style.color = meta.iconColor;
+  document.getElementById('modal-name').textContent = meta.name;
+  document.getElementById('modal-tick').textContent = meta.tick;
+  document.getElementById('modal-tv-link').href = meta.tvLink;
+
+  /* ── Price / change ── */
+  const d = OV[key] || {};
+  const priceEl = document.getElementById('modal-price');
+  const chgEl   = document.getElementById('modal-chg');
+  if (d.fmt && d.p) priceEl.textContent = d.fmt(d.p);
+  if (d.chg !== undefined) {
+    const isUp = d.chg >= 0;
+    chgEl.textContent = d.bpChg
+      ? (isUp?'+':'')+Math.round(d.chg*100)+'bp'
+      : (isUp?'+':'')+d.chg.toFixed(2)+'%';
+    chgEl.style.color = isUp ? '#4ade80' : '#f87171';
+    chgEl.style.fontFamily = "'DM Mono',monospace";
+    chgEl.style.fontSize = '12px';
+  }
+
+  /* ── Kick off TradingView widget ── */
+  renderTVWidget(key);
+
+  /* ── Fundamentals sidebar ── */
+  const sidebar = document.getElementById('modal-sidebar');
+  const rows = ASSET_FUNDAMENTALS[key] || [];
+
+  /* Asset / ETF tab switcher at top of sidebar */
+  let etfTabHtml = '';
+  if (meta.etf) {
+    etfTabHtml = `<div style="display:flex;gap:0;margin-bottom:12px;border-bottom:1px solid var(--rule)">
+      <button class="etf-tab-btn" data-etf="false" onclick="switchToEtf(false)"
+        style="font-family:'DM Mono',monospace;font-size:9px;padding:6px 12px;border:none;background:none;cursor:pointer;border-bottom:2px solid #c9a84c;color:#c9a84c;letter-spacing:.04em">${meta.tick}</button>
+      <button class="etf-tab-btn" data-etf="true" onclick="switchToEtf(true)"
+        style="font-family:'DM Mono',monospace;font-size:9px;padding:6px 12px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;color:#7a6e58;letter-spacing:.04em">${meta.etf.label}</button>
+    </div>`;
+  }
+
+  /* Build sidebar with TV Technical Analysis + Symbol Info widgets */
+  const tvSym = encodeURIComponent(meta.tvReal);
+  sidebar.innerHTML = etfTabHtml +
+    /* Technical Analysis Widget */
+    `<div class="modal-section-hd">Technical Rating</div>
+     <div class="tradingview-widget-container" id="modal-ta-widget" style="height:170px;margin-bottom:4px">
+       <div class="tradingview-widget-container__widget"></div>
+       <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+       {"interval":"1D","width":"100%","isTransparent":true,"height":170,"symbol":"${meta.tvReal}","showIntervalTabs":false,"displayMode":"single","locale":"en","colorTheme":"dark"}
+       <\/script>
+     </div>` +
+    `<div class="modal-section-hd">Fundamentals</div>` +
+    rows.map(([label, val]) => {
+      let v = val;
+      if (val === 'mcap'     && OV.mcap?.p) v = '$'+fmtTcap(OV.mcap.p);
+      if (val === 'mcap_eth' && OV.mcap?.p) v = '$'+fmtTcap(OV.mcap.p * (OV.ethDom||10)/100);
+      if (val === 'vol_btc') v = '$'+fmtTcap((OV.btc?.p||97000)*900);
+      if (val === 'vol_eth') v = '$'+fmtTcap((OV.eth?.p||3400)*5e6);
+      return `<div class="modal-stat"><span class="modal-stat-label">${label}</span><span class="modal-stat-val">${v}</span></div>`;
+    }).join('') +
+    `<div class="modal-section-hd" style="margin-top:14px">External Links</div>
+     <a href="${meta.tvLink}" target="_blank" rel="noopener" class="modal-stat" style="text-decoration:none;cursor:pointer">
+       <span class="modal-stat-label">📊 TradingView Chart</span><span style="color:var(--gold);font-size:11px">↗</span>
+     </a>` +
+    (meta.etf ? `<a href="https://www.tradingview.com/symbols/${meta.etf.sym.replace(':','-')}/" target="_blank" rel="noopener" class="modal-stat" style="text-decoration:none;cursor:pointer"><span class="modal-stat-label">📈 ${meta.etf.label} on TV</span><span style="color:var(--gold);font-size:11px">↗</span></a>` : '') +
+    `<a href="https://finance.yahoo.com/quote/${encodeURIComponent(meta.tick)}" target="_blank" rel="noopener" class="modal-stat" style="text-decoration:none;cursor:pointer">
+       <span class="modal-stat-label">🔗 Yahoo Finance</span><span style="color:var(--gold);font-size:11px">↗</span>
+     </a>
+     <a href="https://www.investing.com/search/?q=${encodeURIComponent(meta.name)}" target="_blank" rel="noopener" class="modal-stat" style="text-decoration:none;cursor:pointer">
+       <span class="modal-stat-label">🔗 Investing.com</span><span style="color:var(--gold);font-size:11px">↗</span>
+     </a>` +
+    (meta.type === 'crypto' ? `<a href="https://www.coingecko.com/en/coins/${key==='btc'?'bitcoin':'ethereum'}" target="_blank" rel="noopener" class="modal-stat" style="text-decoration:none;cursor:pointer"><span class="modal-stat-label">🔗 CoinGecko</span><span style="color:var(--gold);font-size:11px">↗</span></a>` : '');
+
+  /* ── Show modal ── */
+  const modal = document.getElementById('asset-modal');
+  modal.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => { modal.style.opacity = '1'; });
+}
+
+function closeAssetModal() {
+  if (_tvWidget) { try { _tvWidget.remove(); } catch(e){} _tvWidget=null; }
+  const c = document.getElementById('tv-widget-container'); if(c) c.innerHTML='';
+  const modal = document.getElementById('asset-modal');
+  modal.style.opacity = '0';
+  setTimeout(() => { modal.style.display = 'none'; document.body.style.overflow = ''; }, 180);
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAssetModal(); });
+
+/* X / Twitter links */
+document.querySelectorAll('.btn-gold').forEach(btn => {
+  if (btn.textContent.includes('Follow on X')) {
+    btn.onclick = () => window.open('https://x.com/InvestorMind94', '_blank');
+  }
+});
+
+/* ═══════════════════════════════════════════
+   TV MINI CHART — inject on first hover
+   ═══════════════════════════════════════════ */
+function initMiniPopups() {
+  document.querySelectorAll('.mkt-mini-popup[data-tvsym]').forEach(popup => {
+    let loaded = false;
+    const row = popup.closest('.mkt-row');
+    if (!row) return;
+    row.addEventListener('mouseenter', () => {
+      if (loaded) return;
+      loaded = true;
+      const sym = popup.dataset.tvsym;
+      const label = popup.dataset.label || sym;
+      const cfg = JSON.stringify({
+        symbol: sym, width: '100%', height: 180,
+        locale: 'en', dateRange: '1W', colorTheme: 'dark',
+        isTransparent: true, autosize: false, largeChartUrl: ''
+      });
+      const inner = document.createElement('div');
+      inner.style.cssText = 'position:relative;height:180px;overflow:hidden';
+      inner.innerHTML =
+        '<span style="position:absolute;top:6px;left:10px;font-family:\'DM Mono\',monospace;font-size:9px;letter-spacing:.07em;color:#c9a84c;z-index:2;text-transform:uppercase;pointer-events:none">' + label + '</span>' +
+        '<div class="tradingview-widget-container" style="height:180px">' +
+          '<div class="tradingview-widget-container__widget"></div>' +
+        '</div>';
+      popup.appendChild(inner);
+      /* Dynamically load the script */
+      const s = document.createElement('script');
+      s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
+      s.async = true;
+      s.textContent = cfg;
+      inner.querySelector('.tradingview-widget-container').appendChild(s);
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════
+   LIVE SPARKLINES — draw real 7-day history
+   ═══════════════════════════════════════════ */
+
+/* Convert array of prices into SVG polyline points, normalized to 28px height */
+function pricesToPoints(prices) {
+  if (!prices || prices.length < 2) return null;
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
+  const range = max - min || 1;
+  const n = prices.length;
+  return prices.map((p, i) => {
+    const x = (i / (n - 1)) * 60;
+    const y = 26 - ((p - min) / range) * 24; // 26 = bottom margin, 24 = usable height
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+}
+
+function drawSparkline(id, prices, isUp) {
+  const svg = document.getElementById('spark-' + id);
+  if (!svg) return;
+  const pts = pricesToPoints(prices);
+  if (!pts) return;
+  const color = isUp ? '#4ade80' : '#f87171';
+  svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linejoin="round"/>`;
+}
+
+async function fetchSparklines() {
+  try {
+    /* BTC + ETH — CoinGecko 7-day sparkline (free, no key) */
+    const cgUrl = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum&sparkline=true&price_change_percentage=7d';
+    const cgRes = await fetch(cgUrl, {cache:'no-store'});
+    if (cgRes.ok) {
+      const cgData = await cgRes.json();
+      cgData.forEach(coin => {
+        const sp = coin.sparkline_in_7d?.price;
+        if (!sp || sp.length < 2) return;
+        const isUp = (coin.price_change_percentage_7d_in_currency || 0) >= 0;
+        const key = coin.id === 'bitcoin' ? 'btc' : 'eth';
+        drawSparkline(key, sp, isUp);
+      });
+    }
+  } catch(e) {}
+
+  try {
+    /* Gold — frankfurter.app daily rates vs USD for past 7 days */
+    const end = new Date();
+    const start = new Date(); start.setDate(start.getDate() - 8);
+    const fmt = d => d.toISOString().slice(0,10);
+    const goldRes = await fetch(`https://api.frankfurter.app/${fmt(start)}..${fmt(end)}?base=XAU&symbols=USD`, {cache:'no-store'});
+    if (goldRes.ok) {
+      const goldData = await goldRes.json();
+      const vals = Object.values(goldData.rates || {}).map(r => r.USD).filter(Boolean);
+      if (vals.length >= 2) {
+        const isUp = vals[vals.length-1] >= vals[0];
+        drawSparkline('gold', vals, isUp);
+      }
+    }
+  } catch(e) {}
+
+  try {
+    /* S&P 500 — Yahoo Finance via allorigins proxy */
+    const spRes = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=10d'), {cache:'no-store'});
+    if (spRes.ok) {
+      const spData = await spRes.json();
+      const closes = spData?.chart?.result?.[0]?.indicators?.quote?.[0]?.close?.filter(Boolean);
+      if (closes && closes.length >= 2) {
+        const isUp = closes[closes.length-1] >= closes[0];
+        drawSparkline('sp', closes, isUp);
+      }
+    }
+  } catch(e) {}
+
+  try {
+    /* KSE-100 — Yahoo Finance via allorigins proxy */
+    const kseRes = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/%5EKSE100?interval=1d&range=10d'), {cache:'no-store'});
+    if (kseRes.ok) {
+      const kseData = await kseRes.json();
+      const closes = kseData?.chart?.result?.[0]?.indicators?.quote?.[0]?.close?.filter(Boolean);
+      if (closes && closes.length >= 2) {
+        const isUp = closes[closes.length-1] >= closes[0];
+        drawSparkline('kse', closes, isUp);
+      }
+    }
+  } catch(e) {}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  tagElements();
+  initMiniPopups();
+  /* Defer API calls until page is idle — keeps first paint fast */
+  if('requestIdleCallback' in window){
+    requestIdleCallback(()=>{
+      refreshAll();
+      fetchSparklines();
+      setInterval(refreshAll, 60000);
+      setInterval(fetchSparklines, 300000); /* sparklines refresh every 5 min */
+    },{timeout:6000});
+  } else {
+    setTimeout(()=>{
+      refreshAll();
+      fetchSparklines();
+      setInterval(refreshAll, 60000);
+      setInterval(fetchSparklines, 300000);
+    }, 3000);
+  }
+});
+</script>
+
+
+<style id="investormind-refresh-v2">
+/* InvestorMind homepage refresh — visual layer, existing market widgets retained */
+:root{--bg:#070707;--bg2:#0d0d0d;--bg3:#121212;--card:#101010;--gold:#d7b45a;--gold2:#f0d487;--gold3:#9b7935;--fg:#f4f0e7;--muted:#827b6c;--muted2:#b1a58d;--rule:#24211b;--rule2:#332c20}
+body{background:radial-gradient(ellipse at 72% 8%,rgba(201,168,76,.09),transparent 34%),var(--bg);}
+.ticker-bar{height:35px;box-shadow:0 1px 0 rgba(255,255,255,.05)}
+.nav{height:72px;padding:0 clamp(18px,4.5vw,72px);backdrop-filter:blur(14px);background:rgba(7,7,7,.94);border-bottom-color:#2a251a}
+.logo{font-size:24px}.nav-links{gap:clamp(14px,2.1vw,34px);font-size:11px}
+.btn-gold,.btn-ghost{border-radius:3px;transition:transform .2s,background .2s,border-color .2s}
+.btn-gold:hover,.btn-ghost:hover{transform:translateY(-2px)}
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);min-height:560px;max-width:1600px;margin:auto;border-bottom:1px solid #302819;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0 35% 0 0;background:radial-gradient(ellipse at 20% 50%,rgba(201,168,76,.12),transparent 62%);pointer-events:none}
+.hero-left{padding:clamp(48px,7vw,100px) clamp(24px,6vw,92px);gap:25px;border-right:1px solid #302819}
+.hero-eyebrow{font-size:10px;letter-spacing:.19em}.eyebrow-dot{box-shadow:0 0 14px var(--gold)}
+.hero-hl{font-size:clamp(42px,5.6vw,76px);line-height:1.08;letter-spacing:-.045em;max-width:850px}
+.hero-sub{font-size:clamp(15px,1.35vw,18px);line-height:1.8;max-width:590px;color:#b8b09f}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}.hero-social{margin-top:8px}
+.hero-right{display:block!important;padding:clamp(26px,4vw,58px);background:linear-gradient(145deg,rgba(24,20,13,.94),rgba(9,9,9,.98));align-self:stretch}
+.dashboard-label{font-size:10px;letter-spacing:.17em;padding-bottom:18px;border-bottom:1px solid #302819;margin-bottom:6px}
+.live-badge{border:1px solid rgba(215,180,90,.4);background:rgba(215,180,90,.09);color:var(--gold2);border-radius:2px;padding:4px 8px;font-size:9px}
+.mkt-rows{border:1px solid #302819;border-radius:5px;padding:4px 16px;background:rgba(0,0,0,.22)}
+.mkt-row{padding:17px 0;border-bottom:1px solid #282319}.mkt-row:last-child{border-bottom:0}
+.mkt-flag{width:37px;height:37px;border:1px solid #39301f;border-radius:4px;background:#17130c}
+.mkt-name{font-size:13px}.mkt-desc{font-size:10px;letter-spacing:.04em}.mkt-price{font-size:14px}.mkt-chg{font-size:10px}
+.market-data-note{max-width:1600px;margin:auto;padding:10px clamp(20px,5vw,76px);font:10px 'DM Mono',monospace;color:#827b6c;letter-spacing:.02em;background:#0b0a08;border-bottom:1px solid #211d15}
+.note-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin:0 8px 1px 0}
+.stats-strip{background:linear-gradient(90deg,#100d08,#151108,#100d08);border-bottom:1px solid #302819;border-top:1px solid #302819}
+.stat-cell{padding:25px 18px}.stat-val{font-size:30px;color:var(--gold2)}.stat-label{font-size:10px;letter-spacing:.13em}
+.section{padding:clamp(54px,6vw,88px) clamp(20px,5vw,76px);max-width:1600px;margin:0 auto}
+.section-eyebrow{letter-spacing:.2em;font-size:10px}.section-title{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.035em;line-height:1.18}.section-sub{max-width:700px;line-height:1.8;color:#a89f8d}
+.mkt-card,.ov-panel,.feat-card,.tool-card,.post-card{border:1px solid #302819!important;border-radius:5px!important;background:linear-gradient(145deg,#12100c,#0d0d0d)!important;transition:transform .22s,border-color .22s,box-shadow .22s}
+.mkt-card:hover,.ov-panel:hover,.feat-card:hover,.tool-card:hover,.post-card:hover{transform:translateY(-3px);border-color:#80672f!important;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+.features-grid,.tools-row,.posts-grid{gap:16px}
+.newsletter{background:radial-gradient(ellipse at center,rgba(201,168,76,.12),transparent 65%),#0d0b07;border-top:1px solid #302819;border-bottom:1px solid #302819}
+.newsletter-title{font-size:clamp(30px,4vw,46px)}
+footer{background:#060606;border-top:1px solid #302819}
+a{transition:color .2s}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media(max-width:900px){.nav{padding:0 20px}.nav-links{gap:13px}.hero{grid-template-columns:1fr  .9fr}.hero-left{padding:44px 28px}.hero-right{padding:28px 20px}}
+@media(max-width:768px){.nav{height:62px}.hero{grid-template-columns:1fr;min-height:0}.hero-left{padding:54px 22px 38px;border-right:0}.hero-hl{font-size:clamp(40px,10vw,58px)}.hero-right{display:block!important;padding:24px 20px 30px;border-top:1px solid #302819}.mkt-rows{padding:2px 12px}.mkt-row{gap:9px}.mkt-spark{display:none}.stats-strip{grid-template-columns:1fr 1fr}.stat-cell{padding:18px 10px}.section{padding:48px 20px}.market-data-note{line-height:1.6;padding:10px 20px}.nav-actions .btn-ghost{display:none}}
+@media(max-width:420px){.hero-cta a{width:100%;text-align:center}.mkt-desc{font-size:9px}.mkt-price{font-size:12px}.mkt-nums{min-width:78px}.logo{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+</body></html>
