@@ -116,6 +116,10 @@
     var clean = raw.replace(/\n+via [^\n]+$/, '').trim();
     var text = IM.esc(clean).replace(/\$([A-Z]{1,5}(?:\.[A-Z])?)\b/g, function (m, s) {
       return '<a class="tag" href="https://x.com/search?q=%24' + s + '" target="_blank" rel="noopener">$' + s + '</a>';
+    }).replace(/([\uD83C][\uDDE6-\uDDFF])([\uD83C][\uDDE6-\uDDFF])/g, function (m, a, b) {
+      /* flag emoji → small flag picture (Windows shows flag emoji as two letters) */
+      var cc = String.fromCharCode(a.charCodeAt(1) - 0xDDE6 + 97, b.charCodeAt(1) - 0xDDE6 + 97);
+      return '<img class="flag" src="https://flagcdn.com/w40/' + cc + '.png" alt="' + cc.toUpperCase() + '" width="20" height="15">';
     });
     var kind = /BREAKING/.test(raw) ? '<span class="wi-kind breaking">Breaking</span>'
       : '<span class="wi-kind">' + ({ news: 'News', alert: 'Price alert', odds: 'Odds', report: 'Report' }[i.kind] || i.kind) + '</span>';
