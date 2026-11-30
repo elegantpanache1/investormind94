@@ -125,7 +125,11 @@
       : '<span class="wi-kind">' + ({ news: 'News', alert: 'Price alert', odds: 'Odds', report: 'Report' }[i.kind] || i.kind) + '</span>';
     var cat = i.category ? '<span>' + IM.esc(i.category) + '</span>' : '';
     var imgs = (i.images || []).slice(0, 2);
-    var media = imgs.length ? '<div class="wi-imgs' + (imgs.length === 1 ? ' one' : '') + '">' + imgs.map(function (u) {
+    var pub = i.source_image && /^https:\/\//.test(i.source_image) && i.link && (IM.storyView || !imgs.length);
+    if (pub) imgs = [];
+    var media = pub ? '<a class="wi-pub" href="' + IM.esc(i.link) + '" target="_blank" rel="noopener nofollow">' +
+      '<img loading="lazy" referrerpolicy="no-referrer" src="' + IM.esc(i.source_image) + '" alt="Photo for: ' + IM.esc(clean.slice(0, 90)) +
+      '" onerror="this.parentNode.remove()"><span>Image: ' + IM.esc(i.source || 'publisher') + '</span></a>' : imgs.length ? '<div class="wi-imgs' + (imgs.length === 1 ? ' one' : '') + '">' + imgs.map(function (u) {
       return '<img loading="lazy" src="' + IM.API + u + '" alt="Image for: ' + IM.esc(clean.slice(0, 90)) + '">';
     }).join('') + '</div>' : '';
     var page = 'https://investormind94.com/news.html' + (i.kind === 'news' && i.id ? '?id=' + encodeURIComponent(i.id) : '');
@@ -196,7 +200,7 @@
         '<div class="stat-s">' + IM.pct(v.change_pct) + ' · Yahoo, delayed</div></a>';
       var g = d.crypto_global;
       if (g) h += '<a class="stat stat-link" href="crypto.html"><div class="stat-l">Bitcoin dominance</div><div class="stat-v">' + g.btc_dominance.toFixed(1) + '%</div>' +
-        '<div class="stat-s">ETH ' + g.eth_dominance.toFixed(1) + '% · CoinGecko</div></a>';
+        '<div class="stat-s">' + (g.eth_dominance != null ? 'ETH ' + g.eth_dominance.toFixed(1) + '% · ' : '') + IM.esc(g.source || 'CoinGecko') + '</div></a>';
       el.innerHTML = h || '<p class="muted">Sentiment data is reconnecting…</p>';
     });
   };
