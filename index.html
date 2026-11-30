@@ -2326,7 +2326,77 @@ function switchFx(which) {
 <section class="section" id="analysis" style="background:var(--bg)">
   <div class="section-eyebrow">Market News</div>
   <h2 class="section-title">Top stories from <em>the markets</em></h2>
-  <p class="section-sub">Breaking news across crypto, equities, forex, and macro — curated by TradingView in real time.</p>
+  <p class="section-sub">Our live wire from @InvestorMind94, plus TradingView headlines across crypto, equities and macro.</p>
+  <!-- ══ INVESTORMIND WIRE (live feed from the X bot) ══ -->
+  <div class="imw" id="im-wire">
+    <div class="imw-head">
+      <div class="imw-title"><span class="imw-live"></span>InvestorMind Wire <span class="imw-sub">· live from @InvestorMind94</span></div>
+      <div class="imw-tabs" role="tablist">
+        <button class="imw-tab on" data-kind="">All</button>
+        <button class="imw-tab" data-kind="news">News</button>
+        <button class="imw-tab" data-kind="alert">Price alerts</button>
+        <button class="imw-tab" data-kind="odds">Odds</button>
+      </div>
+    </div>
+    <ul class="imw-list" id="imw-list"><li class="imw-empty">Loading the latest headlines…</li></ul>
+    <div class="imw-foot">Updates every minute · Headlines link to the original publisher · <a href="https://x.com/InvestorMind94" target="_blank" rel="noopener">Follow on X ↗</a></div>
+  </div>
+  <style>
+  .imw{margin-top:32px;background:var(--card);border:1px solid var(--rule2,#332c20);border-radius:14px;overflow:hidden}
+  .imw-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--rule,#24211b)}
+  .imw-title{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px}
+  .imw-sub{color:var(--muted,#827b6c);letter-spacing:.06em;text-transform:none}
+  .imw-live{width:8px;height:8px;border-radius:50%;background:#e04848;box-shadow:0 0 0 0 rgba(224,72,72,.6);animation:imwPulse 1.8s infinite}
+  @keyframes imwPulse{70%{box-shadow:0 0 0 8px rgba(224,72,72,0)}100%{box-shadow:0 0 0 0 rgba(224,72,72,0)}}
+  .imw-tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .imw-tab{font:600 11px/1 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;border:1px solid var(--rule2,#332c20);background:transparent;color:var(--muted2);cursor:pointer}
+  .imw-tab.on{background:var(--gold);border-color:var(--gold);color:#120e06}
+  .imw-list{list-style:none;margin:0;padding:0;max-height:460px;overflow-y:auto}
+  .imw-item{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 20px;border-bottom:1px solid var(--rule,#24211b)}
+  .imw-item:last-child{border-bottom:0}
+  .imw-time{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted,#827b6c);padding-top:3px;white-space:nowrap}
+  .imw-text{min-width:0;font-size:15px;line-height:1.55;color:var(--fg,#f4f0e7);overflow-wrap:anywhere}
+  .imw-text .tag{color:var(--gold);font-weight:600;text-decoration:none}
+  .imw-meta{margin-top:6px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted,#827b6c)}
+  .imw-meta a{color:var(--gold2,#f0d487);text-decoration:none}
+  .imw-kind{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:4px;background:rgba(201,168,76,.12);color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+  .imw-empty{padding:28px 20px;color:var(--muted,#827b6c);font-size:14px}
+  .imw-foot{padding:12px 20px;border-top:1px solid var(--rule,#24211b);font-size:12px;color:var(--muted,#827b6c)}
+  .imw-foot a{color:var(--gold);text-decoration:none}
+  @media (max-width:640px){.imw-item{grid-template-columns:1fr;gap:4px}.imw-head{padding:14px 16px}.imw-item{padding:12px 16px}}
+  </style>
+  <script>
+  (function(){
+    var FEED = window.IM_FEED_URL || 'https://investormind94-bot-production.up.railway.app/api/feed.json';
+    var list = document.getElementById('imw-list'), kind = '', LABEL = {news:'News', alert:'Price alert', odds:'Odds', report:'Report'};
+    function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function ago(t){var s=Math.max(0,Date.now()/1000-t);if(s<60)return 'now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}
+    function fmt(text){
+      return esc(text).replace(/\$([A-Z]{1,5}(?:\.[A-Z])?)\b/g,function(m,t){return '<a class="tag" href="https://x.com/search?q=%24'+t+'" target="_blank" rel="noopener">$'+t+'</a>';});
+    }
+    function render(items){
+      if(!items.length){list.innerHTML='<li class="imw-empty">No posts here yet — check back soon.</li>';return;}
+      list.innerHTML = items.map(function(i){
+        var src = i.link ? '<a href="'+esc(i.link)+'" target="_blank" rel="noopener nofollow">Read at '+esc(i.source||'source')+' ↗</a>' : (i.source?esc(i.source):'');
+        return '<li class="imw-item"><div class="imw-time" title="'+new Date(i.time*1000).toLocaleString()+'">'+ago(i.time)+'</div>'+
+               '<div class="imw-text">'+fmt(String(i.text||'').replace(/\n+via [^\n]+$/,''))+'<div class="imw-meta"><span class="imw-kind">'+(LABEL[i.kind]||i.kind)+'</span>'+src+'</div></div></li>';
+      }).join('');
+    }
+    function load(){
+      fetch(FEED+'?limit=40'+(kind?'&kind='+kind:''),{cache:'no-store'})
+        .then(function(r){return r.json();}).then(function(d){render(d.items||[]);})
+        .catch(function(){list.innerHTML='<li class="imw-empty">The live wire is reconnecting — headlines will appear shortly.</li>';});
+    }
+    document.querySelectorAll('#im-wire .imw-tab').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll('#im-wire .imw-tab').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on'); kind=b.getAttribute('data-kind'); load();
+      });
+    });
+    load(); setInterval(load, 60000);
+  })();
+  </script>
+
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px">
     <div>
