@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://investormind94.com/sitemap.xml

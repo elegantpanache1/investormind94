@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Investment Tools — PSX Projector &amp; US Debt Tracker | InvestorMind94</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N8VBQT1L74"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N8VBQT1L74');</script>
+<meta name="description" content="Free investor tools: the PSX portfolio projector (financial freedom calculator) and a live US national debt tracker.">
+<link rel="canonical" href="https://investormind94.com/tools.html">
+<meta property="og:site_name" content="InvestorMind94">
+<meta property="og:title" content="Free Investment Tools — PSX Projector &amp; US Debt Tracker | InvestorMind94">
+<meta property="og:description" content="Free investor tools: the PSX portfolio projector (financial freedom calculator) and a live US national debt tracker.">
+<meta property="og:url" content="https://investormind94.com/tools.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://investormind94.com/og-image-v3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@InvestorMind94">
+<meta name="twitter:title" content="Free Investment Tools — PSX Projector &amp; US Debt Tracker | InvestorMind94">
+<meta name="twitter:description" content="Free investor tools: the PSX portfolio projector (financial freedom calculator) and a live US national debt tracker.">
+<meta name="twitter:image" content="https://investormind94.com/og-image-v3.jpg">
+<meta name="theme-color" content="#080604">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://investormind94-bot-production.up.railway.app">
+<link rel="stylesheet" href="assets/site.css?v=3">
+
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@keyframes tickRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+/* TOOLS GRID */
+.tools-area{padding:48px}
+.tools-grid{display:flex;flex-direction:column;gap:1px;background:var(--rule)}
+.tools-grid>.tool-panel.full{width:100%}
+[id]{scroll-margin-top:80px}
+.tool-panel{background:var(--card);padding:36px;position:relative}
+.tool-panel.full{grid-column:span 2}
+.tool-badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:16px;display:inline-block}
+.badge-live{background:rgba(74,222,128,.12);color:var(--up)}
+.badge-soon{background:rgba(122,110,88,.12);color:var(--muted);border:1px solid var(--rule2)}
+.tool-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.tool-desc{font-size:13px;color:var(--muted2);line-height:1.7;margin-bottom:24px}
+/* CALCULATOR */
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.inputs-col{}
+.results-col{}
+.input-group{margin-bottom:20px}
+.input-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.input-val{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold)}
+.range-row{display:flex;align-items:center;gap:12px}
+.calc-range{flex:1;-webkit-appearance:none;height:3px;border-radius:2px;background:var(--rule2);outline:none;cursor:pointer}
+.calc-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 0 3px rgba(201,168,76,.2)}
+.calc-input{width:90px;background:var(--bg3);border:1px solid var(--rule2);color:var(--fg);padding:8px 10px;font-size:13px;font-family:'DM Mono',monospace;outline:none;text-align:right;transition:border-color .2s}
+.calc-input:focus{border-color:var(--gold3)}
+.result-card{background:var(--bg3);border:1px solid var(--rule2);padding:24px;margin-bottom:16px;position:relative;overflow:hidden}
+.result-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold3),var(--gold))}
+.result-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.result-value{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold)}
+.result-sub{font-size:12px;color:var(--muted2);margin-top:4px}
+.ff-banner{background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.03));border:1px solid rgba(201,168,76,.2);padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;gap:16px}
+.ff-icon{font-size:28px;line-height:1}
+.ff-label{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.ff-date{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold2)}
+/* TABLE */
+.proj-table-wrap{margin-top:28px;overflow-x:auto;border:1px solid var(--rule)}
+.proj-table{width:100%;border-collapse:collapse;font-size:12px}
+.proj-table th{background:var(--bg3);padding:10px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+.proj-table td{padding:9px 14px;border-bottom:1px solid var(--rule);font-family:'DM Mono',monospace;font-size:12px;white-space:nowrap}
+.proj-table tr:last-child td{border-bottom:none}
+.proj-table tr.ff-row td{background:rgba(201,168,76,.06);color:var(--gold);font-weight:700}
+.proj-table tr:hover td{background:var(--bg2)}
+/* COMING SOON TOOLS */
+.soon-panel{opacity:.6}
+.soon-preview{background:var(--bg3);border:1px solid var(--rule);padding:24px;text-align:center}
+.soon-icon{font-size:32px;margin-bottom:12px}
+.soon-text{font-size:12px;color:var(--muted);font-style:italic}
+/* DROPDOWN */
+.dd-item{display:flex;align-items:center;gap:12px;padding:11px 16px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--rule);transition:background .15s;cursor:pointer}
+.dd-item:last-child{border-bottom:none}
+.dd-item:hover{background:var(--bg2)}
+.dd-soon{opacity:.6}
+.dd-icon{font-size:20px;line-height:1;width:28px;text-align:center;flex-shrink:0}
+.dd-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.dd-sub{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+@media(max-width:768px){
+  .tools-area{padding:24px 20px}
+  .tools-grid{grid-template-columns:1fr}
+  .tool-panel.full{grid-column:span 1}
+  .calc-wrap{grid-template-columns:1fr}}
+.tools-area{max-width:var(--wrap);margin:0 auto}.tools-grid>*,.tool-panel,.tool-panel *{min-width:0}.proj-table-wrap{max-width:100%}</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="status" role="status" aria-label="Market hours"><div class="wrap"><span id="status-items"></span><span class="st-clock mono" id="status-clock"></span></div></div>
+<header class="nav">
+<div class="wrap nav-row">
+<a class="logo" href="index.html" aria-label="InvestorMind94 home"><span class="im">Investor</span><span class="m">Mind</span><sup>94</sup></a>
+<nav aria-label="Main"><ul class="menu"><li><button type="button" aria-expanded="false" aria-haspopup="true">Markets<span class="chev"></span></button><div class="dd"><a href="markets.html">Global overview</a><a href="crypto.html">Cryptocurrency</a><a href="stocks.html">US stocks</a><a href="psx.html">Pakistan PSX<small>KSE-100</small></a><a href="uae.html">UAE markets<small>DFM · ADX</small></a><a href="gold.html">Gold & commodities</a><a href="forex.html">Forex</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">News<span class="chev"></span></button><div class="dd"><a href="news.html">InvestorMind Wire<small>Live</small></a><a href="news.html#crypto">Crypto news</a><a href="news.html#markets">Markets & stocks</a><a href="news.html#economy">Economy & Fed</a><a href="news.html#geopolitics">Geopolitics</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">Research<span class="chev"></span></button><div class="dd"><a href="macro.html">Macro intelligence</a><a href="macro.html#fed">Federal Reserve odds</a><a href="macro.html#odds">Prediction markets</a><a href="analysis.html">Market analysis</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">Tools<span class="chev"></span></button><div class="dd"><a href="heatmaps.html">Heatmaps</a><a href="screener.html">Asset screener</a><a href="tools.html">Financial calculators</a></div></li><li><a href="calendar.html">Calendar</a></li></ul></nav>
+<div class="nav-cta"><button class="icon-btn" type="button" data-open-search aria-label="Search markets (press /)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<a class="btn btn-gold" href="https://x.com/InvestorMind94" target="_blank" rel="noopener">Follow on 𝕏</a></div>
+<div class="mob-tools"><button class="icon-btn" type="button" data-open-search aria-label="Search markets"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>
+</div>
+<div class="ticker" aria-label="Live prices"><div class="ticker-track" id="ticker-track"><span class="tk">Loading live prices…</span></div></div>
+<div class="mnav" id="mnav"><details><summary>Markets</summary><a href="markets.html">Global overview</a><a href="crypto.html">Cryptocurrency</a><a href="stocks.html">US stocks</a><a href="psx.html">Pakistan PSX</a><a href="uae.html">UAE markets</a><a href="gold.html">Gold & commodities</a><a href="forex.html">Forex</a></details><details><summary>News</summary><a href="news.html">InvestorMind Wire</a><a href="news.html#crypto">Crypto news</a><a href="news.html#markets">Markets & stocks</a><a href="news.html#economy">Economy & Fed</a><a href="news.html#geopolitics">Geopolitics</a></details><details><summary>Research</summary><a href="macro.html">Macro intelligence</a><a href="macro.html#fed">Federal Reserve odds</a><a href="macro.html#odds">Prediction markets</a><a href="analysis.html">Market analysis</a></details><details><summary>Tools</summary><a href="heatmaps.html">Heatmaps</a><a href="screener.html">Asset screener</a><a href="tools.html">Financial calculators</a></details><details><summary>Calendar</summary><a href="calendar.html">Economic calendar</a></details>
+<a class="mnav-x" href="https://x.com/InvestorMind94" target="_blank" rel="noopener">Follow @InvestorMind94 on 𝕏 ↗</a></div>
+</header>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search"><div class="search-box">
+<input id="search-in" type="search" placeholder="Search markets, coins, stocks, pages…" autocomplete="off" aria-label="Search">
+<div class="search-res" id="search-res"></div><div class="search-hint">Press Esc to close · / to open</div></div></div>
+<main id="main">
+<section class="page-hd"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Calculators</div><div class="eyebrow">Tools</div><h1>Investor <em>toolkit</em></h1><p>Practical calculators to plan your investing — more tools are on the way.</p></div></section><!-- TOOLS -->
+<div class="tools-area">
+<div class="tools-grid" id="coming-soon">
+
+  <!-- PORTFOLIO PROJECTOR — full width — moved below US Debt via JS -->
+  <div class="tool-panel full" id="psx-projector" style="order:2">
+    <span class="tool-badge badge-live">✦ Live Calculator</span>
+    <div class="tool-title">PSX Portfolio Projector</div>
+    <p class="tool-desc">Enter your current portfolio value, monthly savings, expected return, and time horizon. Get your financial freedom date with a full year-by-year breakdown.</p>
+
+    <div class="calc-wrap">
+      <!-- INPUTS -->
+      <div class="inputs-col">
+
+        <div class="input-group">
+          <div class="input-label">
+            Current Portfolio Value (PKR)
+            <span class="input-val" id="lbl-portfolio">Rs 500,000</span>
+          </div>
+          <div class="range-row">
+            <input class="calc-range" type="range" id="r-portfolio" min="0" max="10000000" step="50000" value="500000" oninput="syncInput('portfolio',this.value)">
+            <input class="calc-input" type="number" id="i-portfolio" value="500000" oninput="syncRange('portfolio',this.value)" placeholder="PKR">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">
+            Monthly Savings / SIP (PKR)
+            <span class="input-val" id="lbl-monthly">Rs 25,000</span>
+          </div>
+          <div class="range-row">
+            <input class="calc-range" type="range" id="r-monthly" min="0" max="500000" step="5000" value="25000" oninput="syncInput('monthly',this.value)">
+            <input class="calc-input" type="number" id="i-monthly" value="25000" oninput="syncRange('monthly',this.value)" placeholder="PKR">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">
+            Expected Annual Return (%)
+            <span class="input-val" id="lbl-return">18%</span>
+          </div>
+          <div class="range-row">
+            <input class="calc-range" type="range" id="r-return" min="5" max="50" step="0.5" value="18" oninput="syncInput('return',this.value)">
+            <input class="calc-input" type="number" id="i-return" value="18" oninput="syncRange('return',this.value)" placeholder="%">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">
+            Target Portfolio Value (PKR)
+            <span class="input-val" id="lbl-target">Rs 10,000,000</span>
+          </div>
+          <div class="range-row">
+            <input class="calc-range" type="range" id="r-target" min="1000000" max="100000000" step="500000" value="10000000" oninput="syncInput('target',this.value)">
+            <input class="calc-input" type="number" id="i-target" value="10000000" oninput="syncRange('target',this.value)" placeholder="PKR">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">
+            Dividend Yield (% p.a.)
+            <span class="input-val" id="lbl-div">8%</span>
+          </div>
+          <div class="range-row">
+            <input class="calc-range" type="range" id="r-div" min="0" max="20" step="0.5" value="8" oninput="syncInput('div',this.value)">
+            <input class="calc-input" type="number" id="i-div" value="8" oninput="syncRange('div',this.value)" placeholder="%">
+          </div>
+        </div>
+
+        <button class="btn-gold" style="width:100%;padding:14px;font-size:14px;margin-top:8px" onclick="calculate()">Calculate My Freedom Date →</button>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="results-col">
+        <div class="ff-banner" id="ff-banner">
+          <div class="ff-icon">🏆</div>
+          <div>
+            <div class="ff-label">Financial Freedom Date</div>
+            <div class="ff-date" id="ff-date">—</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="result-card">
+            <div class="result-label">Years to Freedom</div>
+            <div class="result-value" id="res-years">—</div>
+            <div class="result-sub" id="res-years-sub">at 18% p.a.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">Final Portfolio</div>
+            <div class="result-value" id="res-final">—</div>
+            <div class="result-sub">target value</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">Monthly Dividend</div>
+            <div class="result-value" id="res-div">—</div>
+            <div class="result-sub">at target, passive income</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">Total Invested</div>
+            <div class="result-value" id="res-invested">—</div>
+            <div class="result-sub">your own capital</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding:14px;background:var(--bg3);border:1px solid var(--rule);font-size:12px;color:var(--muted2);line-height:1.7">
+          <strong style="color:var(--gold)">⚡ InvestorMind94 Insight:</strong> At 18% returns (PSX historical average), every Rs 1,000 saved monthly becomes Rs 1 crore in ~12 years. Reinvest dividends for maximum compounding.
+        </div>
+      </div>
+    </div>
+
+    <!-- BREAKDOWN TABLE -->
+    <div class="proj-table-wrap" id="proj-table-wrap" style="display:none">
+      <table class="proj-table">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Age (est.)</th>
+            <th>Portfolio Value</th>
+            <th>Annual Dividend</th>
+            <th>Total Invested</th>
+            <th>Total Return</th>
+            <th>Return on Capital</th>
+          </tr>
+        </thead>
+        <tbody id="proj-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- US DEBT TRACKER -->
+  <div class="tool-panel full" id="us-debt" style="order:1">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <div>
+        <span class="tool-badge badge-live" style="margin-bottom:8px">✦ Live · Updated Daily</span>
+        <div class="tool-title" style="margin-bottom:4px">US National Debt Tracker</div>
+        <p class="tool-desc" style="margin-bottom:0">Live counter, historical chart, treasury reports and government spending.</p>
+      </div>
+      <!-- CoinGlass-style tool switcher -->
+      <div style="position:relative" id="tool-switcher-wrap">
+        <button onclick="toggleToolSwitcher()" style="display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--rule2);color:var(--muted2);padding:8px 14px;font-size:12px;font-family:'Space Grotesk',sans-serif;cursor:pointer;font-weight:600;letter-spacing:.04em;white-space:nowrap">
+          <span>Switch Tool</span><span style="font-size:9px;transition:transform .2s" id="ts-arrow">▼</span>
+        </button>
+        <div id="tool-switcher" style="display:none;position:absolute;top:100%;right:0;background:var(--card);border:1px solid var(--rule2);z-index:300;min-width:260px;margin-top:2px">
+          <div style="padding:8px 14px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)">Live Tools</div>
+          <a href="#us-debt" class="dd-item" onclick="closeSwitcher()" style="background:rgba(201,168,76,.05)">
+            <span class="dd-icon">🇺🇸</span>
+            <div><div class="dd-title">US Debt Tracker</div><div class="dd-sub">Live · Updated Daily</div></div>
+            <span style="font-size:9px;color:var(--gold);font-weight:700">● NOW</span>
+          </a>
+          <a href="#psx-projector" class="dd-item" onclick="closeSwitcher()">
+            <span class="dd-icon">📈</span>
+            <div><div class="dd-title">PSX Portfolio Projector</div><div class="dd-sub">Financial freedom calculator</div></div>
+            <span style="font-size:9px;color:var(--up)">LIVE</span>
+          </a>
+          <div style="padding:8px 14px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">Coming Q1–Q2 2027</div>
+          <div class="dd-item dd-soon"><span class="dd-icon">📊</span><div><div class="dd-title">PSX Dividend Screener</div><div class="dd-sub">Filter by yield, sector, payout</div></div><span style="font-size:9px;color:var(--muted)">SOON</span></div>
+          <div class="dd-item dd-soon"><span class="dd-icon">🎯</span><div><div class="dd-title">Position Size Calculator</div><div class="dd-sub">Risk-based trade sizing</div></div><span style="font-size:9px;color:var(--muted)">SOON</span></div>
+          <div class="dd-item dd-soon"><span class="dd-icon">₿</span><div><div class="dd-title">Bitcoin DCA Calculator</div><div class="dd-sub">Backtest + cycle projections</div></div><span style="font-size:9px;color:var(--muted)">SOON</span></div>
+          <div class="dd-item dd-soon"><span class="dd-icon">🏅</span><div><div class="dd-title">Gold Allocation Tool</div><div class="dd-sub">Optimal gold weighting</div></div><span style="font-size:9px;color:var(--muted)">SOON</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px">
+      <div class="result-card" style="border-top:2px solid var(--dn)">
+        <div class="result-label">Total National Debt</div>
+        <div id="debt-total" style="font-family:'DM Mono',monospace;font-size:17px;color:var(--dn);font-weight:500;margin:6px 0">Loading...</div>
+        <div class="result-sub">Debt to the Penny</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">Daily Change</div>
+        <div id="debt-daily" style="font-family:'DM Mono',monospace;font-size:17px;color:var(--dn);font-weight:500;margin:6px 0">—</div>
+        <div class="result-sub">vs previous day</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">Gov Spending (FY)</div>
+        <div id="spend-total" style="font-family:'DM Mono',monospace;font-size:17px;color:var(--dn);font-weight:500;margin:6px 0">Loading...</div>
+        <div class="result-sub" id="spend-sub">Current fiscal year</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">Debt Per Citizen</div>
+        <div id="debt-per-citizen" style="font-family:'DM Mono',monospace;font-size:17px;color:var(--dn);font-weight:500;margin:6px 0">~$122K</div>
+        <div class="result-sub">per American (pop ~335M)</div>
+      </div>
+    </div>
+
+    <!-- LIVE COUNTERS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+      <div style="background:var(--bg3);border:1px solid var(--rule2);padding:20px 24px;text-align:center">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:8px">⚡ Live National Debt</div>
+        <div id="debt-counter" style="font-family:'DM Mono',monospace;font-size:clamp(14px,2.2vw,30px);color:var(--dn);font-weight:500;letter-spacing:.02em">$40,770,000,000,000</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px" id="debt-source">Loading...</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--rule2);padding:20px 24px;text-align:center">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:8px">⚡ Live FY2026 Spending</div>
+        <div id="spend-counter" style="font-family:'DM Mono',monospace;font-size:clamp(14px,2.2vw,30px);color:var(--dn);font-weight:500;letter-spacing:.02em">$1,267,000,000,000</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px" id="spend-source">Est. · FY2026 YTD</div>
+      </div>
+    </div>
+
+    <!-- CHART -->
+    <div style="border:1px solid var(--rule2);margin-bottom:20px;background:var(--card)">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--rule)">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted2);text-transform:uppercase">Historical Debt Chart</div>
+        <div style="display:flex;gap:2px">
+          <button onclick="setChartRange(this,30)" style="font-size:11px;padding:4px 10px;background:var(--gold);color:#000;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:700">1M</button>
+          <button onclick="setChartRange(this,180)" style="font-size:11px;padding:4px 10px;background:var(--bg3);color:var(--muted2);border:1px solid var(--rule);cursor:pointer;font-family:'Space Grotesk',sans-serif">6M</button>
+          <button onclick="setChartRange(this,365)" style="font-size:11px;padding:4px 10px;background:var(--bg3);color:var(--muted2);border:1px solid var(--rule);cursor:pointer;font-family:'Space Grotesk',sans-serif">1Y</button>
+          <button onclick="setChartRange(this,1095)" style="font-size:11px;padding:4px 10px;background:var(--bg3);color:var(--muted2);border:1px solid var(--rule);cursor:pointer;font-family:'Space Grotesk',sans-serif">3Y</button>
+        </div>
+      </div>
+      <div style="padding:20px;position:relative;min-height:200px">
+        <canvas id="debt-chart" style="width:100%;height:200px"></canvas>
+        <div id="chart-loading" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)">Loading chart...</div>
+      </div>
+      <div style="padding:0 20px 12px;font-size:10px;color:var(--muted)" id="chart-source"></div>
+    </div>
+
+    <!-- TREASURY REPORTS + INSIGHT -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--muted2);text-transform:uppercase;margin-bottom:12px">Latest Treasury Reports</div>
+        <div style="border:1px solid var(--rule);overflow:hidden">
+          <table class="proj-table" style="font-size:11px;width:100%">
+            <thead><tr><th>Date</th><th>Reported Debt</th><th>Change</th></tr></thead>
+            <tbody id="treasury-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted);padding:20px">Loading...</td></tr></tbody>
+          </table>
+        </div>
+        <div style="margin-top:8px;font-size:10px;color:var(--muted)" id="table-source"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:13px;color:var(--muted2);line-height:1.8;padding:20px;background:var(--bg3);border:1px solid var(--rule);border-left:2px solid var(--gold);flex:1">
+          <strong style="color:var(--gold);display:block;margin-bottom:8px">⚡ InvestorMind94 View</strong>
+          The US adds ~$1T in new debt every 100 days. The debt ceiling is $41.1T — Congress will raise it again, as always. This is structurally bullish for gold and Bitcoin. Central banks are buying gold at record pace because they see this coming. Position accordingly.
+        </div>
+        <a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/" target="_blank" style="font-size:12px;color:var(--gold);text-decoration:none;border:1px solid rgba(201,168,76,.2);padding:10px 14px;display:flex;justify-content:space-between">
+          <span>US Treasury FiscalData (Official)</span><span>↗</span>
+        </a>
+        <a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/" target="_blank" style="font-size:12px;color:var(--muted2);text-decoration:none;border:1px solid var(--rule);padding:10px 14px;display:flex;justify-content:space-between">
+          <span>Monthly Treasury Statement</span><span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMING SOON GRID -->
+  <div style="order:3;background:var(--bg2);border-top:1px solid var(--rule)">
+    <div style="padding:28px 36px 16px;display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:4px">Coming Q1–Q2 2027</div>
+        <div style="font-size:17px;font-weight:600;color:var(--fg)">More Tools in Development</div>
+      </div>
+      <span class="tool-badge badge-soon" style="margin:0">4 Tools Planned</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border-top:1px solid var(--rule)">
+      <div class="tool-panel soon-panel" style="opacity:.65">
+        <span class="tool-badge badge-soon">Coming Soon</span>
+        <div class="tool-title" style="font-size:17px">PSX Dividend Screener</div>
+        <p class="tool-desc" style="font-size:12px">Filter KSE-100 stocks by yield, payout ratio, sector & growth rate.</p>
+        <div class="soon-preview"><div class="soon-icon">📊</div><div class="soon-text">Q1 2027</div></div>
+      </div>
+      <div class="tool-panel soon-panel" style="opacity:.65">
+        <span class="tool-badge badge-soon">Coming Soon</span>
+        <div class="tool-title" style="font-size:17px">Position Size Calculator</div>
+        <p class="tool-desc" style="font-size:12px">Risk-based position sizing. Input portfolio, stop-loss, risk % — get exact size.</p>
+        <div class="soon-preview"><div class="soon-icon">🎯</div><div class="soon-text">Q1 2027</div></div>
+      </div>
+      <div class="tool-panel soon-panel" style="opacity:.65">
+        <span class="tool-badge badge-soon">Coming Soon</span>
+        <div class="tool-title" style="font-size:17px">Bitcoin DCA Calculator</div>
+        <p class="tool-desc" style="font-size:12px">Historical DCA backtesting from 2017 + cycle model projections.</p>
+        <div class="soon-preview"><div class="soon-icon">₿</div><div class="soon-text">Q1 2027</div></div>
+      </div>
+      <div class="tool-panel soon-panel" style="opacity:.65">
+        <span class="tool-badge badge-soon">Coming Soon</span>
+        <div class="tool-title" style="font-size:17px">Gold Allocation Tool</div>
+        <p class="tool-desc" style="font-size:12px">Optimal gold weighting based on age, risk profile and portfolio size.</p>
+        <div class="soon-preview"><div class="soon-icon">🏅</div><div class="soon-text">Q2 2027</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="logo" href="index.html"><span class="im">Investor</span><span class="m">Mind</span><sup>94</sup></a>
+<p class="foot-tag">Macro, crypto, gold, PSX and UAE market intelligence. Based in Dubai, UAE.</p></div>
+<div><h4>Markets</h4><ul><li><a href="markets.html">Global overview</a></li><li><a href="crypto.html">Crypto</a></li><li><a href="stocks.html">US stocks</a></li><li><a href="psx.html">Pakistan PSX</a></li><li><a href="uae.html">UAE markets</a></li><li><a href="gold.html">Gold &amp; commodities</a></li><li><a href="forex.html">Forex</a></li></ul></div>
+<div><h4>News &amp; research</h4><ul><li><a href="news.html">InvestorMind Wire</a></li><li><a href="macro.html">Macro intelligence</a></li><li><a href="analysis.html">Market analysis</a></li><li><a href="calendar.html">Economic calendar</a></li><li><a href="heatmaps.html">Heatmaps</a></li><li><a href="screener.html">Asset screener</a></li><li><a href="tools.html">Calculators</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://x.com/InvestorMind94" target="_blank" rel="noopener">X / Twitter</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="disclaimer.html">Financial disclaimer</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
+</div>
+<div class="foot-bot"><span>© <span id="year">2026</span> InvestorMind94</span>
+<p>Not financial advice — see our <a href="disclaimer.html" style="color:inherit">disclaimer</a>. Crypto prices from Binance (USDT) and CoinGecko; other prices from Yahoo Finance and may be delayed. Charts by TradingView.</p></div>
+</div></footer>
+<script src="assets/site.js?v=3"></script>
+
+
+<script>
+const vals = {portfolio:500000,monthly:25000,'return':18,target:10000000,div:8};
+
+function fmt(n){
+  if(n>=10000000) return 'Rs '+(n/10000000).toFixed(2)+' Cr';
+  if(n>=100000) return 'Rs '+(n/100000).toFixed(1)+' L';
+  return 'Rs '+Math.round(n).toLocaleString();
+}
+function fmtShort(n){
+  if(n>=10000000) return (n/10000000).toFixed(1)+'Cr';
+  if(n>=100000) return (n/100000).toFixed(1)+'L';
+  return Math.round(n).toLocaleString();
+}
+
+function syncInput(key,v){
+  vals[key]=parseFloat(v)||0;
+  document.getElementById('i-'+key).value=v;
+  updateLabel(key);
+  calculate();
+}
+function syncRange(key,v){
+  vals[key]=parseFloat(v)||0;
+  const r=document.getElementById('r-'+key);
+  if(r) r.value=v;
+  updateLabel(key);
+  calculate();
+}
+function updateLabel(key){
+  const v=vals[key];
+  const el=document.getElementById('lbl-'+key);
+  if(!el) return;
+  if(key==='return') el.textContent=v+'%';
+  else if(key==='div') el.textContent=v+'%';
+  else el.textContent='Rs '+v.toLocaleString();
+}
+
+function calculate(){
+  const P=vals.portfolio;
+  const M=vals.monthly;
+  const r=vals['return']/100;
+  const target=vals.target;
+  const divRate=vals.div/100;
+  const rm=r/12;
+
+  let portfolio=P;
+  let totalInvested=P;
+  let year=0;
+  const rows=[];
+  const maxYears=50;
+
+  while(portfolio<target && year<maxYears){
+    year++;
+    for(let m=0;m<12;m++){
+      portfolio=portfolio*(1+rm)+M;
+      totalInvested+=M;
+    }
+    const annualDiv=portfolio*divRate;
+    const totalReturn=portfolio-totalInvested;
+    const roc=totalInvested>0?((totalReturn/totalInvested)*100):0;
+    rows.push({year,portfolio,annualDiv,totalInvested,totalReturn,roc});
+  }
+
+  // Results
+  const finalVal=rows.length>0?rows[rows.length-1].portfolio:P;
+  const monthlyDiv=finalVal*divRate/12;
+  const invested=rows.length>0?rows[rows.length-1].totalInvested:P;
+
+  const now=new Date();
+  const ffYear=now.getFullYear()+year;
+  const ffDate=year>=maxYears?'50+ years':ffYear+' (in '+year+' years)';
+
+  document.getElementById('ff-date').textContent=ffDate;
+  document.getElementById('res-years').textContent=year>=maxYears?'50+':year;
+  document.getElementById('res-years-sub').textContent='at '+vals['return']+'% p.a.';
+  document.getElementById('res-final').textContent=fmtShort(finalVal);
+  document.getElementById('res-div').textContent=fmtShort(monthlyDiv)+'/mo';
+  document.getElementById('res-invested').textContent=fmtShort(invested);
+
+  // Table
+  const tbody=document.getElementById('proj-tbody');
+  tbody.innerHTML='';
+  const estAge=30;
+  rows.forEach(row=>{
+    const isFf=row.portfolio>=target;
+    const tr=document.createElement('tr');
+    if(isFf) tr.className='ff-row';
+    tr.innerHTML=`
+      <td>${row.year}</td>
+      <td>${estAge+row.year}</td>
+      <td>Rs ${Math.round(row.portfolio).toLocaleString()}${isFf?' 🏆':''}</td>
+      <td>Rs ${Math.round(row.annualDiv).toLocaleString()}</td>
+      <td>Rs ${Math.round(row.totalInvested).toLocaleString()}</td>
+      <td>Rs ${Math.round(row.totalReturn).toLocaleString()}</td>
+      <td>${row.roc.toFixed(1)}%</td>
+    `;
+    tbody.appendChild(tr);
+    if(isFf) return false;
+  });
+  document.getElementById('proj-table-wrap').style.display='';
+}
+
+// Init labels
+['portfolio','monthly','return','target','div'].forEach(updateLabel);
+calculate();
+
+// ── US TREASURY DEBT TRACKER ──────────────────────────────
+const FRED_KEY = '';  // key now kept on the server
+// FRED series: GFDEBTN = Federal Debt (billions), GFDEGDQ188S = % of GDP
+// FRED allows browser fetch with api_key param — no CORS issues
+// Official Treasury "Debt to the Penny" as of Nov 25 2026: $40,770,711,005,867
+// ~$59.5B added in 3 days = ~$19.8B/day = ~$229,166/sec
+let debtBase = 40770711005867, debtRate = 229166;
+// Anchor to Nov 25 2026 (date of last official Treasury report)
+let debtBaseTime = new Date('2026-11-25T20:00:00Z').getTime();
+let allDebtRows = [], chartInstance = null, chartRange = 30;
+
+function fmtDebt(n){
+  if(n>=1e12) return '$'+(n/1e12).toFixed(3)+'T';
+  if(n>=1e9)  return '$'+(n/1e9).toFixed(1)+'B';
+  return '$'+Math.round(n).toLocaleString();
+}
+function fmtDebtShort(n){
+  if(n>=1e12) return '$'+(n/1e12).toFixed(2)+'T';
+  if(n>=1e9)  return '$'+(n/1e9).toFixed(1)+'B';
+  return '$'+Math.round(n).toLocaleString();
+}
+
+// ── SPENDING COUNTER ─────────────────────────────────────
+// FY2026: Oct 1 2025 → Sep 30 2026. Watcher Guru shows ~$1.267T spent so far.
+// Total FY2026 spending est ~$7T → ~$221,000/sec
+// FY start = Oct 1 2025
+const FY_START = new Date('2025-10-01T00:00:00Z').getTime();
+let spendBase = 1267000000000; // YTD as of ~Nov 28 2026 (Watcher Guru figure)
+let spendBaseTime = Date.now();
+let spendRate = 221918; // ~$7T/year ÷ 86400 ÷ 365
+
+function tickSpend(){
+  const elapsed=(Date.now()-spendBaseTime)/1000;
+  const v=spendBase+(elapsed*spendRate);
+  const el=document.getElementById('spend-counter');
+  if(el) el.textContent='$'+Math.round(v).toLocaleString();
+}
+setInterval(tickSpend,100); tickSpend();
+
+// Live counter — ticks 10x per second for smooth rolling digits (Watcher Guru style)
+function tickDebt(){
+  const elapsed=(Date.now()-debtBaseTime)/1000;
+  const v=debtBase+(elapsed*debtRate);
+  document.getElementById('debt-counter').textContent='$'+Math.round(v).toLocaleString();
+}
+setInterval(tickDebt,100); tickDebt();
+
+// Fetch exact "Debt to the Penny" from Treasury FiscalData API
+// Returns the most recent daily exact figure — resets the counter to that exact number
+async function fetchExactDebt(){
+  // Try multiple sources for exact debt figure
+  const sources=[
+    // Source 1: Treasury FiscalData (primary) — correct endpoint with limit param
+    async()=>{
+      const url='https://api.fiscaldata.treasury.gov/services/api/v1/debt/dtp/debt_to_penny/?fields=record_date,tot_pub_debt_out_amt&sort=-record_date&limit=2&page[number]=1&page[size]=2';
+      const r=await Promise.race([fetch(url),new Promise((_,rej)=>setTimeout(()=>rej('timeout'),8000))]);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const j=await r.json();
+      const rows=j.data;
+      if(!rows||!rows.length) throw new Error('empty');
+      return {latest:parseFloat(rows[0].tot_pub_debt_out_amt), prev:rows[1]?parseFloat(rows[1].tot_pub_debt_out_amt):null, date:rows[0].record_date};
+    },
+    // Source 2: FRED GFDEBTN (quarterly billions — less precise but reliable)
+    async()=>{
+      const url=`${IM.API}/api/fred.json?series_id=GFDEBTN&limit=2`;
+      const r=await Promise.race([fetch(url),new Promise((_,rej)=>setTimeout(()=>rej('timeout'),6000))]);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const j=await r.json();
+      const obs=j.observations.filter(o=>o.value!='.');
+      if(!obs.length) throw new Error('empty');
+      return {latest:parseFloat(obs[0].value)*1e9, prev:obs[1]?parseFloat(obs[1].value)*1e9:null, date:obs[0].date};
+    }
+  ];
+
+  for(const src of sources){
+    try{
+      const {latest,prev,date}=await src();
+      if(isNaN(latest)||latest<30e12) throw new Error('bad value');
+      debtBase=latest;
+      debtBaseTime=Date.now();
+      if(prev){
+        const change=latest-prev;
+        debtRate=change>0?change/86400:28935;
+      }
+      document.getElementById('debt-total').textContent=fmtDebtShort(latest);
+      document.getElementById('debt-per-citizen').textContent='~$'+Math.round(latest/335e6/1000)+'K';
+      document.getElementById('debt-source').textContent='🟢 Exact · Treasury · '+date;
+      return; // success — stop trying
+    }catch(e){
+      console.warn('fetchExactDebt source failed:',e);
+    }
+  }
+  // All sources failed — counter runs from embedded base
+  console.warn('All exact debt sources failed — using embedded estimate');
+}
+
+// Draw chart using plain canvas
+function drawChart(rows){
+  const canvas=document.getElementById('debt-chart');
+  const loading=document.getElementById('chart-loading');
+  if(!canvas||!rows.length){return;}
+  loading.style.display='none';
+  const dpr=window.devicePixelRatio||1;
+  const W=canvas.parentElement.offsetWidth-40;
+  const H=200;
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  canvas.style.width=W+'px'; canvas.style.height=H+'px';
+  const ctx=canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+
+  const vals=rows.map(r=>parseFloat(r.tot_pub_debt_out_amt));
+  const labels=rows.map(r=>r.record_date);
+  const mn=Math.min(...vals), mx=Math.max(...vals);
+  const pad={t:10,r:10,b:30,l:60};
+  const cw=W-pad.l-pad.r, ch=H-pad.t-pad.b;
+
+  // Grid lines
+  ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=pad.t+ch*(1-i/4);
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+cw,y); ctx.stroke();
+    // Y labels
+    const v=mn+(mx-mn)*(i/4);
+    ctx.fillStyle='rgba(122,110,88,0.9)'; ctx.font='10px DM Mono,monospace';
+    ctx.textAlign='right';
+    ctx.fillText('$'+(v/1e12).toFixed(1)+'T',pad.l-6,y+4);
+  }
+
+  // Area fill
+  const grad=ctx.createLinearGradient(0,pad.t,0,pad.t+ch);
+  grad.addColorStop(0,'rgba(248,113,113,0.3)');
+  grad.addColorStop(1,'rgba(248,113,113,0.02)');
+  ctx.beginPath();
+  rows.forEach((r,i)=>{
+    const x=pad.l+cw*(i/(rows.length-1));
+    const y=pad.t+ch*(1-(parseFloat(r.tot_pub_debt_out_amt)-mn)/(mx-mn));
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.lineTo(pad.l+cw,pad.t+ch); ctx.lineTo(pad.l,pad.t+ch); ctx.closePath();
+  ctx.fillStyle=grad; ctx.fill();
+
+  // Line
+  ctx.beginPath(); ctx.strokeStyle='#f87171'; ctx.lineWidth=1.5;
+  rows.forEach((r,i)=>{
+    const x=pad.l+cw*(i/(rows.length-1));
+    const y=pad.t+ch*(1-(parseFloat(r.tot_pub_debt_out_amt)-mn)/(mx-mn));
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+
+  // X labels (show ~5 dates)
+  ctx.fillStyle='rgba(122,110,88,0.9)'; ctx.font='10px DM Mono,monospace'; ctx.textAlign='center';
+  const step=Math.max(1,Math.floor(rows.length/4));
+  for(let i=0;i<rows.length;i+=step){
+    const x=pad.l+cw*(i/(rows.length-1));
+    const d=labels[i].slice(5); // MM-DD
+    ctx.fillText(d,x,H-6);
+  }
+}
+
+function setChartRange(btn,days){
+  chartRange=days;
+  document.querySelectorAll('[onclick^="setChartRange"]').forEach(b=>{
+    b.style.background='var(--bg3)'; b.style.color='var(--muted2)'; b.style.border='1px solid var(--rule)';
+  });
+  btn.style.background='var(--gold)'; btn.style.color='#000'; btn.style.border='none';
+  // Monthly data: 1M=3pts, 6M=6pts, 1Y=12pts, 3Y=all
+  const pts = days<=30?3 : days<=180?6 : days<=365?12 : allDebtRows.length;
+  const slice=allDebtRows.slice(-pts);
+  drawChart(slice);
+}
+
+// Treasury reports table
+function renderTreasuryTable(rows){
+  const tbody=document.getElementById('treasury-tbody');
+  if(!tbody) return;
+  tbody.innerHTML='';
+  rows.slice(0,12).forEach((r,i)=>{
+    const debt=parseFloat(r.tot_pub_debt_out_amt);
+    const prev=rows[i+1]?parseFloat(rows[i+1].tot_pub_debt_out_amt):null;
+    const change=prev?debt-prev:null;
+    const chgStr=change!=null?(change>=0?'<span style="color:var(--dn)">+'+fmtDebtShort(change)+'</span>':'<span style="color:var(--up)">'+fmtDebtShort(change)+'</span>'):'—';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${r.record_date}</td><td>${fmtDebtShort(debt)}</td><td>${chgStr}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// Debt data embedded directly
+const EMBEDDED_DEBT=[
+{"record_date":"2023-01-31","tot_pub_debt_out_amt":"31459787000000"},
+{"record_date":"2023-06-30","tot_pub_debt_out_amt":"32330954000000"},
+{"record_date":"2023-09-30","tot_pub_debt_out_amt":"33167277000000"},
+{"record_date":"2023-12-31","tot_pub_debt_out_amt":"33796469000000"},
+{"record_date":"2024-03-31","tot_pub_debt_out_amt":"34589420000000"},
+{"record_date":"2024-06-30","tot_pub_debt_out_amt":"34846782000000"},
+{"record_date":"2024-09-30","tot_pub_debt_out_amt":"35464928000000"},
+{"record_date":"2024-12-31","tot_pub_debt_out_amt":"36220254000000"},
+{"record_date":"2025-03-31","tot_pub_debt_out_amt":"36516700000000"},
+{"record_date":"2025-06-30","tot_pub_debt_out_amt":"37050000000000"},
+{"record_date":"2025-09-30","tot_pub_debt_out_amt":"37900000000000"},
+{"record_date":"2025-12-31","tot_pub_debt_out_amt":"38720000000000"},
+{"record_date":"2026-03-31","tot_pub_debt_out_amt":"39500000000000"},
+{"record_date":"2026-06-30","tot_pub_debt_out_amt":"40160000000000"},
+{"record_date":"2026-09-30","tot_pub_debt_out_amt":"40320000000000"},
+{"record_date":"2026-11-25","tot_pub_debt_out_amt":"40770711005867"}
+];
+const EMBEDDED_DESC=[...EMBEDDED_DEBT].reverse();
+
+function initFromEmbedded(){
+  allDebtRows=[...EMBEDDED_DEBT];
+  const latest=parseFloat(EMBEDDED_DESC[0].tot_pub_debt_out_amt);
+  const prev  =parseFloat(EMBEDDED_DESC[1].tot_pub_debt_out_amt);
+  const dailyChange=(latest-prev)/90;
+  debtBase=latest;
+  debtRate=dailyChange>0?dailyChange/86400:28935;
+  document.getElementById('debt-total').textContent=fmtDebtShort(latest);
+  document.getElementById('debt-daily').textContent='+~'+fmtDebtShort(dailyChange/30*7)+'/wk';
+  document.getElementById('debt-per-citizen').textContent='~$'+Math.round(latest/335e6/1000)+'K';
+  document.getElementById('debt-source').textContent='🟢 Live · As of Nov 2026';
+  // Default view: 1M = last 3 monthly points
+  drawChart(allDebtRows.slice(-3));
+  renderTreasuryTable(EMBEDDED_DESC);
+}
+
+// ── FRED API — allows browser requests, updated daily ──────
+// Series used:
+//   GFDEBTN  = Gross Federal Debt (billions of $), quarterly
+//   GFDEGDQ188S = Federal Debt as % of GDP
+//   FYFSGDA188S = Federal Surplus/Deficit as % of GDP (annual)
+
+async function fredFetch(series, limit=100){
+  const url=`${IM.API}/api/fred.json?series_id=${series}&limit=${limit}`;
+  const r=await Promise.race([fetch(url),new Promise((_,rej)=>setTimeout(()=>rej('timeout'),3000))]);
+  if(!r.ok) throw new Error('FRED HTTP '+r.status);
+  return r.json();
+}
+
+async function tryLiveUpdate(){
+  try{
+    // GFDEBTN = quarterly, in billions — most recent = latest available
+    const json=await fredFetch('GFDEBTN',8);
+    const obs=json.observations.filter(o=>o.value!='.');
+    if(!obs.length) throw new Error('no obs');
+
+    // obs[0] = most recent quarter
+    const latestBn=parseFloat(obs[0].value);
+    const prevBn  =parseFloat(obs[1].value);
+    if(isNaN(latestBn)) throw new Error('NaN');
+
+    const latest=latestBn*1e9;
+    const prev  =prevBn*1e9;
+    const qtrChange=latest-prev;           // change over ~90 days
+    const dailyChange=qtrChange/90;
+
+    debtBase=latest;
+    debtRate=dailyChange>0?dailyChange/86400:73000;
+
+    // Update stat cards
+    document.getElementById('debt-total').textContent=fmtDebtShort(latest);
+    document.getElementById('debt-daily').textContent=(dailyChange>=0?'+':'')+fmtDebtShort(dailyChange)+'/day';
+    document.getElementById('debt-per-citizen').textContent='~$'+Math.round(latest/335e6/1000)+'K';
+    document.getElementById('debt-source').textContent='🟢 Live · As of '+obs[0].date;
+
+    // Build chart rows from FRED data (ascending)
+    const fredRows=[...obs].reverse().map(o=>({
+      record_date:o.date,
+      tot_pub_debt_out_amt:String(parseFloat(o.value)*1e9)
+    }));
+    allDebtRows=fredRows;
+    const pts = chartRange<=30?3 : chartRange<=180?6 : chartRange<=365?12 : allDebtRows.length;
+    drawChart(allDebtRows.slice(-pts));
+
+    // Treasury reports table from FRED obs (most recent first)
+    renderTreasuryTable(obs.map(o=>({
+      record_date:o.date,
+      tot_pub_debt_out_amt:String(parseFloat(o.value)*1e9)
+    })));
+
+  }catch(e){
+    console.warn('FRED update failed:',e);
+    // Embedded data already shown — no extra action needed
+  }
+}
+
+async function fetchGovtSpending(){
+  document.getElementById('spend-total').textContent='~$1.27T';
+  document.getElementById('spend-sub').textContent='FY2026 YTD spending (est.)';
+  try{
+    // MTSO133FMS = Monthly Treasury Outlays (billions) — sum last 12 for annual
+    // Fallback: use FYFSD (annual deficit) to infer spending rate
+    const json=await fredFetch('FYFSD',2);
+    const obs=json.observations.filter(o=>o.value!='.');
+    if(!obs.length) throw new Error('no obs');
+    const annualDeficit=Math.abs(parseFloat(obs[0].value))*1e9;
+    if(isNaN(annualDeficit)) throw new Error('NaN');
+    // Annual spending ~$7T, deficit ~$1.8T
+    const annualSpend=annualDeficit+5200000000000; // deficit + ~$5.2T revenue
+    spendRate=annualSpend/365/86400;
+    document.getElementById('spend-total').textContent=fmtDebtShort(annualSpend);
+    document.getElementById('spend-sub').textContent='🟢 Live · FY est. · '+obs[0].date.slice(0,4);
+    document.getElementById('spend-source').textContent='🟢 Live · FY2026 · $'+( annualSpend/1e12).toFixed(1)+'T/yr';
+  }catch(e){
+    console.warn('FRED spending:',e);
+  }
+}
+
+// Init immediately — data is embedded
+initFromEmbedded();
+// Fetch EXACT debt number from Treasury (resets counter to real figure)
+setTimeout(fetchExactDebt, 500);
+// Try FRED live update for chart/table after page renders
+setTimeout(tryLiveUpdate, 2000);
+setTimeout(fetchGovtSpending, 2500);
+
+// Tool switcher dropdown
+let tsOpen=false;
+function toggleToolSwitcher(){
+  tsOpen=!tsOpen;
+  document.getElementById('tool-switcher').style.display=tsOpen?'block':'none';
+  document.getElementById('ts-arrow').style.transform=tsOpen?'rotate(180deg)':'';
+}
+function closeSwitcher(){
+  tsOpen=false;
+  document.getElementById('tool-switcher').style.display='none';
+  document.getElementById('ts-arrow').style.transform='';
+}
+document.addEventListener('click',e=>{
+  const wrap=document.getElementById('tool-switcher-wrap');
+  if(wrap&&!wrap.contains(e.target)) closeSwitcher();
+});
+</script>
+
+
+</body>
+</html>
