@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis | InvestorMind94</title>
+<!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-N8VBQT1L74"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N8VBQT1L74');</script>
+<meta name="description" content="Macro, crypto, gold and PSX analysis by InvestorMind94. Weekly market intelligence, trade ideas and investment research.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#080604;--bg2:#0e0b07;--bg3:#130f09;--card:#100d08;--gold:#c9a84c;--gold2:#e8c97a;--gold3:#a07830;--fg:#f0ebe0;--muted:#7a6e58;--muted2:#9e8f72;--rule:#1c1710;--rule2:#251f14;--up:#4ade80;--dn:#f87171;--teal:#2dd4bf;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.6}
+.ticker-bar{background:var(--gold);overflow:hidden;white-space:nowrap;height:32px;display:flex;align-items:center}
+.ticker-track{display:inline-flex;gap:0;animation:tickRoll 30s linear infinite;padding-left:100vw}
+@keyframes tickRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-seg{display:inline-flex;align-items:center;gap:8px;padding:0 28px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#0a0804}
+.tick-sep{color:rgba(0,0,0,.3)}.tick-up{color:#064e1a}.tick-dn{color:#7f1d1d}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100;background:var(--bg)}
+.logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:2px;text-decoration:none}
+.logo-im{color:var(--gold)}.logo-rest{color:var(--fg)}
+.logo-94{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-left:4px;margin-top:4px;font-weight:400;letter-spacing:.06em}
+.nav-links{display:flex;gap:32px;list-style:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2)}
+.nav-links li{cursor:pointer;transition:color .2s}.nav-links li a{color:inherit;text-decoration:none}
+.nav-links li:hover,.nav-links li.active{color:var(--gold)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn-ghost{border:1px solid var(--rule2);color:var(--muted2);padding:7px 16px;font-size:12px;font-weight:600;letter-spacing:.06em;background:transparent;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all .2s;text-transform:uppercase}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:var(--gold);color:#080604;padding:8px 18px;font-size:12px;font-weight:700;letter-spacing:.06em;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;transition:background .2s;text-decoration:none;display:inline-block}
+.btn-gold:hover{background:var(--gold2)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.page-header{padding:56px 48px 48px;border-bottom:1px solid var(--rule);background:var(--bg2)}
+.page-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:12px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+.page-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:900;line-height:1.08;margin-bottom:12px}
+.page-title em{font-style:italic;color:var(--gold)}
+.page-sub{font-size:16px;color:var(--muted2);max-width:560px;line-height:1.7}
+
+/* FILTER TABS */
+.filter-row{display:flex;gap:2px;padding:0 48px;border-bottom:1px solid var(--rule);background:var(--bg2)}
+.filter-tab{padding:14px 20px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.filter-tab:hover{color:var(--fg)}
+.filter-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* POST GRID */
+.posts-area{padding:48px}
+.posts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.post-card{background:var(--card);padding:36px;cursor:pointer;transition:background .15s;position:relative}
+.post-card:hover{background:var(--bg2)}
+.post-card.featured{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.post-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;font-weight:500;margin-bottom:16px;text-transform:uppercase;display:inline-block;padding:3px 10px;border-radius:100px}
+.tag-macro{background:rgba(96,165,250,.12);color:#60a5fa}
+.tag-crypto{background:rgba(45,212,191,.12);color:var(--teal)}
+.tag-psx{background:rgba(201,168,76,.12);color:var(--gold)}
+.tag-gold{background:rgba(251,191,36,.12);color:#fbbf24}
+.post-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;line-height:1.3;margin-bottom:12px;color:var(--fg)}
+.post-card.featured .post-title{font-size:clamp(22px,2.5vw,30px)}
+.post-excerpt{font-size:13px;color:var(--muted2);line-height:1.75}
+.post-meta{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+.post-dot{color:var(--rule2)}
+.post-new{position:absolute;top:20px;right:20px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(201,168,76,.3);padding:2px 8px;border-radius:100px}
+
+/* WEEKLY BRIEF */
+.brief-block{margin:0 48px 48px;background:var(--bg2);border:1px solid var(--rule2);padding:40px;position:relative;overflow:hidden}
+.brief-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold3),var(--gold))}
+.brief-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:12px;text-transform:uppercase}
+.brief-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:8px}
+.brief-title em{color:var(--gold);font-style:italic}
+.brief-sub{font-size:14px;color:var(--muted2);max-width:500px;line-height:1.65;margin-bottom:24px}
+.brief-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.newsletter-form{display:flex;gap:10px;max-width:440px;flex-wrap:wrap}
+.newsletter-input{flex:1;min-width:200px;padding:12px 18px;background:var(--card);border:1px solid var(--rule2);color:var(--fg);font-size:14px;font-family:'Space Grotesk',sans-serif;outline:none;transition:border-color .2s}
+.newsletter-input::placeholder{color:var(--muted)}
+.newsletter-input:focus{border-color:var(--gold3)}
+
+footer{background:var(--bg2);border-top:1px solid var(--rule);padding:48px 48px 32px}
+.footer-top{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand{grid-column:span 1}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:10px}
+.footer-logo span{color:var(--fg)}
+.footer-tagline{font-size:12px;color:var(--muted);line-height:1.65;max-width:200px}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links li{font-size:13px;color:var(--muted);cursor:pointer;transition:color .2s}
+.footer-links li a{color:inherit;text-decoration:none}
+.footer-links li:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--rule);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--muted)}.footer-copy strong{color:var(--gold)}
+.footer-disc{font-size:11px;color:var(--muted);max-width:480px;line-height:1.5}
+
+@media(max-width:768px){
+  .nav{padding:0 20px}.nav-links{display:none}
+  .page-header{padding:40px 20px 32px}
+  .filter-row{padding:0 20px;overflow-x:auto}
+  .posts-area{padding:24px 20px}
+  .posts-grid{grid-template-columns:1fr}
+  .post-card.featured{grid-column:span 1;grid-template-columns:1fr}
+  .brief-block{margin:0 20px 32px}
+  footer{padding:40px 20px 24px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-brand{grid-column:span 2}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--fg);transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:52px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--rule);z-index:999;padding:12px 0}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 24px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);text-decoration:none;border-bottom:1px solid var(--rule)}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--gold);background:var(--bg3)}
+@media(max-width:768px){.hamburger{display:flex}}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar"><div class="ticker-track">
+  <span class="tick-seg">BTC/USD <strong>$97,340</strong> <span class="tick-up">▲ +3.1%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">GOLD <strong>$2,641</strong> <span class="tick-dn">▼ -0.4%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">S&amp;P 500 <strong>5,912</strong> <span class="tick-up">▲ +0.7%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">KSE-100 <strong>82,450</strong> <span class="tick-up">▲ +1.2%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">ETH/USD <strong>$3,480</strong> <span class="tick-up">▲ +2.6%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">10Y YIELD <strong>4.42%</strong></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">BTC/USD <strong>$97,340</strong> <span class="tick-up">▲ +3.1%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">GOLD <strong>$2,641</strong> <span class="tick-dn">▼ -0.4%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">S&amp;P 500 <strong>5,912</strong> <span class="tick-up">▲ +0.7%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">KSE-100 <strong>82,450</strong> <span class="tick-up">▲ +1.2%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+</div></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="logo">
+    <span class="logo-im">Investor</span><span class="logo-rest">Mind</span><span class="logo-94">94</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="stocks.html">Stocks</a></li>
+    <li class="active"><a href="analysis.html">Analysis</a></li>
+    <li><a href="tools.html">Tools</a></li>
+    <li><a href="crypto.html">Crypto</a></li>
+    <li><a href="psx.html">PSX</a></li>
+    <li><a href="gold.html">Gold</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-actions">
+    <button class="btn-ghost">Sign In</button>
+    <a href="https://x.com/InvestorMind94" target="_blank" class="btn-gold">Follow on X</a>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="stocks.html">Stocks</a>
+  <a href="analysis.html" class="active">Analysis</a>
+  <a href="tools.html">Tools</a>
+  <a href="crypto.html">Crypto</a>
+  <a href="psx.html">PSX</a>
+  <a href="gold.html">Gold</a>
+  <a href="https://x.com/InvestorMind94" target="_blank" style="color:var(--gold)">Follow on X ↗</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-eyebrow"><span class="eyebrow-dot"></span>MARKET INTELLIGENCE</div>
+  <h1 class="page-title">My <em>Analysis</em></h1>
+  <p class="page-sub">Macro, crypto, gold and PSX — my unfiltered market views, trade ideas and weekly research. Updated regularly.</p>
+</div>
+
+<!-- FILTER -->
+<div class="filter-row">
+  <div class="filter-tab on" onclick="filterPosts(this,'all')">All</div>
+  <div class="filter-tab" onclick="filterPosts(this,'macro')">Macro</div>
+  <div class="filter-tab" onclick="filterPosts(this,'crypto')">Crypto</div>
+  <div class="filter-tab" onclick="filterPosts(this,'psx')">PSX</div>
+  <div class="filter-tab" onclick="filterPosts(this,'gold')">Gold</div>
+</div>
+
+<!-- POSTS -->
+<div class="posts-area">
+<div class="posts-grid" id="posts-grid">
+
+  <!-- FEATURED -->
+  <div class="post-card featured" data-cat="macro">
+    <div class="post-new">NEW</div>
+    <div>
+      <span class="post-tag tag-macro">Macro</span>
+      <div class="post-title">Fed holds — what a pause means for gold and emerging markets heading into 2027</div>
+      <div class="post-excerpt">With the Fed on hold and real rates peaking, capital is rotating. Here's why gold above $2,600 is not a sell and why PSX stands to benefit from the global rate cycle turning.</div>
+      <div class="post-meta"><span>Nov 25, 2026</span><span class="post-dot">·</span><span>5 min read</span><span class="post-dot">·</span><span style="color:var(--gold)">Weekly Brief</span></div>
+    </div>
+    <div>
+      <div style="background:var(--bg3);border:1px solid var(--rule2);padding:28px">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:12px">Key Levels to Watch</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted2)">Gold resistance</span><span style="font-family:'DM Mono',monospace;color:var(--gold)">$2,750</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted2)">Gold support</span><span style="font-family:'DM Mono',monospace;color:var(--gold)">$2,500</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted2)">S&amp;P 500 key</span><span style="font-family:'DM Mono',monospace;color:var(--up)">5,750</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted2)">10Y yield watch</span><span style="font-family:'DM Mono',monospace;color:var(--dn)">4.60%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="post-card" data-cat="crypto">
+    <span class="post-tag tag-crypto">Crypto</span>
+    <div class="post-title">Bitcoin at $97K: cycle structure says we're not done yet</div>
+    <div class="post-excerpt">On-chain MVRV, exchange outflows, and the 4-year cycle model all point to continuation. My targets and the levels I'm watching to change my mind.</div>
+    <div class="post-meta"><span>Nov 22, 2026</span><span class="post-dot">·</span><span>7 min read</span></div>
+  </div>
+
+  <div class="post-card" data-cat="psx">
+    <span class="post-tag tag-psx">PSX</span>
+    <div class="post-title">KSE-100 at record highs: 5 dividend stocks still worth buying now</div>
+    <div class="post-excerpt">Even with the index at all-time highs, pockets of value remain. FFC, HUBC, ENGRO, PPL and MEBL — where the yield still makes sense at current prices.</div>
+    <div class="post-meta"><span>Nov 19, 2026</span><span class="post-dot">·</span><span>6 min read</span></div>
+  </div>
+
+  <div class="post-card" data-cat="gold">
+    <span class="post-tag tag-gold">Gold</span>
+    <div class="post-title">Why I'm not selling gold above $2,600 — the structural case</div>
+    <div class="post-excerpt">Central bank demand, real-rate dynamics, and de-dollarization — three structural forces that make gold's rally fundamentally different from previous cycles.</div>
+    <div class="post-meta"><span>Nov 15, 2026</span><span class="post-dot">·</span><span>5 min read</span></div>
+  </div>
+
+  <div class="post-card" data-cat="macro">
+    <span class="post-tag tag-macro">Macro</span>
+    <div class="post-title">DXY above 104: what it means for BTC, gold and PSX simultaneously</div>
+    <div class="post-excerpt">A strong dollar is a headwind for every asset I cover. Here's exactly how I think about DXY positioning when it conflicts with my individual asset views.</div>
+    <div class="post-meta"><span>Nov 10, 2026</span><span class="post-dot">·</span><span>4 min read</span></div>
+  </div>
+
+  <div class="post-card" data-cat="crypto">
+    <span class="post-tag tag-crypto">Crypto</span>
+    <div class="post-title">Ethereum underperforming — is ETH/BTC ratio a buy signal?</div>
+    <div class="post-excerpt">ETH/BTC ratio is at cycle lows. Historically this sets up an ETH outperformance phase. Here's the data and what I'm watching before rotating.</div>
+    <div class="post-meta"><span>Nov 7, 2026</span><span class="post-dot">·</span><span>5 min read</span></div>
+  </div>
+
+  <div class="post-card" data-cat="psx">
+    <span class="post-tag tag-psx">PSX</span>
+    <div class="post-title">SBP cuts rates to 12.5% — full impact analysis on KSE-100 sectors</div>
+    <div class="post-excerpt">Rate cuts are a gift to equity investors. Banks, utilities and highly leveraged sectors see the biggest re-rating. Here's sector-by-sector impact analysis.</div>
+    <div class="post-meta"><span>Oct 28, 2026</span><span class="post-dot">·</span><span>8 min read</span></div>
+  </div>
+
+  <div class="post-card" data-cat="macro">
+    <span class="post-tag tag-macro">Macro</span>
+    <div class="post-title">The 2027 playbook: how I'm positioning across all 4 markets</div>
+    <div class="post-excerpt">My personal view on how to allocate between BTC, gold, US equities, and PSX going into 2027. The macro framework behind each position.</div>
+    <div class="post-meta"><span>Oct 20, 2026</span><span class="post-dot">·</span><span>10 min read</span></div>
+  </div>
+
+</div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="brief-block">
+  <div class="brief-eyebrow">📬 WEEKLY BRIEF</div>
+  <h3 class="brief-title">Get the <em>macro picture</em> every Sunday</h3>
+  <p class="brief-sub">Every Sunday: what moved markets, what to watch next week, and my personal view on BTC, gold, and PSX. No spam.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Your email address">
+    <button class="btn-gold" style="padding:12px 24px;font-size:13px;white-space:nowrap" onclick="handleSub(this)">Subscribe Free</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Investor<span>Mind</span> <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);font-weight:400">94</span></div>
+      <p class="footer-tagline">Macro & crypto intelligence for investors who take markets seriously. Based in Dubai, UAE.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Markets</div>
+      <ul class="footer-links">
+        <li><a href="stocks.html">US Stocks</a></li>
+        <li><a href="crypto.html">Bitcoin & Crypto</a></li>
+        <li><a href="gold.html">Gold & Silver</a></li>
+        <li><a href="psx.html">PSX / KSE-100</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Analysis</div>
+      <ul class="footer-links">
+        <li><a href="analysis.html">All Analysis</a></li>
+        <li><a href="analysis.html">Macro</a></li>
+        <li><a href="analysis.html">Crypto</a></li>
+        <li><a href="analysis.html">PSX & Gold</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow</div>
+      <ul class="footer-links">
+        <li><a href="https://x.com/InvestorMind94" target="_blank">X / Twitter</a></li>
+        <li>TikTok</li><li>Snapchat</li>
+        <li><a href="analysis.html">Newsletter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <strong>InvestorMind</strong>. All rights reserved.</p>
+    <p class="footer-disc">Not financial advice. All content is for educational and informational purposes only. Always do your own research before making investment decisions.</p>
+  </div>
+</footer>
+
+<script>
+function filterPosts(el, cat){
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.post-card').forEach(card=>{
+    if(cat==='all'||card.dataset.cat===cat){
+      card.style.display='';
+    } else {
+      card.style.display='none';
+    }
+  });
+}
+
+function handleSub(btn){
+  btn.textContent='✓ Subscribed!';
+  btn.style.background='var(--up)';
+  btn.style.color='#000';
+}
+</script>
+</body>
+</html>

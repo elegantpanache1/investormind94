@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PSX | InvestorMind94</title>
+<!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-N8VBQT1L74"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N8VBQT1L74');</script>
+<meta name="description" content="Pakistan Stock Exchange KSE-100 live analysis, top dividend stocks, sector performance and macro view by InvestorMind94.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#080604;--bg2:#0e0b07;--bg3:#130f09;--card:#100d08;--gold:#c9a84c;--gold2:#e8c97a;--gold3:#a07830;--fg:#f0ebe0;--muted:#7a6e58;--muted2:#9e8f72;--rule:#1c1710;--rule2:#251f14;--up:#4ade80;--dn:#f87171;--teal:#2dd4bf;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.6}
+.ticker-bar{background:var(--gold);overflow:hidden;white-space:nowrap;height:32px;display:flex;align-items:center}
+.ticker-track{display:inline-flex;gap:0;animation:tickRoll 30s linear infinite;padding-left:100vw}
+@keyframes tickRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-seg{display:inline-flex;align-items:center;gap:8px;padding:0 28px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#0a0804}
+.tick-sep{color:rgba(0,0,0,.3)}.tick-up{color:#064e1a}.tick-dn{color:#7f1d1d}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100;background:var(--bg)}
+.logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:2px;text-decoration:none}
+.logo-im{color:var(--gold)}.logo-rest{color:var(--fg)}
+.logo-94{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-left:4px;margin-top:4px;font-weight:400;letter-spacing:.06em}
+.nav-links{display:flex;gap:32px;list-style:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2)}
+.nav-links li{cursor:pointer;transition:color .2s}.nav-links li a{color:inherit;text-decoration:none}
+.nav-links li:hover,.nav-links li.active{color:var(--gold)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn-ghost{border:1px solid var(--rule2);color:var(--muted2);padding:7px 16px;font-size:12px;font-weight:600;letter-spacing:.06em;background:transparent;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all .2s;text-transform:uppercase}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:var(--gold);color:#080604;padding:8px 18px;font-size:12px;font-weight:700;letter-spacing:.06em;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;transition:background .2s;text-decoration:none;display:inline-block}
+.btn-gold:hover{background:var(--gold2)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.page-header{padding:56px 48px 48px;border-bottom:1px solid var(--rule);background:var(--bg2)}
+.page-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:12px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+.page-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:900;line-height:1.08;margin-bottom:12px}
+.page-title em{font-style:italic;color:var(--gold)}
+.page-sub{font-size:16px;color:var(--muted2);max-width:560px;line-height:1.7}
+.live-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.2);color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:100px}
+.live-badge::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;animation:pulse 1.4s ease-in-out infinite}
+
+.kse-hero{background:var(--card);border:1px solid var(--rule);padding:40px;margin-bottom:1px}
+.kse-big-price{font-family:'DM Mono',monospace;font-size:60px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--fg);line-height:1}
+.kse-chg{font-size:22px;font-weight:700;margin-top:8px;margin-bottom:24px}
+.kse-stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule)}
+.kse-stat{background:var(--card);padding:16px 20px}
+.kse-stat-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.kse-stat-val{font-size:16px;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+
+.section{padding:64px 48px;border-bottom:1px solid var(--rule)}
+.section-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:10px;text-transform:uppercase}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(22px,2.5vw,32px);font-weight:700;margin-bottom:8px}
+.section-title em{color:var(--gold);font-style:italic}
+.section-sub{font-size:14px;color:var(--muted2);max-width:540px;margin-bottom:32px;line-height:1.65}
+
+.stock-table{width:100%;border-collapse:collapse}
+.stock-table th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;text-align:left;padding:10px 16px;border-bottom:1px solid var(--rule2)}
+.stock-table th:not(:first-child){text-align:right}
+.stock-table td{padding:14px 16px;border-bottom:1px solid var(--rule);font-size:13px;vertical-align:middle}
+.stock-table td:not(:first-child){text-align:right;font-family:'DM Mono',monospace;font-size:12px;font-variant-numeric:tabular-nums}
+.stock-table tr:hover td{background:var(--bg2)}
+.s-name{font-weight:600;color:var(--fg);font-size:14px}
+.s-ticker{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.yield-pill{display:inline-block;padding:3px 10px;border-radius:4px;background:rgba(201,168,76,.15);color:var(--gold);font-size:11px;font-weight:700}
+
+.sector-psx{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.spx-cell{background:var(--card);padding:22px;cursor:pointer;transition:background .15s}
+.spx-cell:hover{background:var(--bg2)}
+.spx-name{font-size:13px;font-weight:600;color:var(--fg);margin-bottom:6px}
+.spx-weight{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:8px}
+.spx-chg{font-size:18px;font-family:'Playfair Display',serif;font-weight:700}
+.spx-bar{height:3px;background:var(--rule2);border-radius:2px;overflow:hidden;margin-top:10px}
+.spx-fill{height:100%;border-radius:2px}
+
+.insight-block{background:var(--bg2);border:1px solid var(--rule2);padding:28px;margin-top:32px;position:relative}
+.insight-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold3),var(--gold))}
+.insight-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.insight-text{font-size:15px;line-height:1.75;color:var(--fg)}
+.insight-sig{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-top:16px}
+
+footer{background:var(--bg2);border-top:1px solid var(--rule);padding:48px 48px 32px}
+.footer-top{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand{grid-column:span 1}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:10px}
+.footer-logo span{color:var(--fg)}
+.footer-tagline{font-size:12px;color:var(--muted);line-height:1.65;max-width:200px}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links li{font-size:13px;color:var(--muted);cursor:pointer;transition:color .2s}
+.footer-links li a{color:inherit;text-decoration:none}
+.footer-links li:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--rule);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--muted)}.footer-copy strong{color:var(--gold)}
+.footer-disc{font-size:11px;color:var(--muted);max-width:480px;line-height:1.5}
+
+@media(max-width:768px){
+  .nav{padding:0 20px}.nav-links{display:none}
+  .page-header{padding:40px 20px 32px}
+  .kse-big-price{font-size:40px}
+  .kse-stats-row{grid-template-columns:repeat(2,1fr)}
+  .sector-psx{grid-template-columns:1fr}
+  .section{padding:40px 20px}
+  footer{padding:40px 20px 24px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-brand{grid-column:span 2}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+  .stock-table th:nth-child(5),.stock-table td:nth-child(5){display:none}
+}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--fg);transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:52px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--rule);z-index:999;padding:12px 0}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 24px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);text-decoration:none;border-bottom:1px solid var(--rule)}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--gold);background:var(--bg3)}
+@media(max-width:768px){.hamburger{display:flex}}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar"><div class="ticker-track">
+  <span class="tick-seg">KSE-100 <strong>82,450</strong> <span class="tick-up">▲ +1.2%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">PKR/USD <strong>278.4</strong> <span class="tick-dn">▼ -0.1%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">SBP RATE <strong>12.5%</strong></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">GOLD PKR <strong>₨735,400</strong> <span class="tick-dn">▼ -0.3%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">BTC/USD <strong>$97,340</strong> <span class="tick-up">▲ +3.1%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">CPI PAKISTAN <strong>7.2%</strong></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">KSE-100 <strong>82,450</strong> <span class="tick-up">▲ +1.2%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">PKR/USD <strong>278.4</strong> <span class="tick-dn">▼ -0.1%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">SBP RATE <strong>12.5%</strong></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">GOLD PKR <strong>₨735,400</strong> <span class="tick-dn">▼ -0.3%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+</div></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="logo">
+    <span class="logo-im">Investor</span><span class="logo-rest">Mind</span><span class="logo-94">94</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="stocks.html">Stocks</a></li>
+    <li><a href="analysis.html">Analysis</a></li>
+    <li><a href="tools.html">Tools</a></li>
+    <li><a href="crypto.html">Crypto</a></li>
+    <li class="active"><a href="psx.html">PSX</a></li>
+    <li><a href="gold.html">Gold</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-actions">
+    <button class="btn-ghost">Sign In</button>
+    <a href="https://x.com/InvestorMind94" target="_blank" class="btn-gold">Follow on X</a>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="stocks.html">Stocks</a>
+  <a href="analysis.html">Analysis</a>
+  <a href="tools.html">Tools</a>
+  <a href="crypto.html">Crypto</a>
+  <a href="psx.html" class="active">PSX</a>
+  <a href="gold.html">Gold</a>
+  <a href="https://x.com/InvestorMind94" target="_blank" style="color:var(--gold)">Follow on X ↗</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-eyebrow"><span class="eyebrow-dot"></span>PAKISTAN STOCK EXCHANGE</div>
+  <h1 class="page-title"><em>PSX</em> / KSE-100</h1>
+  <p class="page-sub">Pakistan's premier stock index — live KSE-100 price, top blue-chip dividend stocks, sector performance and my analysis of Pakistani equities.</p>
+</div>
+
+<!-- KSE HERO -->
+<div style="padding:40px 48px;background:var(--bg2);border-bottom:1px solid var(--rule)">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+    <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase">KSE-100 Index</span>
+    <span class="live-badge">LIVE</span>
+    <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">PSX trading hours: Mon–Fri 9:15AM–3:30PM PKT</span>
+  </div>
+  <div class="kse-hero">
+    <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:14px">KSE-100 · Pakistan Stock Exchange</div>
+    <div class="kse-big-price">82,450</div>
+    <div class="kse-chg up">▲ +1,003 pts (+1.23%) today</div>
+    <div class="kse-stats-row">
+      <div class="kse-stat"><div class="kse-stat-label">Open</div><div class="kse-stat-val">81,654</div></div>
+      <div class="kse-stat"><div class="kse-stat-label">Day High</div><div class="kse-stat-val">82,780</div></div>
+      <div class="kse-stat"><div class="kse-stat-label">Day Low</div><div class="kse-stat-val">81,440</div></div>
+      <div class="kse-stat"><div class="kse-stat-label">52W High</div><div class="kse-stat-val">84,200</div></div>
+      <div class="kse-stat"><div class="kse-stat-label">52W Low</div><div class="kse-stat-val">54,180</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MACRO PAKISTAN -->
+<div style="padding:40px 48px;border-bottom:1px solid var(--rule)">
+  <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:20px">Pakistan Macro Snapshot</div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)">
+    <div style="background:var(--card);padding:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">SBP Policy Rate</div>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold)">12.5%</div>
+      <div style="font-size:11px;color:var(--muted2);margin-top:4px">Easing cycle ongoing</div>
+    </div>
+    <div style="background:var(--card);padding:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">CPI Inflation</div>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold)">7.2%</div>
+      <div style="font-size:11px;color:var(--muted2);margin-top:4px">Oct 2026 · Falling</div>
+    </div>
+    <div style="background:var(--card);padding:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">PKR/USD</div>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold)">278.4</div>
+      <div style="font-size:11px;color:var(--muted2);margin-top:4px">Stable · IMF program</div>
+    </div>
+    <div style="background:var(--card);padding:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">FX Reserves</div>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold)">$12.4B</div>
+      <div style="font-size:11px;color:var(--muted2);margin-top:4px">SBP · 2.4 months</div>
+    </div>
+    <div style="background:var(--card);padding:20px">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:6px">KSE YTD</div>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--up)">+52.1%</div>
+      <div style="font-size:11px;color:var(--muted2);margin-top:4px">Best EM index 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP DIVIDEND STOCKS -->
+<section class="section">
+  <div class="section-eyebrow">Top Dividend Stocks</div>
+  <h2 class="section-title">PSX blue chips with <em>high yields</em></h2>
+  <p class="section-sub">The best dividend-paying stocks on KSE-100 for income-focused investors. Yields based on latest declared dividends.</p>
+  <div style="overflow-x:auto">
+  <table class="stock-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Sector</th>
+        <th>Price (PKR)</th>
+        <th>Div Yield</th>
+        <th>My View</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="s-name">FFC</span><span class="s-ticker">Fauji Fertilizer Co.</span></td>
+        <td style="color:var(--muted2);text-align:left">Fertilizer</td>
+        <td>112.5</td>
+        <td><span class="yield-pill">9.8%</span></td>
+        <td style="color:var(--up);text-align:left">📈 Strong Buy</td>
+      </tr>
+      <tr>
+        <td><span class="s-name">HUBC</span><span class="s-ticker">Hub Power Company</span></td>
+        <td style="color:var(--muted2);text-align:left">Power</td>
+        <td>74.3</td>
+        <td><span class="yield-pill">11.2%</span></td>
+        <td style="color:var(--up);text-align:left">📈 Buy</td>
+      </tr>
+      <tr>
+        <td><span class="s-name">ENGRO</span><span class="s-ticker">Engro Corporation</span></td>
+        <td style="color:var(--muted2);text-align:left">Conglomerate</td>
+        <td>284.0</td>
+        <td><span class="yield-pill">7.4%</span></td>
+        <td style="color:var(--up);text-align:left">📈 Buy</td>
+      </tr>
+      <tr>
+        <td><span class="s-name">PPL</span><span class="s-ticker">Pakistan Petroleum</span></td>
+        <td style="color:var(--muted2);text-align:left">Energy</td>
+        <td>96.8</td>
+        <td><span class="yield-pill">8.6%</span></td>
+        <td style="color:var(--gold);text-align:left">⚡ Hold</td>
+      </tr>
+      <tr>
+        <td><span class="s-name">MEBL</span><span class="s-ticker">Meezan Bank</span></td>
+        <td style="color:var(--muted2);text-align:left">Banking</td>
+        <td>168.0</td>
+        <td><span class="yield-pill">6.1%</span></td>
+        <td style="color:var(--up);text-align:left">📈 Buy</td>
+      </tr>
+      <tr>
+        <td><span class="s-name">MCB</span><span class="s-ticker">MCB Bank</span></td>
+        <td style="color:var(--muted2);text-align:left">Banking</td>
+        <td>192.0</td>
+        <td><span class="yield-pill">7.8%</span></td>
+        <td style="color:var(--up);text-align:left">📈 Buy</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="section" style="background:var(--bg2)">
+  <div class="section-eyebrow">KSE-100 Sectors</div>
+  <h2 class="section-title">Where the PSX <em>money is moving</em></h2>
+  <p class="section-sub">Sector performance and index weighting — to understand KSE-100, follow these 6 sectors.</p>
+  <div class="sector-psx">
+    <div class="spx-cell"><div class="spx-name">🏦 Banks & Financials</div><div class="spx-weight">34% of KSE-100</div><div class="spx-chg up">▲ +1.8%</div><div class="spx-bar"><div class="spx-fill" style="width:85%;background:var(--up)"></div></div></div>
+    <div class="spx-cell"><div class="spx-name">🌾 Fertilizer</div><div class="spx-weight">12% of KSE-100</div><div class="spx-chg up">▲ +0.9%</div><div class="spx-bar"><div class="spx-fill" style="width:50%;background:var(--up)"></div></div></div>
+    <div class="spx-cell"><div class="spx-name">⚡ Energy / O&G</div><div class="spx-weight">18% of KSE-100</div><div class="spx-chg dn">▼ -0.4%</div><div class="spx-bar"><div class="spx-fill" style="width:30%;background:var(--dn)"></div></div></div>
+    <div class="spx-cell"><div class="spx-name">🏭 Cement</div><div class="spx-weight">8% of KSE-100</div><div class="spx-chg up">▲ +2.1%</div><div class="spx-bar"><div class="spx-fill" style="width:70%;background:var(--up)"></div></div></div>
+    <div class="spx-cell"><div class="spx-name">🧵 Textiles</div><div class="spx-weight">6% of KSE-100</div><div class="spx-chg up">▲ +0.3%</div><div class="spx-bar"><div class="spx-fill" style="width:25%;background:var(--up)"></div></div></div>
+    <div class="spx-cell"><div class="spx-name">💡 Power / IPPs</div><div class="spx-weight">9% of KSE-100</div><div class="spx-chg dn">▼ -0.7%</div><div class="spx-bar"><div class="spx-fill" style="width:40%;background:var(--dn)"></div></div></div>
+  </div>
+</section>
+
+<!-- MY ANALYSIS -->
+<section class="section">
+  <div class="section-eyebrow">My PSX Analysis</div>
+  <h2 class="section-title">KSE-100 at record highs — <em>5 stocks still worth buying</em></h2>
+  <div class="insight-block">
+    <div class="insight-label">📊 PSX View · Nov 2026</div>
+    <div class="insight-text">
+      KSE-100 has had a historic run in 2026 — +52% YTD, making it one of the best-performing markets globally. The question now is whether this is sustainable or a correction is due.
+      <br><br>
+      My view: the structural bull case is intact. SBP's rate-cutting cycle (from 22% to 12.5%) is driving a massive re-rating of equities. When rates fall, P/E multiples expand. We're still in early innings.
+      <br><br>
+      Where I'm focused: banks (MEBL, MCB) benefit from NIM compression that's slower than the rate cuts; fertilizer (FFC) has cash-generative businesses with 9%+ yields that look attractive even after the rally; Engro is a conglomerate with solid fundamentals.
+      <br><br>
+      Risk to watch: PKR stability, IMF program compliance, and global risk-off that could hit EM markets. Any hard-currency crisis would be a sell signal.
+    </div>
+    <div class="insight-sig">— @InvestorMind94 · Dubai, UAE · Nov 19, 2026</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Investor<span>Mind</span> <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);font-weight:400">94</span></div>
+      <p class="footer-tagline">Macro & crypto intelligence for investors who take markets seriously. Based in Dubai, UAE.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Markets</div>
+      <ul class="footer-links">
+        <li><a href="stocks.html">US Stocks</a></li>
+        <li><a href="crypto.html">Bitcoin & Crypto</a></li>
+        <li><a href="gold.html">Gold & Silver</a></li>
+        <li><a href="psx.html">PSX / KSE-100</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Tools</div>
+      <ul class="footer-links">
+        <li><a href="tools.html">Portfolio Projector</a></li>
+        <li><a href="tools.html">Dividend Screener</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow</div>
+      <ul class="footer-links">
+        <li><a href="https://x.com/InvestorMind94" target="_blank">X / Twitter</a></li>
+        <li>TikTok</li><li>Snapchat</li>
+        <li><a href="index.html#newsletter">Newsletter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <strong>InvestorMind</strong>. All rights reserved.</p>
+    <p class="footer-disc">Not financial advice. All content is for educational and informational purposes only. PSX data is indicative and may be delayed. Always do your own research before investing.</p>
+  </div>
+</footer>
+</body>
+</html>

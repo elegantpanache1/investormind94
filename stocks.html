@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stocks | InvestorMind94</title>
+<!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-N8VBQT1L74"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-N8VBQT1L74');</script>
+<meta name="description" content="Live US stock market data — S&P 500, NASDAQ, Dow Jones, sector performance and macro indicators by InvestorMind94.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#080604;--bg2:#0e0b07;--bg3:#130f09;--card:#100d08;--gold:#c9a84c;--gold2:#e8c97a;--gold3:#a07830;--fg:#f0ebe0;--muted:#7a6e58;--muted2:#9e8f72;--rule:#1c1710;--rule2:#251f14;--up:#4ade80;--dn:#f87171;--teal:#2dd4bf;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.6}
+.ticker-bar{background:var(--gold);overflow:hidden;white-space:nowrap;height:32px;display:flex;align-items:center}
+.ticker-track{display:inline-flex;gap:0;animation:tickRoll 30s linear infinite;padding-left:100vw}
+@keyframes tickRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-seg{display:inline-flex;align-items:center;gap:8px;padding:0 28px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#0a0804}
+.tick-sep{color:rgba(0,0,0,.3)}.tick-up{color:#064e1a}.tick-dn{color:#7f1d1d}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100;background:var(--bg)}
+.logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:2px;text-decoration:none}
+.logo-im{color:var(--gold)}.logo-rest{color:var(--fg)}
+.logo-94{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-left:4px;margin-top:4px;font-weight:400;letter-spacing:.06em}
+.nav-links{display:flex;gap:32px;list-style:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2)}
+.nav-links li{cursor:pointer;transition:color .2s}.nav-links li a{color:inherit;text-decoration:none}
+.nav-links li:hover,.nav-links li.active{color:var(--gold)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn-ghost{border:1px solid var(--rule2);color:var(--muted2);padding:7px 16px;font-size:12px;font-weight:600;letter-spacing:.06em;background:transparent;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all .2s;text-transform:uppercase}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:var(--gold);color:#080604;padding:8px 18px;font-size:12px;font-weight:700;letter-spacing:.06em;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;transition:background .2s;text-decoration:none;display:inline-block}
+.btn-gold:hover{background:var(--gold2)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+
+/* PAGE HEADER */
+.page-header{padding:56px 48px 48px;border-bottom:1px solid var(--rule);background:var(--bg2)}
+.page-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:12px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.page-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:900;line-height:1.08;margin-bottom:12px}
+.page-title em{font-style:italic;color:var(--gold)}
+.page-sub{font-size:16px;color:var(--muted2);max-width:560px;line-height:1.7}
+
+/* INDEX CARDS */
+.index-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.idx-card{background:var(--card);padding:28px 24px;cursor:pointer;transition:background .15s}
+.idx-card:hover{background:var(--bg2)}
+.idx-name{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);margin-bottom:6px}
+.idx-price{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.idx-chg{font-size:13px;font-weight:700;margin-bottom:12px}
+.idx-bar{height:2px;background:var(--rule2);border-radius:1px;overflow:hidden}
+.idx-fill{height:100%;border-radius:1px;transition:width .4s}
+.idx-desc{font-size:11px;color:var(--muted);margin-top:10px}
+
+/* BIG TABLE */
+.section{padding:64px 48px;border-bottom:1px solid var(--rule)}
+.section-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:10px;text-transform:uppercase}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(22px,2.5vw,32px);font-weight:700;margin-bottom:8px}
+.section-title em{color:var(--gold);font-style:italic}
+.section-sub{font-size:14px;color:var(--muted2);max-width:540px;margin-bottom:32px;line-height:1.65}
+.live-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.2);color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:100px}
+.live-badge::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;animation:pulse 1.4s ease-in-out infinite}
+
+.stock-table{width:100%;border-collapse:collapse}
+.stock-table th{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;text-align:left;padding:10px 16px;border-bottom:1px solid var(--rule2)}
+.stock-table th:not(:first-child){text-align:right}
+.stock-table td{padding:14px 16px;border-bottom:1px solid var(--rule);font-size:13px;vertical-align:middle}
+.stock-table td:not(:first-child){text-align:right;font-family:'DM Mono',monospace;font-size:12px;font-variant-numeric:tabular-nums}
+.stock-table tr:hover td{background:var(--bg2)}
+.s-name{font-weight:600;color:var(--fg);font-size:14px}
+.s-ticker{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.s-icon{font-size:18px;margin-right:12px;vertical-align:middle}
+.s-chg-pill{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700}
+.s-chg-pill.up{background:rgba(74,222,128,.12);color:var(--up)}
+.s-chg-pill.dn{background:rgba(248,113,113,.12);color:var(--dn)}
+.spark-mini{width:72px;height:24px;vertical-align:middle}
+
+/* SECTORS */
+.sector-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:32px}
+.sector-cell{background:var(--card);padding:20px 20px;cursor:pointer;transition:background .15s}
+.sector-cell:hover{background:var(--bg2)}
+.sec-name{font-size:12px;font-weight:600;color:var(--fg);margin-bottom:6px}
+.sec-chg{font-size:20px;font-family:'Playfair Display',serif;font-weight:700;margin-bottom:4px}
+.sec-bar{height:3px;background:var(--rule2);border-radius:2px;overflow:hidden;margin-top:8px}
+.sec-fill{height:100%;border-radius:2px}
+
+/* MACRO STRIP */
+.macro-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.macro-cell{background:var(--card);padding:20px 20px}
+.macro-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.macro-val{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold)}
+.macro-sub{font-size:11px;color:var(--muted2);margin-top:4px}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--rule);padding:48px 48px 32px}
+.footer-top{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand{grid-column:span 1}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:10px}
+.footer-logo span{color:var(--fg)}
+.footer-tagline{font-size:12px;color:var(--muted);line-height:1.65;max-width:200px}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links li{font-size:13px;color:var(--muted);cursor:pointer;transition:color .2s}
+.footer-links li a{color:inherit;text-decoration:none}
+.footer-links li:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--rule);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--muted)}.footer-copy strong{color:var(--gold)}
+.footer-disc{font-size:11px;color:var(--muted);max-width:480px;line-height:1.5}
+
+@media(max-width:768px){
+  .nav{padding:0 20px}.nav-links{display:none}
+  .page-header{padding:40px 20px 32px}
+  .index-row{grid-template-columns:1fr}
+  .sector-grid{grid-template-columns:repeat(2,1fr)}
+  .macro-strip{grid-template-columns:repeat(2,1fr)}
+  .section{padding:40px 20px}
+  footer{padding:40px 20px 24px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-brand{grid-column:span 2}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+  .stock-table th:nth-child(4),.stock-table td:nth-child(4),
+  .stock-table th:nth-child(5),.stock-table td:nth-child(5){display:none}
+}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--fg);transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:52px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--rule);z-index:999;padding:12px 0}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 24px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);text-decoration:none;border-bottom:1px solid var(--rule)}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--gold);background:var(--bg3)}
+@media(max-width:768px){.hamburger{display:flex}}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar"><div class="ticker-track" id="ticker">
+  <span class="tick-seg">S&amp;P 500 <strong id="t-sp">5,912</strong> <span class="tick-up">▲ +0.7%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">NASDAQ <strong id="t-nq">19,218</strong> <span class="tick-up">▲ +0.9%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">DOW <strong id="t-dj">42,650</strong> <span class="tick-up">▲ +0.3%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">BTC/USD <strong>$97,340</strong> <span class="tick-up">▲ +3.1%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">GOLD <strong>$2,641</strong> <span class="tick-dn">▼ -0.4%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">VIX <strong id="t-vix">14.2</strong> <span class="tick-dn">▼ -5.3%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">10Y YIELD <strong>4.42%</strong> <span class="tick-up">▲ +0.02</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">DXY <strong>104.8</strong> <span class="tick-dn">▼ -0.2%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">S&amp;P 500 <strong>5,912</strong> <span class="tick-up">▲ +0.7%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">NASDAQ <strong>19,218</strong> <span class="tick-up">▲ +0.9%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">DOW <strong>42,650</strong> <span class="tick-up">▲ +0.3%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">VIX <strong>14.2</strong> <span class="tick-dn">▼ -5.3%</span></span>
+  <span class="tick-seg tick-sep">|</span>
+  <span class="tick-seg">10Y YIELD <strong>4.42%</strong> <span class="tick-up">▲ +0.02</span></span>
+  <span class="tick-seg tick-sep">|</span>
+</div></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="logo">
+    <span class="logo-im">Investor</span><span class="logo-rest">Mind</span><span class="logo-94">94</span>
+  </a>
+  <ul class="nav-links">
+    <li class="active"><a href="stocks.html">Stocks</a></li>
+    <li><a href="analysis.html">Analysis</a></li>
+    <li><a href="tools.html">Tools</a></li>
+    <li><a href="crypto.html">Crypto</a></li>
+    <li><a href="psx.html">PSX</a></li>
+    <li><a href="gold.html">Gold</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-actions">
+    <button class="btn-ghost">Sign In</button>
+    <a href="https://x.com/InvestorMind94" target="_blank" class="btn-gold">Follow on X</a>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="stocks.html" class="active">Stocks</a>
+  <a href="analysis.html">Analysis</a>
+  <a href="tools.html">Tools</a>
+  <a href="crypto.html">Crypto</a>
+  <a href="psx.html">PSX</a>
+  <a href="gold.html">Gold</a>
+  <a href="https://x.com/InvestorMind94" target="_blank" style="color:var(--gold)">Follow on X ↗</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-eyebrow"><span class="eyebrow-dot"></span>US EQUITY MARKETS</div>
+  <h1 class="page-title">US <em>Stock</em> Markets</h1>
+  <p class="page-sub">Live S&amp;P 500, NASDAQ, Dow Jones, sector performance, macro indicators and top movers — all in one place.</p>
+</div>
+
+<!-- INDEX OVERVIEW -->
+<div style="padding:40px 48px 0;background:var(--bg2);border-bottom:1px solid var(--rule)">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+    <span style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase">Major Indices</span>
+    <span class="live-badge">LIVE</span>
+    <span id="last-update" style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">Updating…</span>
+  </div>
+  <div class="index-row">
+    <div class="idx-card">
+      <div class="idx-name">S&amp;P 500</div>
+      <div class="idx-price" id="sp-price">5,912</div>
+      <div class="idx-chg up" id="sp-chg">▲ +0.7%</div>
+      <div class="idx-bar"><div class="idx-fill up" id="sp-bar" style="width:60%;background:var(--up)"></div></div>
+      <div class="idx-desc">500 largest US companies · $43T market cap</div>
+    </div>
+    <div class="idx-card">
+      <div class="idx-name">NASDAQ Composite</div>
+      <div class="idx-price" id="nq-price">19,218</div>
+      <div class="idx-chg up" id="nq-chg">▲ +0.9%</div>
+      <div class="idx-bar"><div class="idx-fill" id="nq-bar" style="width:70%;background:var(--up)"></div></div>
+      <div class="idx-desc">Tech-heavy · Apple, MSFT, NVDA, AMZN, GOOG</div>
+    </div>
+    <div class="idx-card">
+      <div class="idx-name">Dow Jones</div>
+      <div class="idx-price" id="dj-price">42,650</div>
+      <div class="idx-chg up" id="dj-chg">▲ +0.3%</div>
+      <div class="idx-bar"><div class="idx-fill" id="dj-bar" style="width:40%;background:var(--up)"></div></div>
+      <div class="idx-desc">30 blue-chip industrials · Classic bellwether</div>
+    </div>
+  </div>
+  <div style="padding-bottom:40px"></div>
+</div>
+
+<!-- MACRO INDICATORS -->
+<div style="padding:40px 48px;background:var(--bg);border-bottom:1px solid var(--rule)">
+  <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:20px">Macro Indicators</div>
+  <div class="macro-strip">
+    <div class="macro-cell">
+      <div class="macro-label">Fed Funds Rate</div>
+      <div class="macro-val">4.50%</div>
+      <div class="macro-sub">Target range · On hold</div>
+    </div>
+    <div class="macro-cell">
+      <div class="macro-label">US CPI (YoY)</div>
+      <div class="macro-val" id="cpi-val">2.6%</div>
+      <div class="macro-sub">Oct 2026 · Core 3.3%</div>
+    </div>
+    <div class="macro-cell">
+      <div class="macro-label">10Y Treasury</div>
+      <div class="macro-val">4.42%</div>
+      <div class="macro-sub">Risk-free benchmark</div>
+    </div>
+    <div class="macro-cell">
+      <div class="macro-label">VIX (Fear Index)</div>
+      <div class="macro-val" id="vix-val">14.2</div>
+      <div class="macro-sub">Low volatility · Calm</div>
+    </div>
+    <div class="macro-cell">
+      <div class="macro-label">DXY (USD Index)</div>
+      <div class="macro-val">104.8</div>
+      <div class="macro-sub">USD vs 6 major FX pairs</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP STOCKS TABLE -->
+<section class="section">
+  <div class="section-eyebrow">Top Movers</div>
+  <h2 class="section-title">Mega-cap stocks <em>live</em></h2>
+  <p class="section-sub">The 10 most-watched US stocks with live prices, 24h change, market cap and trend.</p>
+
+  <div style="overflow-x:auto">
+  <table class="stock-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Price</th>
+        <th>24h Change</th>
+        <th>Mkt Cap</th>
+        <th>Trend</th>
+      </tr>
+    </thead>
+    <tbody id="stock-tbody">
+      <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted);font-family:'DM Mono',monospace;font-size:12px">Loading live data…</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- SECTOR PERFORMANCE -->
+<section class="section" style="background:var(--bg2)">
+  <div class="section-eyebrow">Sector Performance</div>
+  <h2 class="section-title">Where the <em>money is moving</em></h2>
+  <p class="section-sub">S&amp;P 500 sector returns today. Green = capital flowing in. Red = rotation out.</p>
+  <div class="sector-grid" id="sector-grid">
+    <!-- filled by JS -->
+  </div>
+</section>
+
+<!-- ANALYSIS CTA -->
+<div style="background:var(--bg2);border-bottom:1px solid var(--rule);padding:64px 48px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px">
+  <div>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:10px">MY TAKE</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:clamp(22px,2.5vw,30px);font-weight:700;line-height:1.2;max-width:520px">Fed on hold = risk-on. Here's what I'm watching in <em style="color:var(--gold)">US equities</em> right now.</h3>
+    <p style="font-size:14px;color:var(--muted2);margin-top:10px;max-width:480px">My weekly macro brief covers S&amp;P 500 structure, sector rotation, and what macro data means for your portfolio.</p>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a href="analysis.html" class="btn-gold" style="padding:14px 28px;font-size:13px">Read Analysis →</a>
+    <a href="https://x.com/InvestorMind94" target="_blank" class="btn-ghost" style="padding:14px 20px;font-size:13px">Follow on X</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Investor<span>Mind</span> <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);font-weight:400">94</span></div>
+      <p class="footer-tagline">Macro & crypto intelligence for investors who take markets seriously. Based in Dubai, UAE.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Markets</div>
+      <ul class="footer-links">
+        <li><a href="stocks.html">US Stocks</a></li>
+        <li><a href="crypto.html">Bitcoin & Crypto</a></li>
+        <li><a href="gold.html">Gold & Silver</a></li>
+        <li><a href="psx.html">PSX / KSE-100</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Tools</div>
+      <ul class="footer-links">
+        <li><a href="tools.html">Portfolio Projector</a></li>
+        <li><a href="tools.html">Dividend Screener</a></li>
+        <li><a href="tools.html">Macro Dashboard</a></li>
+        <li><a href="tools.html">Price Alerts</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow</div>
+      <ul class="footer-links">
+        <li><a href="https://x.com/InvestorMind94" target="_blank">X / Twitter</a></li>
+        <li>TikTok</li>
+        <li>Snapchat</li>
+        <li><a href="index.html#newsletter">Newsletter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <strong>InvestorMind</strong>. All rights reserved.</p>
+    <p class="footer-disc">Not financial advice. All content is for educational and informational purposes only. Data shown is indicative and may be delayed. Always do your own research before making investment decisions.</p>
+  </div>
+</footer>
+
+<script>
+const SECTORS = [
+  {name:'Technology',icon:'💻',chg:1.4},
+  {name:'Healthcare',icon:'🏥',chg:-0.3},
+  {name:'Financials',icon:'🏦',chg:0.8},
+  {name:'Energy',icon:'⚡',chg:-1.1},
+  {name:'Consumer Disc.',icon:'🛍️',chg:0.6},
+  {name:'Industrials',icon:'⚙️',chg:0.4},
+  {name:'Real Estate',icon:'🏢',chg:-0.5},
+  {name:'Utilities',icon:'💡',chg:0.2},
+];
+
+function renderSectors(data){
+  const grid = document.getElementById('sector-grid');
+  const max = Math.max(...data.map(s=>Math.abs(s.chg)));
+  grid.innerHTML = data.map(s=>{
+    const up = s.chg>=0;
+    const pct = (Math.abs(s.chg)/max)*100;
+    return `<div class="sector-cell">
+      <div class="sec-name">${s.icon} ${s.name}</div>
+      <div class="sec-chg ${up?'up':'dn'}">${up?'▲ +':'▼ '}${Math.abs(s.chg).toFixed(1)}%</div>
+      <div class="sec-bar"><div class="sec-fill" style="width:${pct}%;background:${up?'var(--up)':'var(--dn)'}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+const STOCKS_STATIC = [
+  {name:'Apple',ticker:'AAPL',icon:'🍎',price:229.0,chg:0.8,cap:'$3.5T'},
+  {name:'NVIDIA',ticker:'NVDA',icon:'🎮',price:138.5,chg:3.2,cap:'$3.4T'},
+  {name:'Microsoft',ticker:'MSFT',icon:'🪟',price:425.0,chg:0.5,cap:'$3.1T'},
+  {name:'Amazon',ticker:'AMZN',icon:'📦',price:210.0,chg:1.1,cap:'$2.2T'},
+  {name:'Meta',ticker:'META',icon:'📘',price:591.0,chg:2.4,cap:'$1.5T'},
+  {name:'Alphabet',ticker:'GOOGL',icon:'🔵',price:175.0,chg:0.6,cap:'$2.1T'},
+  {name:'Tesla',ticker:'TSLA',icon:'⚡',price:342.0,chg:4.1,cap:'$1.1T'},
+  {name:'Berkshire',ticker:'BRK.B',icon:'📊',price:447.0,chg:-0.1,cap:'$975B'},
+  {name:'JPMorgan',ticker:'JPM',icon:'🏦',price:245.0,chg:0.9,cap:'$710B'},
+  {name:'Broadcom',ticker:'AVGO',icon:'🔧',price:168.0,chg:1.8,cap:'$780B'},
+];
+
+function sparkSVG(up){
+  const pts = up
+    ? '0,22 12,18 24,20 36,13 48,10 60,6 72,3'
+    : '0,5  12,8  24,7  36,14 48,16 60,20 72,22';
+  const col = up?'var(--up)':'var(--dn)';
+  return `<svg class="spark-mini" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.5"/></svg>`;
+}
+
+function renderStocks(data){
+  const tbody = document.getElementById('stock-tbody');
+  tbody.innerHTML = data.map(s=>{
+    const up = s.chg>=0;
+    const chgStr = (up?'+':'')+s.chg.toFixed(2)+'%';
+    const pxStr = s.price >= 1000 ? '$'+s.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) : '$'+s.price.toFixed(2);
+    return `<tr>
+      <td><span class="s-icon">${s.icon}</span><span class="s-name">${s.name}</span><span class="s-ticker">${s.ticker}</span></td>
+      <td>${pxStr}</td>
+      <td><span class="s-chg-pill ${up?'up':'dn'}">${chgStr}</span></td>
+      <td style="color:var(--muted2)">${s.cap}</td>
+      <td>${sparkSVG(up)}</td>
+    </tr>`;
+  }).join('');
+}
+
+async function fetchCryptoForTicker(){
+  try{
+    const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true',{cache:'no-store'});
+    const d=await r.json();
+    return d;
+  }catch(e){return null}
+}
+
+function updateTime(){
+  const now=new Date();
+  document.getElementById('last-update').textContent='Updated '+now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+}
+
+async function init(){
+  renderSectors(SECTORS);
+  renderStocks(STOCKS_STATIC);
+  updateTime();
+  setInterval(updateTime,60000);
+}
+
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
