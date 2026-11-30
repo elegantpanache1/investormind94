@@ -128,14 +128,18 @@
     var media = imgs.length ? '<div class="wi-imgs' + (imgs.length === 1 ? ' one' : '') + '">' + imgs.map(function (u) {
       return '<img loading="lazy" src="' + IM.API + u + '" alt="Image for: ' + IM.esc(clean.slice(0, 90)) + '">';
     }).join('') + '</div>' : '';
+    var page = 'https://investormind94.com/news.html' + (i.kind === 'news' && i.id ? '?id=' + encodeURIComponent(i.id) : '');
     var share = 'https://x.com/intent/post?text=' + encodeURIComponent(clean.replace(/^🚨 BREAKING: |^JUST IN: /, '') + '\n\nvia @InvestorMind94') +
-      '&url=' + encodeURIComponent('https://investormind94.com/news.html');
-    var acts = (i.link ? '<a href="' + IM.esc(i.link) + '" target="_blank" rel="noopener nofollow">Read at ' + IM.esc(i.source || 'source') + ' ↗</a>' : '') +
+      '&url=' + encodeURIComponent(page);
+    var acts = (i.kind === 'news' && i.id && !IM.storyView ? '<a href="news.html?id=' + encodeURIComponent(i.id) + '">Open story →</a>' : '') +
+      (i.link ? '<a href="' + IM.esc(i.link) + '" target="_blank" rel="noopener nofollow">Read the full article at ' + IM.esc(i.source || 'the source') + ' ↗</a>' : '') +
       '<a href="' + share + '" target="_blank" rel="noopener">Share on 𝕏</a>';
+    var sum = i.summary ? '<p class="wi-sum">' + IM.esc(i.summary) + '</p>' : '';
+    if (i.source && i.kind === 'news') cat += '<span>Source: ' + IM.esc(i.source) + '</span>';
     var when = new Date(i.time * 1000);
     return '<li class="wi"><div class="wi-meta">' + kind + cat + '<time datetime="' + when.toISOString() + '" title="' +
       when.toLocaleString('en-GB', { timeZone: 'Asia/Dubai' }) + ' GST">' + IM.ago(i.time) + '</time></div>' +
-      '<div class="wi-text">' + text + '</div>' + media + '<div class="wi-act">' + acts + '</div></li>';
+      '<div class="wi-text">' + text + '</div>' + sum + media + '<div class="wi-act">' + acts + '</div></li>';
   };
 
   /* ── market hours (status strip) ── */
