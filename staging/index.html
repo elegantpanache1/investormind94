@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
 <link rel="preconnect" href="https://investormind94-bot-production.up.railway.app">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 
 <style>
 .hero{padding:30px 0 4px}
@@ -97,7 +97,7 @@
         </div>
       </div>
       <ul class="wire" id="wire-list"><li class="empty">Loading the latest posts…</li></ul>
-      <div class="panel-foot"><span>Updates every minute · headlines link to the original publisher</span><a class="more" href="news.html">Full wire →</a></div>
+      <div class="panel-foot"><span>Updates every minute · headlines link to the original publisher</span><a class="more" href="news.html">View full wire →</a></div>
     </div>
 
     <div class="panel">
@@ -162,7 +162,7 @@
 <div class="foot-bot"><span>© <span id="year">2026</span> InvestorMind94</span>
 <p>Not financial advice — see our <a href="disclaimer.html" style="color:inherit">disclaimer</a>. Crypto prices from Binance (USDT) and CoinGecko; other prices from Yahoo Finance and may be delayed. Charts by TradingView.</p></div>
 </div></footer>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 <script>
 (function(){
   'use strict';
@@ -178,17 +178,24 @@
     more.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
-  var list = document.getElementById('wire-list'), kind = '';
+  var list = document.getElementById('wire-list'), kind = '', SHOW = 2, open = false;
   function loadWire(){
     IM.getJSON('/api/feed.json?limit=8'+(kind?'&kind='+kind:'')).then(function(d){
       var items = d.items||[];
-      list.innerHTML = items.length ? items.map(IM.wireItem).join('') : '<li class="empty">No posts here yet — check back soon.</li>';
+      if (!items.length) { list.innerHTML = '<li class="empty">No posts here yet — check back soon.</li>'; return; }
+      var extra = items.length - SHOW;
+      list.innerHTML = items.slice(0, SHOW).map(IM.wireItem).join('') +
+        (extra > 0 ? '<li class="wire-more"><button class="btn btn-line" type="button" aria-expanded="' + open + '">' +
+          (open ? 'Show less ▴' : 'Show ' + extra + ' more ▾') + '</button></li>' +
+          (open ? items.slice(SHOW).map(IM.wireItem).join('') : '') : '');
+      var b = list.querySelector('.wire-more button');
+      if (b) b.addEventListener('click', function () { open = !open; loadWire(); });
     }).catch(function(){ list.innerHTML = '<li class="empty">The live wire is reconnecting — posts will appear shortly.</li>'; });
   }
   document.querySelectorAll('#wire .tab').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('#wire .tab').forEach(function(x){x.classList.remove('on');});
-      b.classList.add('on'); kind=b.dataset.kind; loadWire();
+      b.classList.add('on'); kind=b.dataset.kind; open=false; loadWire();
     });
   });
 

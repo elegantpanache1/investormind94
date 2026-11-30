@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Macro Intelligence — Fed Rate Odds, Yields &amp; Prediction Markets | InvestorMind94</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="FedWatch-style Fed rate odds from Fed Funds futures, Treasury yields in basis points, the dollar, volatility and Polymarket prediction-market odds.">
+<meta name="description" content="FedWatch-style Fed rate odds, US inflation (CPI, core PCE), unemployment, Fed balance sheet and M2, Treasury yields in basis points, the dollar, volatility and Polymarket prediction-market odds.">
 <link rel="canonical" href="https://investormind94.com/macro.html">
 <meta property="og:site_name" content="InvestorMind94">
 <meta property="og:title" content="Macro Intelligence — Fed Rate Odds, Yields &amp; Prediction Markets | InvestorMind94">
-<meta property="og:description" content="FedWatch-style Fed rate odds from Fed Funds futures, Treasury yields in basis points, the dollar, volatility and Polymarket prediction-market odds.">
+<meta property="og:description" content="FedWatch-style Fed rate odds, US inflation (CPI, core PCE), unemployment, Fed balance sheet and M2, Treasury yields in basis points, the dollar, volatility and Polymarket prediction-market odds.">
 <meta property="og:url" content="https://investormind94.com/macro.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://investormind94.com/og-image-v3.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@InvestorMind94">
 <meta name="twitter:title" content="Macro Intelligence — Fed Rate Odds, Yields &amp; Prediction Markets | InvestorMind94">
-<meta name="twitter:description" content="FedWatch-style Fed rate odds from Fed Funds futures, Treasury yields in basis points, the dollar, volatility and Polymarket prediction-market odds.">
+<meta name="twitter:description" content="FedWatch-style Fed rate odds, US inflation (CPI, core PCE), unemployment, Fed balance sheet and M2, Treasury yields in basis points, the dollar, volatility and Polymarket prediction-market odds.">
 <meta name="twitter:image" content="https://investormind94.com/og-image-v3.jpg">
 <meta name="theme-color" content="#080604">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
 <link rel="preconnect" href="https://investormind94-bot-production.up.railway.app">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 
 
 </head>
@@ -49,9 +49,9 @@
 <input id="search-in" type="search" placeholder="Search markets, coins, stocks, pages…" autocomplete="off" aria-label="Search">
 <div class="search-res" id="search-res"></div><div class="search-hint">Press Esc to close · / to open</div></div></div>
 <main id="main">
-<section class="page-hd"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Macro intelligence</div><div class="eyebrow">Research</div><h1>Macro <em>intelligence</em></h1><p>The forces behind every market: Fed policy, yields, the dollar and what traders are betting on.</p></div></section><section class="sec" id="fed" style="padding-top:18px"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Fed rate monitor</div><h2 class="h2">Next FOMC <em>decision</em></h2></div></div><div class="grid3" id="fedbox"><div class="stat"><div class="stat-l">Loading Fed odds…</div></div></div><p class="note" id="fed-note">Implied from CME 30-Day Fed Funds futures (delayed) and the NY Fed target range — the same method as CME FedWatch. Meeting dates: federalreserve.gov.</p></div></section><section class="sec" id="sentiment"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Sentiment</div><h2 class="h2">Market <em>mood</em></h2></div></div><div class="grid4" id="sent"></div></div></section><section class="sec" style="padding-top:18px"><div class="wrap">
+<section class="page-hd"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Macro intelligence</div><div class="eyebrow">Research</div><h1>Macro <em>intelligence</em></h1><p>The forces behind every market: Fed policy, yields, the dollar and what traders are betting on.</p></div></section><section class="sec" id="fed" style="padding-top:18px"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Fed rate monitor</div><h2 class="h2">Next FOMC <em>decision</em></h2></div></div><div class="grid3" id="fedbox"><div class="stat"><div class="stat-l">Loading Fed odds…</div></div></div><p class="note" id="fed-note">Implied from CME 30-Day Fed Funds futures (delayed) and the NY Fed target range — the same method as CME FedWatch. Meeting dates: federalreserve.gov.</p></div></section><section class="sec" id="sentiment"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Sentiment</div><h2 class="h2">Market <em>mood</em></h2></div></div><div class="grid4" id="sent"></div></div></section><section class="sec" id="economy"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Economy &amp; liquidity</div><h2 class="h2">Inflation, jobs &amp; <em>money supply</em></h2></div><span class="mono muted" id="eco-upd" style="font-size:11px"></span></div><div class="grid4" id="eco"><div class="stat"><div class="stat-l">Loading economic data…</div></div></div><p class="note">Source: FRED, Federal Reserve Bank of St. Louis. Official releases: monthly (inflation, jobs, M2), weekly (Fed balance sheet), daily (yield curve). Each card shows the period it covers.</p></div></section><section class="sec" style="padding-top:18px"><div class="wrap">
 <div class="sec-hd"><div><div class="eyebrow">Rates &amp; risk</div><h2 class="h2">Yields, dollar &amp; <em>volatility</em></h2></div><span class="mono muted" id="mk-upd" style="font-size:11px">Loading live prices…</span></div>
-<div class="mkts" id="mk"></div><p class="note">Treasury yield changes shown in basis points. Source: Yahoo Finance, delayed.</p></div></section><section class="sec" id="odds"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Prediction markets</div><h2 class="h2">What traders are <em>betting</em> on</h2></div></div><div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Market</th><th class="r">Yes probability</th></tr></thead><tbody id="poly"><tr><td colspan="2" class="empty">Loading…</td></tr></tbody></table></div><div class="panel-foot"><span>Source: Polymarket — politics, macro, crypto and geopolitics markets above $1M volume</span></div></div></div></section><section class="sec"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Next up</div><h2 class="h2">Prepared for later</h2></div></div><div class="grid3"><div class="stat"><div class="stat-l">Global liquidity (Fed balance sheet, M2)</div><div class="stat-s" style="margin-top:10px"><span class="soon">Coming soon</span></div></div><div class="stat"><div class="stat-l">Dividend &amp; earnings calendar</div><div class="stat-s" style="margin-top:10px"><span class="soon">Coming soon</span></div></div><div class="stat"><div class="stat-l">Custom price alerts</div><div class="stat-s" style="margin-top:10px"><span class="soon">Coming soon</span></div></div></div></div></section>
+<div class="mkts" id="mk"></div><p class="note">Treasury yield changes shown in basis points. Source: Yahoo Finance, delayed.</p></div></section><section class="sec" id="odds"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Prediction markets</div><h2 class="h2">What traders are <em>betting</em> on</h2></div></div><div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Market</th><th class="r">Yes probability</th></tr></thead><tbody id="poly"><tr><td colspan="2" class="empty">Loading…</td></tr></tbody></table></div><div class="panel-foot"><span>Source: Polymarket — politics, macro, crypto and geopolitics markets above $1M volume</span></div></div></div></section><section class="sec"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Next up</div><h2 class="h2">Prepared for later</h2></div></div><div class="grid3"><div class="stat"><div class="stat-l">Bitcoin &amp; Ethereum ETF flows</div><div class="stat-s" style="margin-top:10px"><span class="soon">Coming soon</span></div></div><div class="stat"><div class="stat-l">Dividend &amp; earnings calendar</div><div class="stat-s" style="margin-top:10px"><span class="soon">Coming soon</span></div></div><div class="stat"><div class="stat-l">Custom price alerts</div><div class="stat-s" style="margin-top:10px"><span class="soon">Coming soon</span></div></div></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-grid">
@@ -65,9 +65,22 @@
 <div class="foot-bot"><span>© <span id="year">2026</span> InvestorMind94</span>
 <p>Not financial advice — see our <a href="disclaimer.html" style="color:inherit">disclaimer</a>. Crypto prices from Binance (USDT) and CoinGecko; other prices from Yahoo Finance and may be delayed. Charts by TradingView.</p></div>
 </div></footer>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 <script>(function(){var el=document.getElementById('mk');el.innerHTML=IM.skeleton(['US 10Y', 'US 30Y', 'US Dollar', 'VIX']);IM.fillMarkets(el,['us10y', 'us30y', 'dxy', 'vix'],document.getElementById('mk-upd'));})();</script><script>(function(){
 IM.sentiment(document.getElementById('sent'));
+(function(){var ORDER=['cpi','core_cpi','core_pce','unemployment','fed_balance','m2_level','m2','curve'],el=document.getElementById('eco');
+function per(it){var d=new Date(it.date+'T12:00:00Z');return it.freq==='Monthly'?d.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function val(it,v){return it.unit==='$T'?'$'+v.toFixed(2)+'T':it.unit==='bps'?(v>0?'+':'')+v.toFixed(0)+' bps':v.toFixed(it.unit==='%'?1:2)+'%';}
+function spark(h){if(!h||h.length<2)return '';var mn=Math.min.apply(null,h),mx=Math.max.apply(null,h),r=(mx-mn)||1;
+ return '<svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+h.map(function(v,i){return (i/(h.length-1)*100).toFixed(1)+','+(27-(v-mn)/r*26).toFixed(1);}).join(' ')+'" fill="none" stroke="var(--gold)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';}
+IM.getJSON('/api/indicators.json').then(function(d){var it=d.items||{};var keys=ORDER.filter(function(k){return it[k];});
+ if(!d.available||!keys.length)throw 0;
+ el.innerHTML=keys.map(function(k){var x=it[k],ch=x.value-x.prior,dec=x.unit==='$T'?2:(x.unit==='bps'?0:2);
+  var chs=Math.abs(ch)<1e-9?'unchanged':x.unit==='$T'?(ch>=0?'+':'−')+'$'+Math.abs(ch*1000).toFixed(0)+'B':(ch>=0?'+':'−')+Math.abs(ch).toFixed(dec)+(x.unit==='bps'?' bps':' pts');
+  return '<div class="stat"><div class="stat-l">'+IM.esc(x.name)+'</div><div class="stat-v">'+val(x,x.value)+'</div>'+spark(x.history)+
+  '<div class="stat-s">'+IM.esc(per(x))+' · '+chs+(Math.abs(ch)<1e-9?'':' vs prior')+'</div></div>';}).join('');
+ document.getElementById('eco-upd').textContent='FRED · checked '+IM.gst(d.updated);
+}).catch(function(){el.innerHTML='<div class="stat" style="grid-column:1/-1"><div class="stat-s">Economic data is unavailable right now — it will appear here automatically.</div></div>';});})();
 IM.getJSON('/api/macro.json').then(function(d){
  var f=d.fed_odds,box=document.getElementById('fedbox'),nf=IM.nextFomc();
  var cd=nf?'<div class="stat"><div class="stat-l">Next FOMC decision</div><div class="stat-v" id="fed-cd">'+IM.dur(nf.ms/60000)+'</div><div class="stat-s">'+IM.fomcLabel(nf)+'</div></div>':'';
