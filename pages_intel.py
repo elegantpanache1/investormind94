@@ -62,7 +62,7 @@ add('debt.html', 'US National Debt & Fiscal Tracker — Official Treasury Data |
         '<div class="panel"><div class="panel-hd"><div class="panel-title">Upcoming</div></div><div class="tbl-wrap"><table class="tbl">'
         '<thead><tr><th>Date</th><th>Security</th><th class="r">Offering</th></tr></thead>'
         '<tbody id="a-next"><tr><td colspan="3" class="empty">Loading…</td></tr></tbody></table></div></div></div>'
-        '<p class="note" id="a-note"></p><p class="note">Source: US Treasury Fiscal Data — auctions query and upcoming auctions.</p>', 'auctions') +
+        '<p class="note" id="a-note"></p><p class="note">Source: US Treasury Fiscal Data — auctions query and upcoming auctions. <span id="a-src"></span></p>', 'auctions') +
     sec('<p class="method" id="d-foot"></p>'),
     scripts='''<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};
 function rows(tb,html,n){tb.innerHTML=html||'<tr><td colspan="'+n+'" class="empty">Not available yet.</td></tr>';}
@@ -86,7 +86,8 @@ I.get('/v1/debt').then(function(d){
   I.card(f[2],{label:'Deficit (month)',note:'Positive = deficit'})+I.card(f[3],{label:'Interest on debt held by the public (month)'});
  I.section('fiscal',I.has(f));
  I.section('auctions',(d.auctions_recent||[]).length+(d.auctions_upcoming||[]).length>0);
- var ar=d.auctions_recent||[];if(ar.length){var age=(Date.now()-Date.parse(ar[0].date+'T00:00:00Z'))/864e5;
+ var ar=d.auctions_recent||[];if(ar.some(function(a){return a.source==='treasurydirect';}))$('a-src').innerHTML='Some results from TreasuryDirect (checked against Fiscal Data on every auction both report).';
+ if(ar.length){var age=(Date.now()-Date.parse(ar[0].date+'T00:00:00Z'))/864e5;
   if(age>21)$('a-note').innerHTML=I.badge('stale')+' Treasury’s auction dataset has not published results after '+IM.esc(I.date(ar[0].date))+'. Shown as published.';}
  if(!(d.auctions_upcoming||[]).length){var pn=$('a-next').closest('.panel');pn.hidden=true;pn.parentNode.style.gridTemplateColumns='1fr';}
  var names={mts_receipts:'Receipts',mts_outlays:'Outlays',mts_deficit:'Deficit (positive = deficit)',interest_expense:'Interest expense'},y=d.fiscal_ytd||{},h='',fy='';
@@ -195,7 +196,8 @@ function sgn(v,dp){return (v>=0?'+':'−')+Math.abs(v).toFixed(dp);}
 function k(v){return Math.round(v).toLocaleString('en-US');}
 I.get('/v1/macro').then(function(d){
  var inf=d.inflation||[],ex=d.expectations||[],jb=d.jobs||[],gr=d.growth||[];
- $('m-infl').innerHTML=I.card(inf[0],{label:'CPI inflation, y/y',dateLabel:'For'})+I.card(inf[1],{label:'Core CPI, y/y',dateLabel:'For'})+
+ var lat=function(x){return x&&x.latest_index_date?'Latest available. The '+IM.esc(I.date(x.latest_index_date,'monthly'))+' index is published, but the source has no index for the same month a year earlier, so no year-on-year figure is shown for it.':'';};
+ $('m-infl').innerHTML=I.card(inf[0],{label:'CPI inflation, y/y',dateLabel:'For',note:lat(inf[0])})+I.card(inf[1],{label:'Core CPI, y/y',dateLabel:'For',note:lat(inf[1])})+
   I.card(inf[2],{label:'PCE inflation, y/y',dateLabel:'For'})+I.card(inf[3],{label:'Core PCE, y/y (Fed target 2%)',dateLabel:'For'});
  var mm=d.inflation_mom||[],pm=function(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(2)+'%';};
  $('m-mom').innerHTML=mm.map(function(x){return I.card(x,{label:x.name,dateLabel:'For',fmt:pm});}).join('');
@@ -292,7 +294,7 @@ I.get('/v1/liquidity').then(function(d){var b=d.balance_sheet||[],p=d.policy||{}
  I.section('i-liquidity',I.has(b));I.footer($('i-foot'),d);
 }).catch(function(){I.waiting($('i-liq'));I.section('i-liquidity',false);});
 I.get('/v1/macro').then(function(d){var inf=d.inflation||[],jb=d.jobs||[],gr=d.growth||[];
- $('i-mac').innerHTML=I.card(inf[3],{label:'Core PCE, y/y',dateLabel:'For'})+I.card(inf[1],{label:'Core CPI, y/y',dateLabel:'For'})+
+ $('i-mac').innerHTML=I.card(inf[3],{label:'Core PCE, y/y',dateLabel:'For'})+I.card(inf[1],{label:'Core CPI, y/y',dateLabel:'For',note:inf[1]&&inf[1].latest_index_date?'Latest available month':''})+
   I.card(jb[0],{label:'Unemployment',dateLabel:'For',fmt:function(v){return v.toFixed(1)+'%';}})+I.card(gr[0],{label:'Real GDP growth',dateLabel:'For'});
  I.section('i-macro',I.has([inf[3],inf[1],jb[0],gr[0]]));
 }).catch(function(){I.waiting($('i-mac'));I.section('i-macro',false);});
@@ -365,7 +367,8 @@ if _hm:
             '<div class="panel"><div class="panel-body" style="overflow-x:auto"><table class="hm" id="h-rates"><tr><td class="l">Loading…</td></tr></table></div>'
             '<div class="panel-foot"><span>Change in percentage points against the full curve on the date shown. Source: Federal Reserve H.15 via FRED.</span></div></div>',
             'rates-heatmap', ' style="padding-top:18px"') +
-        _hm['body'].split('</section>', 1)[1],
+        '<div id="tv-maps" hidden>' + _hm['body'].split('</section>', 1)[1] + '</div>' +
+        sec('<p class="note" id="tv-note"></p>', 'tv-status'),
         scripts=_hm.get('scripts', '') + r"""<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};
 function col(pp){var a=Math.min(Math.abs(pp)/0.6,1),c=pp>=0?'201,73,73':'64,168,104';return 'background:rgba('+c+','+(0.15+a*0.7).toFixed(2)+')';}
 I.get('/v1/yields').then(function(y){var n=y.nominal,ch=y.changes||{},ks=['1W','1M','3M','1Y'].filter(function(k){return ch[k];});if(!n||!ks.length)throw 0;
@@ -374,6 +377,13 @@ I.get('/v1/yields').then(function(y){var n=y.nominal,ch=y.changes||{},ks=['1W','
   ks.map(function(k){var v=ch[k].pp[i];return '<td style="'+col(v)+'">'+(v>=0?'+':'−')+Math.abs(Math.round(v*100))+' bp</td>';}).join('')+'</tr>';});
  $('h-rates').innerHTML=h;$('h-upd').textContent='Curve as of '+I.date(n.date)+' · red = yields up, green = yields down';
 }).catch(function(){I.section('rates-heatmap',false);});
+/* TradingView maps appear only when the licensing register says permitted (staging shows them, marked) */
+I.get('/v1/sources').then(function(d){var tv=(d.providers||[]).filter(function(p){return p.id==='tradingview';})[0];
+ var ok=tv&&tv.status==='verified',box=$('tv-maps');
+ if(ok||I.STAGING){box.hidden=false;if(window.IM&&IM.lazyTV)IM.lazyTV();}
+ $('tv-note').textContent=ok?'Stock and crypto heatmaps by TradingView.':(I.STAGING?'Staging only: the TradingView heatmaps above are hidden on the live site until TradingView confirms commercial use in writing.':'');
+ if(!ok&&!I.STAGING)I.section('tv-status',false);
+}).catch(function(){I.section('tv-status',false);});
 })();</script>""")
 
 # ── Overview & FX (existing overview + official exchange rates); forex.html and screener.html redirect ──
@@ -417,3 +427,14 @@ def patch_home(entry):
     i = body.find('</section>') + len('</section>')
     return {**entry, 'body': body[:i] + HOME_BLOCK + body[i:], 'head': entry.get('head', '') + HEAD,
             'scripts': entry.get('scripts', '') + HOME_JS}
+
+
+# ── Staging self-test (never part of a production build) ──
+if _b.STAGING:
+    add('selftest.html', 'Staging self-test | InvestorMind94', 'Checks every Phase A dashboard against the live data service.',
+        page_hd('Staging', 'Live data <em>self-test</em>', 'Runs in your browser against the live intel API. Read-only; nothing is sent anywhere. Takes about two minutes.', 'Self-test') +
+        sec('<div class="dc-hero"><div id="st-clock"></div></div>'
+            '<div class="share-row"><b class="mono" id="st-sum">Starting…</b><button class="btn btn-gold" type="button" id="st-copy">Copy results</button></div>'
+            '<div class="panel" style="margin-top:14px"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Area</th><th>Check</th><th>Result</th><th>Detail</th></tr></thead>'
+            '<tbody id="st-rows"></tbody></table></div></div>', 'selftest', ' style="padding-top:18px"'),
+        scripts='<script src="assets/selftest.js?v=1"></script>')

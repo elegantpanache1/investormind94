@@ -76,3 +76,4 @@ a.src{color:var(--gold);text-decoration:none}a.src:hover{color:var(--gold2);text
 .hm td{text-align:center;padding:10px 6px;border-radius:6px;color:#f7f1e3}
 .hm td.l{background:none;text-align:left;color:var(--fg)}
 .prose{max-width:72ch}.prose h2{font:700 24px var(--serif);margin:26px 0 8px}.prose p,.prose li{color:var(--muted2);line-height:1.7;margin-top:8px}.prose ul{padding-left:20px}
+.dc-prec{margin-top:8px;font:500 12px/1.5 var(--mono);color:var(--muted)}

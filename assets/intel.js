@@ -21,11 +21,18 @@
       '<div class="stage-hide">Staging only: this section is hidden on the live site until real data is connected.</div>');
   };
 
+  I.TIMEOUT_MS = 12000;
   I.get = function (path) {
     if (!I.API) return Promise.reject(new Error('not_connected'));
-    return fetch(I.API + path, { cache: 'no-store' }).then(function (r) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, I.TIMEOUT_MS);
+    return fetch(I.API + path, { cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function (r) {
+      clearTimeout(t);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
+    }, function (e) {
+      clearTimeout(t);
+      throw new Error(e && e.name === 'AbortError' ? 'timeout' : 'network');
     });
   };
 
@@ -246,7 +253,8 @@
     var c = null, official = null, timer = null, shown = '';
     el.classList.add('dclock', opt.compact ? 'dclock-sm' : 'dclock-lg');
     el.innerHTML = '<div class="dc-label"><span class="dc-live"><i></i>LIVE ESTIMATE</span> Not an official real-time figure</div>' +
-      '<div class="dc-num mono" aria-live="off" role="img"></div><div class="dc-sub"></div>' + (opt.compact ? '' : '<div class="rates dc-rates"></div>');
+      '<div class="dc-num mono" aria-live="off" role="img"></div><div class="dc-sub"></div>' + (opt.compact ? '' : '<div class="rates dc-rates"></div>') +
+      '<div class="dc-prec">Whole-dollar digits move for animation only. They are not a real-time measurement: the Treasury publishes the official total once a day.</div>';
     var num = el.querySelector('.dc-num'), sub = el.querySelector('.dc-sub'), rates = el.querySelector('.dc-rates');
     function valueNow() { return c.anchor_value + c.usd_per_second * (Date.now() / 1000 - c.anchor_ts); }
     function paint() {
