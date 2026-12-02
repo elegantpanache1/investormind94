@@ -69,7 +69,7 @@
     return '<div class="stat"><div class="stat-l">' + IM.esc(opt.label || it.name) + '</div>' +
       '<div class="stat-v">' + (opt.fmt ? opt.fmt(it.value) : I.num(it.value, it.unit, opt.short !== false)) + '</div>' +
       '<div class="stat-s">' + I.badge(it.status) + ' ' + IM.esc(opt.dateLabel || 'As of') + ' ' +
-      IM.esc(I.date(it.date, it.freq)) + src + '</div>' + (opt.note ? '<div class="stat-s">' + opt.note + '</div>' : '') + '</div>';
+      IM.esc(I.date(it.date, /week/i.test(opt.dateLabel || '') ? null : it.freq)) + src + '</div>' + (opt.note ? '<div class="stat-s">' + opt.note + '</div>' : '') + '</div>';
   };
 
   I.waiting = function (el, msg) {

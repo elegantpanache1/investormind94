@@ -155,3 +155,42 @@ I.get('/v1/yields').then(function(y){
 sw($('l-hist'),[['fed_assets','Fed assets','Federal Reserve H.4.1 via FRED'],['tga','TGA','Federal Reserve H.4.1 via FRED'],['on_rrp','Reverse repo','Federal Reserve Bank of New York via FRED'],['bank_reserves','Bank reserves','Federal Reserve H.4.1 via FRED'],['m2','M2','Federal Reserve H.6 via FRED']],'fed_assets','liquidity-history');
 sw($('y-hist'),[['y_10y','10Y','Federal Reserve H.15 via FRED'],['y_2y','2Y','Federal Reserve H.15 via FRED'],['y_30y','30Y','Federal Reserve H.15 via FRED'],['spread_10y2y','10Y − 2Y','Federal Reserve Bank of St. Louis (FRED)'],['spread_10y3m','10Y − 3M','Federal Reserve Bank of St. Louis (FRED)'],['r_10y','10Y real','Federal Reserve H.15 via FRED']],'y_10y','yields-history');
 })();</script>''')
+
+# ── US economy (macro) ────────────────────────────────────
+add('economy.html', 'US Economy Dashboard — Inflation, Jobs & Growth, Official Data | InvestorMind94',
+    'US inflation (CPI, PCE, breakevens), jobs (unemployment, payrolls, jobless claims, job openings) and growth '
+    '(real GDP, retail sales, industrial production, housing starts) from official releases, with dates and sources.',
+    page_hd('Research', 'US <em>economy</em>',
+            'The numbers that move the Fed and the markets: inflation, jobs and growth, straight from the BLS, BEA, Census Bureau and Federal Reserve via FRED.',
+            'US economy') +
+    sec(hd2('Inflation', 'Prices &amp; <em>expectations</em>') + f'<div class="grid4" id="m-infl">{LOADING}</div>'
+        f'<div class="grid2" id="m-exp" style="margin-top:16px">{LOADING}</div>'
+        '<p class="note">Year-on-year changes are our calculation from the official index, comparing the same month a year apart. '
+        'Breakevens are the market-implied inflation rate from Treasury and TIPS yields.</p>', 'inflation', ' style="padding-top:18px"') +
+    sec(hd2('Jobs', 'The labour <em>market</em>') + f'<div class="grid4" id="m-jobs">{LOADING}</div>', 'jobs') +
+    sec(hd2('Growth', 'Output &amp; <em>activity</em>') + f'<div class="grid4" id="m-grow">{LOADING}</div>', 'growth') +
+    sec(hd2('History', 'The economy <em>over time</em>') + '<div class="panel"><div class="panel-body" id="m-hist"></div></div>', 'economy-history') +
+    sec('<p class="method" id="m-foot"></p>'),
+    scripts='<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};' + SWITCH_JS + r'''
+function sgn(v,dp){return (v>=0?'+':'−')+Math.abs(v).toFixed(dp);}
+function k(v){return Math.round(v).toLocaleString('en-US');}
+I.get('/v1/macro').then(function(d){
+ var inf=d.inflation||[],ex=d.expectations||[],jb=d.jobs||[],gr=d.growth||[];
+ $('m-infl').innerHTML=I.card(inf[0],{label:'CPI inflation, y/y',dateLabel:'For'})+I.card(inf[1],{label:'Core CPI, y/y',dateLabel:'For'})+
+  I.card(inf[2],{label:'PCE inflation, y/y',dateLabel:'For'})+I.card(inf[3],{label:'Core PCE, y/y (Fed target 2%)',dateLabel:'For'});
+ $('m-exp').innerHTML=I.card(ex[0],{label:'5-year breakeven'})+I.card(ex[1],{label:'10-year breakeven'});
+ $('m-jobs').innerHTML=I.card(jb[0],{label:'Unemployment rate',dateLabel:'For',fmt:function(v){return v.toFixed(1)+'%';}})+
+  I.card(jb[1],{label:'Payrolls added',dateLabel:'For',fmt:function(v){return (v>=0?'+':'−')+k(Math.abs(v));}})+
+  I.card(jb[2],{label:'Initial jobless claims',dateLabel:'Week ending',fmt:k})+I.card(jb[3],{label:'Job openings',dateLabel:'For',fmt:function(v){return (v/1e6).toFixed(2)+'M';}});
+ $('m-grow').innerHTML=I.card(gr[0],{label:'Real GDP growth (annualised)',dateLabel:'For'})+
+  I.card(gr[1],{label:'Retail sales, m/m',dateLabel:'For',fmt:function(v){return sgn(v,1)+'%';}})+
+  I.card(gr[2],{label:'Industrial production, y/y',dateLabel:'For',fmt:function(v){return sgn(v,1)+'%';}})+
+  I.card(gr[3],{label:'Housing starts (annual rate)',dateLabel:'For',fmt:function(v){return (v/1e6).toFixed(2)+'M';}});
+ I.section('inflation',I.has(inf.concat(ex)));I.section('jobs',I.has(jb));I.section('growth',I.has(gr));
+ I.footer($('m-foot'),d);
+}).catch(function(){['m-infl','m-jobs','m-grow'].forEach(function(id){I.waiting($(id));});$('m-exp').innerHTML='';
+ ['inflation','jobs','growth'].forEach(function(id){I.section(id,false);});});
+sw($('m-hist'),[['unemployment','Unemployment','US Bureau of Labor Statistics via FRED'],['jobless_claims','Jobless claims','US Department of Labor via FRED'],
+ ['gdp_growth','Real GDP growth','US Bureau of Economic Analysis via FRED'],['breakeven_10y','10Y breakeven','Federal Reserve Bank of St. Louis (FRED)'],
+ ['housing_starts','Housing starts','US Census Bureau via FRED']],'unemployment','economy-history');
+})();</script>''')
