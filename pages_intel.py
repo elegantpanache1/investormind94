@@ -79,7 +79,7 @@ I.get('/v1/debt').then(function(d){
  I.section('fiscal',I.has(f));
  I.section('auctions',(d.auctions_recent||[]).length+(d.auctions_upcoming||[]).length>0);
  var ar=d.auctions_recent||[];if(ar.length){var age=(Date.now()-Date.parse(ar[0].date+'T00:00:00Z'))/864e5;
-  if(age>21)$('a-note').innerHTML=I.badge('stale')+' Treasury\'s auction dataset has not published results after '+IM.esc(I.date(ar[0].date))+'. Shown as published.';}
+  if(age>21)$('a-note').innerHTML=I.badge('stale')+' Treasury’s auction dataset has not published results after '+IM.esc(I.date(ar[0].date))+'. Shown as published.';}
  if(!(d.auctions_upcoming||[]).length)$('a-next').closest('.panel').hidden=true;
  var names={mts_receipts:'Receipts',mts_outlays:'Outlays',mts_deficit:'Deficit (positive = deficit)',interest_expense:'Interest expense'},y=d.fiscal_ytd||{},h='',fy='';
  Object.keys(names).forEach(function(k){var x=y[k];if(!x)return;
