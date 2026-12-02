@@ -1,0 +1,25 @@
+/* InvestorMind94 — intelligence pages (loaded only on those pages) */
+.dstat{display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--rule2);vertical-align:1px}
+.dstat-actual{color:var(--up);border-color:rgba(74,222,128,.45)}
+.dstat-derived{color:var(--gold2);border-color:var(--gold3)}
+.dstat-estimated,.dstat-paused{color:#e0a548;border-color:rgba(224,165,72,.55)}
+.dstat-stale,.dstat-delayed{color:#e0a548;border-color:rgba(224,165,72,.55);border-style:dashed}
+.dstat-unavailable{color:var(--muted);border-style:dashed}
+a.src{color:var(--gold);text-decoration:none}a.src:hover{color:var(--gold2);text-decoration:underline}
+.stat .stat-s+.stat-s{margin-top:6px}
+.counter{font-size:clamp(20px,3.2vw,30px)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.ch-grid{stroke:var(--rule2);stroke-width:1}
+.ch-ax{fill:var(--muted);font:500 11px var(--mono)}
+.ch-line{fill:none;stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke}
+.ch-area{fill:rgba(201,168,76,.09)}
+.ch-x{stroke:var(--gold3);stroke-dasharray:3 3}
+.ch-dot{fill:var(--gold2)}
+.ch-tip{position:absolute;top:4px;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--gold3);border-radius:8px;padding:5px 9px;font:500 12px var(--mono);white-space:nowrap;pointer-events:none}
+.chart-empty{padding:48px 0;text-align:center;font:500 12px var(--mono);color:var(--muted)}
+.per{margin-bottom:12px}
+.per button{font:600 11px var(--mono);letter-spacing:.06em;padding:6px 11px;border-radius:999px;border:1px solid var(--rule2);background:none;color:var(--muted2);cursor:pointer}
+.per button.on,.per button:hover{border-color:var(--gold3);color:var(--gold2)}
+.method{font:500 12px/1.6 var(--mono);color:var(--muted)}
+.tbl td.r,.tbl th.r{text-align:right}

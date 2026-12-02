@@ -28,6 +28,9 @@ NAV = [
                ('Financial calculators', 'tools.html', '')]),
 ]
 
+if os.environ.get('INTEL_PAGES') == '1':      # Phase A pages: staging only until approved
+    NAV[2][1].insert(1, ('US debt & fiscal', 'debt.html', 'New'))
+
 TG_URL = 'https://t.me/investormind_94'
 TG_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
            '<path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg>')
@@ -148,10 +151,11 @@ def tv(script, config, height, fallback, extra_style=''):
 
 
 def build_all():
-    import pages
+    import pages, pages_intel
     out = []
+    all_pages = pages.ALL + (pages_intel.ALL if pages_intel.ENABLED else [])
     OUT.mkdir(exist_ok=True)
-    for p in pages.ALL:
+    for p in all_pages:
         (OUT / p['path']).write_text(page(p['title'], p['description'], p['path'], p['body'],
                                            p.get('head', ''), p.get('scripts', ''), jsonld=p.get('jsonld')),
                                       encoding='utf-8')

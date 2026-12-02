@@ -1,0 +1,157 @@
+/* InvestorMind94 — intelligence pages: data from the intel service (official sources only).
+   Never shows a number that did not come from the API; every figure carries its status, date and source. */
+(function () {
+  'use strict';
+  var IM = window.IM = window.IM || {};
+  var I = IM.intel = {};
+  var meta = document.querySelector('meta[name="intel-api"]');
+  I.API = meta ? meta.content.replace(/\/$/, '') : '';
+
+  I.get = function (path) {
+    if (!I.API) return Promise.reject(new Error('not_connected'));
+    return fetch(I.API + path, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  };
+
+  var LABEL = { actual: 'Official', derived: 'Calculated', estimated: 'Estimate', stale: 'Stale',
+                unavailable: 'Unavailable', delayed: 'Delayed', paused: 'Paused' };
+  I.badge = function (status) {
+    var s = LABEL[status] ? status : 'unavailable';
+    return '<span class="dstat dstat-' + s + '">' + LABEL[s] + '</span>';
+  };
+
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  I.date = function (d, freq) {
+    if (!d) return '—';
+    var p = String(d).split('-'), y = +p[0], m = +p[1], day = +p[2];
+    if (freq === 'monthly') return MON[m - 1] + ' ' + y;
+    if (freq === 'quarterly') return 'Q' + (Math.floor((m - 1) / 3) + 1) + ' ' + y;
+    if (freq === 'annual') return 'FY ' + y;
+    return day + ' ' + MON[m - 1] + ' ' + y + (freq === 'weekly' ? ' (week)' : '');
+  };
+
+  I.num = function (v, unit, short) {
+    if (v == null || isNaN(v)) return '—';
+    if (unit === 'usd') {
+      if (!short) return '$' + Math.round(v).toLocaleString('en-US');
+      return IM.big(v);
+    }
+    if (unit === 'percent') return Number(v).toFixed(2) + '%';
+    if (unit === 'percentage points') return (v >= 0 ? '+' : '') + Number(v).toFixed(2) + ' pts';
+    if (unit === 'count') return Math.round(v).toLocaleString('en-US');
+    return Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  };
+
+  /* one figure as a card: label, value, status badge, observation date, source link */
+  I.card = function (it, opt) {
+    opt = opt || {};
+    if (!it || it.status === 'unavailable' || it.value == null) {
+      return '<div class="stat"><div class="stat-l">' + IM.esc(opt.label || (it && it.name) || '') + '</div>' +
+        '<div class="stat-v muted">—</div><div class="stat-s">' + I.badge('unavailable') + ' Not available yet</div></div>';
+    }
+    var src = it.source_url ? ' · <a class="src" href="' + IM.esc(it.source_url) + '" target="_blank" rel="noopener">Source</a>' : '';
+    return '<div class="stat"><div class="stat-l">' + IM.esc(opt.label || it.name) + '</div>' +
+      '<div class="stat-v">' + (opt.fmt ? opt.fmt(it.value) : I.num(it.value, it.unit, opt.short !== false)) + '</div>' +
+      '<div class="stat-s">' + I.badge(it.status) + ' ' + IM.esc(opt.dateLabel || 'As of') + ' ' +
+      IM.esc(I.date(it.date, it.freq)) + src + '</div>' + (opt.note ? '<div class="stat-s">' + opt.note + '</div>' : '') + '</div>';
+  };
+
+  I.waiting = function (el, msg) {
+    el.innerHTML = '<div class="stat" style="grid-column:1/-1"><div class="stat-s">' +
+      IM.esc(msg || 'This section shows verified official data only. It appears here as soon as the data service has confirmed the latest release.') +
+      '</div></div>';
+  };
+
+  /* lightweight SVG line chart with crosshair tooltip */
+  I.chart = function (el, points, opt) {
+    opt = opt || {};
+    if (!points || points.length < 2) { el.innerHTML = '<div class="chart-empty">Not enough history yet.</div>'; return; }
+    var narrow = (el.clientWidth || 800) < 560;          // phones: smaller drawing so labels stay readable
+    var W = narrow ? 400 : 800, H = narrow ? 230 : 260, L = 64, R = 14, T = 14, B = 28;
+    var xs = points.map(function (p) { return Date.parse(p[0] + 'T00:00:00Z'); });
+    var ys = points.map(function (p) { return p[1]; });
+    var x0 = xs[0], x1 = xs[xs.length - 1], y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var pad = (y1 - y0) * 0.08 || Math.abs(y1) * 0.02 || 1; y0 -= pad; y1 += pad;
+    var X = function (t) { return L + (t - x0) / ((x1 - x0) || 1) * (W - L - R); };
+    var Y = function (v) { return T + (y1 - v) / ((y1 - y0) || 1) * (H - T - B); };
+    var fmt = opt.fmt || function (v) { return I.num(v, opt.unit, true); };
+    var grid = '';
+    for (var k = 0; k <= 4; k++) {
+      var v = y0 + (y1 - y0) * k / 4, yy = Y(v).toFixed(1);
+      grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" class="ch-grid"/>' +
+        '<text x="' + (L - 8) + '" y="' + (+yy + 4) + '" class="ch-ax" text-anchor="end">' + IM.esc(fmt(v)) + '</text>';
+    }
+    var d = points.map(function (p, i) { return (i ? 'L' : 'M') + X(xs[i]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('');
+    var area = d + 'L' + X(x1).toFixed(1) + ' ' + (H - B) + 'L' + L + ' ' + (H - B) + 'Z';
+    el.innerHTML = '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + IM.esc(opt.label || 'Chart') + '">' +
+      grid + '<path d="' + area + '" class="ch-area"/><path d="' + d + '" class="ch-line"/>' +
+      '<text x="' + L + '" y="' + (H - 8) + '" class="ch-ax">' + IM.esc(I.date(points[0][0])) + '</text>' +
+      '<text x="' + (W - R) + '" y="' + (H - 8) + '" class="ch-ax" text-anchor="end">' + IM.esc(I.date(points[points.length - 1][0])) + '</text>' +
+      '<line class="ch-x" y1="' + T + '" y2="' + (H - B) + '" x1="-10" x2="-10"/><circle class="ch-dot" r="4" cx="-10" cy="-10"/></svg>' +
+      '<div class="ch-tip" hidden></div></div>';
+    var svg = el.querySelector('svg'), tip = el.querySelector('.ch-tip'), xl = el.querySelector('.ch-x'), dot = el.querySelector('.ch-dot');
+    function move(ev) {
+      var r = svg.getBoundingClientRect(), cx = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) / r.width * W;
+      var t = x0 + (cx - L) / (W - L - R) * (x1 - x0), best = 0;
+      for (var i = 1; i < xs.length; i++) if (Math.abs(xs[i] - t) < Math.abs(xs[best] - t)) best = i;
+      var px = X(xs[best]), py = Y(ys[best]);
+      xl.setAttribute('x1', px); xl.setAttribute('x2', px); dot.setAttribute('cx', px); dot.setAttribute('cy', py);
+      tip.hidden = false; tip.textContent = I.date(points[best][0]) + ' · ' + fmt(ys[best]);
+      tip.style.left = Math.min(Math.max(px / W * 100, 8), 82) + '%';
+    }
+    svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, { passive: true });
+    svg.addEventListener('mouseleave', function () { tip.hidden = true; xl.setAttribute('x1', -10); xl.setAttribute('x2', -10); dot.setAttribute('cx', -10); });
+  };
+
+  /* period selector + history chart for one series */
+  I.historyChart = function (box, series, opt) {
+    opt = opt || {};
+    var periods = opt.periods || ['1M', '3M', '1Y', '5Y', 'MAX'], cur = opt.start || '1Y';
+    box.innerHTML = '<div class="tabs per" role="tablist">' + periods.map(function (p) {
+      return '<button type="button" data-p="' + p + '" class="' + (p === cur ? 'on' : '') + '">' + p + '</button>';
+    }).join('') + '</div><div class="ch-body"></div><div class="note ch-note"></div>';
+    var body = box.querySelector('.ch-body'), note = box.querySelector('.ch-note');
+    function load(p) {
+      cur = p;
+      box.querySelectorAll('.per button').forEach(function (b) { b.classList.toggle('on', b.dataset.p === p); });
+      body.innerHTML = '<div class="chart-empty">Loading…</div>';
+      I.get('/v1/history?series=' + encodeURIComponent(series) + '&period=' + p).then(function (h) {
+        if (h.status !== 'actual' || !h.points) throw 0;
+        I.chart(body, h.points, { unit: h.unit, label: opt.label || h.name, fmt: opt.fmt });
+        note.innerHTML = 'Source: <a class="src" href="' + IM.esc(h.source_url) + '" target="_blank" rel="noopener">' +
+          IM.esc(opt.sourceName || 'official release') + '</a> · ' + h.points.length + ' observations';
+      }).catch(function () { body.innerHTML = '<div class="chart-empty">History is not available yet.</div>'; note.textContent = ''; });
+    }
+    box.addEventListener('click', function (e) { var b = e.target.closest('.per button'); if (b) load(b.dataset.p); });
+    load(cur);
+  };
+
+  /* estimated debt counter: separate from the official figure, rounded to $1M, method shown */
+  I.counter = function (el, c, official) {
+    if (!c || c.status === 'unavailable') { el.innerHTML = '<div class="stat-s">' + I.badge('unavailable') + ' Counter not available.</div>'; return; }
+    var why = { insufficient_history: 'not enough history yet', official_data_stale: 'official data is out of date',
+                debt_flat_or_falling: 'the debt is not rising on the 90-day trend (for example during a debt-limit period)' };
+    var head = '<div class="stat-l">Estimated running total ' + I.badge(c.status === 'paused' ? 'paused' : 'estimated') + '</div>';
+    var foot = '<div class="stat-s">' + IM.esc(c.method || '') + '</div>';
+    if (c.status === 'paused') {
+      el.innerHTML = head + '<div class="stat-v muted">Paused</div><div class="stat-s">Paused: ' + IM.esc(why[c.reason] || c.reason) + '.</div>' + foot;
+      return;
+    }
+    el.innerHTML = head + '<div class="stat-v counter mono" aria-live="off"></div>' +
+      '<div class="stat-s">≈ +' + IM.big(c.usd_per_second * 86400) + ' per day (average of ' + IM.esc(I.date(c.basis_from)) + ' to ' + IM.esc(I.date(c.anchor_date)) + ')</div>' + foot;
+    var v = el.querySelector('.counter'), round = c.round_to || 1e6;
+    function tick() {
+      var est = c.anchor_value + c.usd_per_second * (Date.now() / 1000 - c.anchor_ts);
+      v.textContent = '~$' + (Math.round(est / round) * round).toLocaleString('en-US');
+    }
+    tick(); setInterval(tick, 1000);
+  };
+
+  I.footer = function (el, data) {
+    if (!el || !data) return;
+    el.innerHTML = (data.fred_notice ? IM.esc(data.fred_notice) + ' <a class="src" href="https://fred.stlouisfed.org/docs/api/terms_of_use.html" target="_blank" rel="noopener">FRED terms</a>. ' : '') +
+      'Data checked ' + IM.esc((data.generated_at || '').replace('T', ' ').replace('Z', ' UTC')) + '.';
+  };
+})();
