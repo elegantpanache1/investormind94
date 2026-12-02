@@ -85,3 +85,65 @@ I.get('/v1/debt').then(function(d){
  rows($('f-ytd'),'',4);rows($('a-recent'),'',5);rows($('a-next'),'',3);});
 I.historyChart($('d-hist'),'debt_total',{label:'Total public debt',sourceName:'US Treasury, Debt to the Penny',start:'5Y'});
 })();</script>''')
+
+# ── Fed liquidity & Treasury yields ───────────────────────
+SWITCH_JS = '''function sw(box,opts,start){box.innerHTML='<div class="sw">'+opts.map(function(o){return '<button type="button" data-s="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div><div class="swc"></div>';
+ var c=box.querySelector('.swc');function go(id){box.querySelectorAll('.sw button').forEach(function(b){b.classList.toggle('on',b.dataset.s===id);});
+  var o=opts.filter(function(x){return x[0]===id;})[0];IM.intel.historyChart(c,id,{label:o[1],sourceName:o[2],start:'5Y'});}
+ box.querySelector('.sw').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.s);});go(start);}'''
+
+add('liquidity.html', 'Fed Liquidity & Treasury Yields — Balance Sheet, Net Liquidity, Yield Curve | InvestorMind94',
+    'Federal Reserve balance sheet, Treasury General Account, reverse repo, bank reserves, M2, a same-date net '
+    'liquidity proxy, the full Treasury yield curve, TIPS real yields and curve spreads — official data with dates.',
+    page_hd('Research', 'Fed liquidity &amp; <em>yields</em>',
+            'How much money the Federal Reserve is putting into — or taking out of — the system, and what bond markets are pricing. Official Federal Reserve and Treasury data via FRED.',
+            'Fed liquidity &amp; yields') +
+    sec(hd2('Policy rate', 'Fed funds <em>target range</em>') + f'<div class="grid3" id="l-policy">{LOADING}</div>', 'policy', ' style="padding-top:18px"') +
+    sec(hd2('Fed balance sheet', 'Assets, Treasury cash &amp; <em>reverse repo</em>', '<span class="mono muted" style="font-size:11px">H.4.1 · weekly (Wednesday)</span>') +
+        f'<div class="grid4" id="l-bs">{LOADING}</div>'
+        '<div class="grid2" style="margin-top:16px"><div class="stat" id="l-net"><div class="stat-s">Loading…</div></div>'
+        f'<div class="stat" id="l-money"><div class="stat-s">Loading…</div></div></div>', 'balance-sheet') +
+    sec(hd2('History', 'Liquidity <em>over time</em>') + '<div class="panel"><div class="panel-body" id="l-hist"></div></div>', 'liquidity-history') +
+    sec(hd2('Treasury yields', 'The yield <em>curve</em>', '<span class="mono muted" id="y-upd" style="font-size:11px"></span>') +
+        '<div class="panel"><div class="panel-body" id="y-curve"><div class="chart-empty">Loading…</div></div></div>'
+        f'<div class="grid3" id="y-spreads" style="margin-top:16px">{LOADING}</div>'
+        '<div class="panel" style="margin-top:16px"><div class="panel-hd"><div class="panel-title">Yields by maturity</div></div><div class="tbl-wrap"><table class="tbl">'
+        '<thead><tr><th>Maturity</th><th class="r">Nominal</th><th class="r">A year earlier</th><th class="r">Change</th><th class="r">Real (TIPS)</th></tr></thead>'
+        '<tbody id="y-tbl"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div>'
+        '<div class="panel-foot"><span id="y-foot">Source: Federal Reserve H.15 via FRED. Each column is one date; dates are never mixed.</span></div></div>', 'yields') +
+    sec(hd2('History', 'Yields &amp; spreads <em>over time</em>') + '<div class="panel"><div class="panel-body" id="y-hist"></div></div>', 'yields-history') +
+    sec('<p class="method" id="l-foot"></p>'),
+    scripts='<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};' + SWITCH_JS + r'''
+I.get('/v1/liquidity').then(function(d){
+ var p=d.policy||{},lo=p.target_low,hi=p.target_high,rng;
+ if(lo&&hi&&lo.value!=null&&hi.value!=null&&lo.date===hi.date)rng='<div class="stat"><div class="stat-l">Target range</div><div class="stat-v">'+lo.value.toFixed(2)+'% – '+hi.value.toFixed(2)+'%</div><div class="stat-s">'+I.badge(lo.status)+' As of '+IM.esc(I.date(lo.date))+' · <a class="src" href="'+IM.esc(lo.source_url)+'" target="_blank" rel="noopener">Source</a></div></div>';
+ else rng=I.card(null,{label:'Target range'});
+ $('l-policy').innerHTML=rng+I.card(p.effr,{label:'Effective fed funds rate'})+
+  '<div class="stat"><div class="stat-l">Next decision</div><div class="stat-s" style="line-height:1.6">Market-implied odds for the next FOMC meeting are on <a class="src" href="macro.html#fed">Macro intelligence</a>.</div></div>';
+ var b=d.balance_sheet||[];
+ $('l-bs').innerHTML=I.card(b[0],{label:'Fed total assets'})+I.card(b[1],{label:'Bank reserves'})+I.card(b[2],{label:'Treasury General Account'})+I.card(b[3],{label:'Overnight reverse repo'});
+ var n=d.net_liquidity;
+ if(n&&n.status!=='unavailable'){var c=n.components||{};
+  $('l-net').innerHTML='<div class="stat-l">Net liquidity proxy '+I.badge(n.status)+'</div><div class="stat-v">'+IM.big(n.value)+'</div>'+
+   '<div class="stat-s">Week of '+IM.esc(I.date(n.date))+': assets '+IM.big(c.fed_assets)+' − TGA '+IM.big(c.tga)+' − RRP '+IM.big(c.on_rrp)+'</div><div class="stat-s">'+IM.esc(n.method)+'</div>';}
+ else $('l-net').innerHTML='<div class="stat-l">Net liquidity proxy</div><div class="stat-v muted">—</div><div class="stat-s">'+I.badge('unavailable')+' Not available yet</div>';
+ var m=d.money||[];
+ $('l-money').innerHTML=m[0]&&m[0].status!=='unavailable'?'<div class="stat-l">M2 money supply '+I.badge(m[0].status)+'</div><div class="stat-v">'+IM.big(m[0].value)+'</div><div class="stat-s">'+IM.esc(I.date(m[0].date,'monthly'))+
+   (m[1]&&m[1].value!=null?' · '+(m[1].value>=0?'+':'')+m[1].value.toFixed(1)+'% vs a year earlier '+I.badge(m[1].status):'')+'</div>':'<div class="stat-l">M2 money supply</div><div class="stat-v muted">—</div><div class="stat-s">'+I.badge('unavailable')+' Not available yet</div>';
+ I.footer($('l-foot'),d);
+}).catch(function(){['l-policy','l-bs'].forEach(function(id){I.waiting($(id));});['l-net','l-money'].forEach(function(id){$(id).innerHTML='<div class="stat-s">'+I.badge('unavailable')+' Not available yet</div>';});});
+I.get('/v1/yields').then(function(y){
+ I.curve($('y-curve'),y.nominal,y.nominal_year_ago);
+ if(y.nominal)$('y-upd').textContent='Curve as of '+I.date(y.nominal.date);
+ var s=y.spreads||[];$('y-spreads').innerHTML=s.length?s.map(function(x){return I.card(x,{label:x.name+(x.value<0?' (inverted)':'')});}).join('')+
+  '<div class="stat"><div class="stat-l">Reading spreads</div><div class="stat-s" style="line-height:1.6">A negative spread (inverted curve) has preceded past US recessions, but timing varies widely.</div></div>':'';
+ if(!s.length)I.waiting($('y-spreads'));
+ var nw=y.nominal,ag=y.nominal_year_ago,rl=y.real,h='';
+ if(nw){nw.tenors.forEach(function(t,i){var a=ag?ag.values[i]:null,ri=rl?rl.tenors.indexOf(t):-1,r=ri>=0?rl.values[ri]:null,v=nw.values[i];
+  h+='<tr><td>'+t.toUpperCase()+'</td><td class="r mono">'+v.toFixed(2)+'%</td><td class="r mono">'+(a!=null?a.toFixed(2)+'%':'—')+'</td><td class="r mono '+(a==null?'':(v-a>=0?'up':'dn'))+'">'+(a!=null?((v-a)>=0?'+':'−')+Math.abs(Math.round((v-a)*100))+' bps':'—')+'</td><td class="r mono">'+(r!=null?r.toFixed(2)+'%':'—')+'</td></tr>';});
+  $('y-foot').textContent='Source: Federal Reserve H.15 via FRED. Nominal '+I.date(nw.date)+(ag?'; a year earlier '+I.date(ag.date):'')+(rl?'; real yields '+I.date(rl.date):'')+'. Each column is one date.';}
+ $('y-tbl').innerHTML=h||'<tr><td colspan="5" class="empty">Not available yet.</td></tr>';
+}).catch(function(){I.curve($('y-curve'),null);I.waiting($('y-spreads'));$('y-tbl').innerHTML='<tr><td colspan="5" class="empty">Not available yet.</td></tr>';});
+sw($('l-hist'),[['fed_assets','Fed assets','Federal Reserve H.4.1 via FRED'],['tga','TGA','Federal Reserve H.4.1 via FRED'],['on_rrp','Reverse repo','Federal Reserve Bank of New York via FRED'],['bank_reserves','Bank reserves','Federal Reserve H.4.1 via FRED'],['m2','M2','Federal Reserve H.6 via FRED']],'fed_assets');
+sw($('y-hist'),[['y_10y','10Y','Federal Reserve H.15 via FRED'],['y_2y','2Y','Federal Reserve H.15 via FRED'],['y_30y','30Y','Federal Reserve H.15 via FRED'],['spread_10y2y','10Y − 2Y','Federal Reserve Bank of St. Louis (FRED)'],['spread_10y3m','10Y − 3M','Federal Reserve Bank of St. Louis (FRED)'],['r_10y','10Y real','Federal Reserve H.15 via FRED']],'y_10y');
+})();</script>''')

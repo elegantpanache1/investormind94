@@ -118,7 +118,7 @@
       box.querySelectorAll('.per button').forEach(function (b) { b.classList.toggle('on', b.dataset.p === p); });
       body.innerHTML = '<div class="chart-empty">Loading…</div>';
       I.get('/v1/history?series=' + encodeURIComponent(series) + '&period=' + p).then(function (h) {
-        if (h.status !== 'actual' || !h.points) throw 0;
+        if (h.status !== 'actual' || !h.points || h.points.length < 2) throw 0;
         I.chart(body, h.points, { unit: h.unit, label: opt.label || h.name, fmt: opt.fmt });
         note.innerHTML = 'Source: <a class="src" href="' + IM.esc(h.source_url) + '" target="_blank" rel="noopener">' +
           IM.esc(opt.sourceName || 'official release') + '</a> · ' + h.points.length + ' observations';
@@ -147,6 +147,27 @@
       v.textContent = '~$' + (Math.round(est / round) * round).toLocaleString('en-US');
     }
     tick(); setInterval(tick, 1000);
+  };
+
+
+  /* yield curve: tenors on an evenly spaced axis; today vs. a year ago, each from ONE date */
+  I.curve = function (el, now, ago) {
+    if (!now || !now.values) { el.innerHTML = '<div class="chart-empty">Yield curve not available yet.</div>'; return; }
+    var narrow = (el.clientWidth || 800) < 560, W = narrow ? 400 : 800, H = narrow ? 230 : 260, L = 48, R = 14, T = 14, B = 30;
+    var all = now.values.concat(ago && ago.values ? ago.values : []);
+    var y0 = Math.min.apply(null, all), y1 = Math.max.apply(null, all), pad = (y1 - y0) * 0.12 || 0.25; y0 -= pad; y1 += pad;
+    var n = now.tenors.length, X = function (i) { return L + i / (n - 1) * (W - L - R); },
+        Y = function (v) { return T + (y1 - v) / (y1 - y0) * (H - T - B); };
+    var g = '';
+    for (var k = 0; k <= 4; k++) { var v = y0 + (y1 - y0) * k / 4, yy = Y(v).toFixed(1);
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" class="ch-grid"/><text x="' + (L - 6) + '" y="' + (+yy + 4) + '" class="ch-ax" text-anchor="end">' + v.toFixed(2) + '%</text>'; }
+    now.tenors.forEach(function (t, i) { if (!narrow || i % 2 === 0 || i === n - 1) g += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 9) + '" class="ch-ax" text-anchor="middle">' + t.toUpperCase() + '</text>'; });
+    function line(c, cls) { return '<path class="' + cls + '" d="' + c.values.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('') + '"/>' +
+      c.values.map(function (v, i) { return '<circle class="' + cls + '-pt" r="3" cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '"><title>' + c.tenors[i].toUpperCase() + ': ' + v.toFixed(2) + '%</title></circle>'; }).join(''); }
+    el.innerHTML = '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="US Treasury yield curve">' + g +
+      (ago && ago.values ? line(ago, 'cv-ago') : '') + line(now, 'cv-now') + '</svg></div>' +
+      '<div class="cv-key"><span class="cv-k now"></span>' + IM.esc(I.date(now.date)) +
+      (ago && ago.values ? ' <span class="cv-k ago"></span>' + IM.esc(I.date(ago.date)) : '') + '</div>';
   };
 
   I.footer = function (el, data) {

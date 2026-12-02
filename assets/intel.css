@@ -23,3 +23,10 @@ a.src{color:var(--gold);text-decoration:none}a.src:hover{color:var(--gold2);text
 .per button.on,.per button:hover{border-color:var(--gold3);color:var(--gold2)}
 .method{font:500 12px/1.6 var(--mono);color:var(--muted)}
 .tbl td.r,.tbl th.r{text-align:right}
+.cv-now{fill:none;stroke:var(--gold);stroke-width:2.2;vector-effect:non-scaling-stroke}.cv-now-pt{fill:var(--gold2)}
+.cv-ago{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}.cv-ago-pt{fill:var(--muted)}
+.cv-key{margin-top:8px;font:500 12px var(--mono);color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cv-k{display:inline-block;width:18px;height:0;border-top:2px solid var(--gold)}.cv-k.ago{border-top:2px dashed var(--muted)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sw button{font:600 11px var(--mono);padding:6px 11px;border-radius:8px;border:1px solid var(--rule2);background:none;color:var(--muted2);cursor:pointer}
+.sw button.on,.sw button:hover{border-color:var(--gold3);color:var(--gold2)}

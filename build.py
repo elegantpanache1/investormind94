@@ -29,7 +29,7 @@ NAV = [
 ]
 
 if os.environ.get('INTEL_PAGES') == '1':      # Phase A pages: staging only until approved
-    NAV[2][1].insert(1, ('US debt & fiscal', 'debt.html', 'New'))
+    NAV[2][1][1:1] = [('US debt & fiscal', 'debt.html', 'New'), ('Fed liquidity & yields', 'liquidity.html', 'New')]
 
 TG_URL = 'https://t.me/investormind_94'
 TG_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
