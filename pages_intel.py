@@ -59,7 +59,7 @@ add('debt.html', 'US National Debt & Fiscal Tracker — Official Treasury Data |
         '<div class="panel"><div class="panel-hd"><div class="panel-title">Upcoming</div></div><div class="tbl-wrap"><table class="tbl">'
         '<thead><tr><th>Date</th><th>Security</th><th class="r">Offering</th></tr></thead>'
         '<tbody id="a-next"><tr><td colspan="3" class="empty">Loading…</td></tr></tbody></table></div></div></div>'
-        '<p class="note">Source: US Treasury Fiscal Data — auctions query and upcoming auctions.</p>', 'auctions') +
+        '<p class="note" id="a-note"></p><p class="note">Source: US Treasury Fiscal Data — auctions query and upcoming auctions.</p>', 'auctions') +
     sec('<p class="method" id="d-foot"></p>'),
     scripts='''<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};
 function rows(tb,html,n){tb.innerHTML=html||'<tr><td colspan="'+n+'" class="empty">Not available yet.</td></tr>';}
@@ -75,9 +75,12 @@ I.get('/v1/debt').then(function(d){
  I.section('ratios',I.has(r));
  var f=d.fiscal_month||[];
  $('f-month').innerHTML=I.card(f[0],{label:'Receipts (month)'})+I.card(f[1],{label:'Outlays (month)'})+
-  I.card(f[2],{label:'Deficit (month)',note:'Positive = deficit'})+I.card(f[3],{label:'Interest on the debt (month)'});
+  I.card(f[2],{label:'Deficit (month)',note:'Positive = deficit'})+I.card(f[3],{label:'Interest on debt held by the public (month)'});
  I.section('fiscal',I.has(f));
  I.section('auctions',(d.auctions_recent||[]).length+(d.auctions_upcoming||[]).length>0);
+ var ar=d.auctions_recent||[];if(ar.length){var age=(Date.now()-Date.parse(ar[0].date+'T00:00:00Z'))/864e5;
+  if(age>21)$('a-note').innerHTML=I.badge('stale')+' Treasury\'s auction dataset has not published results after '+IM.esc(I.date(ar[0].date))+'. Shown as published.';}
+ if(!(d.auctions_upcoming||[]).length)$('a-next').closest('.panel').hidden=true;
  var names={mts_receipts:'Receipts',mts_outlays:'Outlays',mts_deficit:'Deficit (positive = deficit)',interest_expense:'Interest expense'},y=d.fiscal_ytd||{},h='',fy='';
  Object.keys(names).forEach(function(k){var x=y[k];if(!x)return;
   if(x.status==='derived'){fy=x.fiscal_year;h+='<tr><td>'+names[k]+'</td><td class="r mono">'+IM.big(x.value)+'</td><td class="mono">'+IM.esc(I.date(x.from,'monthly'))+' – '+IM.esc(I.date(x.to,'monthly'))+'</td><td>'+I.badge('derived')+'</td></tr>';}
