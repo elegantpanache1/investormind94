@@ -5,9 +5,11 @@ from build import page_hd
 
 INTEL_API = os.environ.get('INTEL_API', '')          # e.g. https://<intel-service>.up.railway.app
 ENABLED = os.environ.get('INTEL_PAGES') == '1'
+import build as _b
 HEAD = (f'<meta name="intel-api" content="{INTEL_API}">' if INTEL_API else '') + \
-       '<link rel="stylesheet" href="assets/intel.css?v=1">'
-JS = '<script src="assets/intel.js?v=1"></script>'
+       f'<meta name="intel-mode" content="{"staging" if _b.STAGING else "production"}">' + \
+       '<link rel="stylesheet" href="assets/intel.css?v=2">'
+JS = '<script src="assets/intel.js?v=2"></script>'
 
 ALL = []
 
@@ -64,14 +66,18 @@ function rows(tb,html,n){tb.innerHTML=html||'<tr><td colspan="'+n+'" class="empt
 I.get('/v1/debt').then(function(d){
  var o=d.official||[];
  $('d-official').innerHTML=I.card(o[0],{label:'Total public debt',short:false})+I.card(o[1],{label:'Held by the public'})+I.card(o[2],{label:'Intragovernmental holdings'});
- I.counter($('d-counter'),d.counter,o[0]);
+ I.counter($('d-counter'),d.counter);if(o[0]&&o[0].date)$('d-upd').textContent='Official data as of '+I.date(o[0].date);
+ I.section('debt',I.has(o));
  var r=d.ratios||[];
  $('d-ratios').innerHTML=I.card(r[0],{label:'Debt-to-GDP (official, quarterly)'})+
   I.card(r[1],{label:'Debt-to-GDP (latest debt ÷ latest GDP)',fmt:function(v){return v.toFixed(1)+'%';},note:r[1]&&r[1].gdp_quarter?'GDP: '+IM.esc(I.date(r[1].gdp_quarter,'quarterly')):''})+
   I.card(r[2],{label:'Debt per person',short:false});
+ I.section('ratios',I.has(r));
  var f=d.fiscal_month||[];
  $('f-month').innerHTML=I.card(f[0],{label:'Receipts (month)'})+I.card(f[1],{label:'Outlays (month)'})+
   I.card(f[2],{label:'Deficit (month)',note:'Positive = deficit'})+I.card(f[3],{label:'Interest on the debt (month)'});
+ I.section('fiscal',I.has(f));
+ I.section('auctions',(d.auctions_recent||[]).length+(d.auctions_upcoming||[]).length>0);
  var names={mts_receipts:'Receipts',mts_outlays:'Outlays',mts_deficit:'Deficit (positive = deficit)',interest_expense:'Interest expense'},y=d.fiscal_ytd||{},h='',fy='';
  Object.keys(names).forEach(function(k){var x=y[k];if(!x)return;
   if(x.status==='derived'){fy=x.fiscal_year;h+='<tr><td>'+names[k]+'</td><td class="r mono">'+IM.big(x.value)+'</td><td class="mono">'+IM.esc(I.date(x.from,'monthly'))+' – '+IM.esc(I.date(x.to,'monthly'))+'</td><td>'+I.badge('derived')+'</td></tr>';}
@@ -82,14 +88,15 @@ I.get('/v1/debt').then(function(d){
  I.footer($('d-foot'),d);
 }).catch(function(){['d-official','d-ratios','f-month'].forEach(function(id){I.waiting($(id));});
  $('d-counter').innerHTML='<div class="stat-s">'+I.badge('unavailable')+' Counter not available.</div>';
- rows($('f-ytd'),'',4);rows($('a-recent'),'',5);rows($('a-next'),'',3);});
-I.historyChart($('d-hist'),'debt_total',{label:'Total public debt',sourceName:'US Treasury, Debt to the Penny',start:'5Y'});
+ rows($('f-ytd'),'',4);rows($('a-recent'),'',5);rows($('a-next'),'',3);
+ ['debt','ratios','fiscal','auctions'].forEach(function(id){I.section(id,false);});});
+I.historyChart($('d-hist'),'debt_total',{label:'Total public debt',sourceName:'US Treasury, Debt to the Penny',start:'5Y',onEmpty:function(){I.section('history',false);}});
 })();</script>''')
 
 # ── Fed liquidity & Treasury yields ───────────────────────
-SWITCH_JS = '''function sw(box,opts,start){box.innerHTML='<div class="sw">'+opts.map(function(o){return '<button type="button" data-s="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div><div class="swc"></div>';
+SWITCH_JS = '''function sw(box,opts,start,sid){box.innerHTML='<div class="sw">'+opts.map(function(o){return '<button type="button" data-s="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div><div class="swc"></div>';
  var c=box.querySelector('.swc');function go(id){box.querySelectorAll('.sw button').forEach(function(b){b.classList.toggle('on',b.dataset.s===id);});
-  var o=opts.filter(function(x){return x[0]===id;})[0];IM.intel.historyChart(c,id,{label:o[1],sourceName:o[2],start:'5Y'});}
+  var o=opts.filter(function(x){return x[0]===id;})[0];IM.intel.historyChart(c,id,{label:o[1],sourceName:o[2],start:'5Y',onEmpty:id===start?function(){IM.intel.section(sid,false);}:null});}
  box.querySelector('.sw').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.s);});go(start);}'''
 
 add('liquidity.html', 'Fed Liquidity & Treasury Yields — Balance Sheet, Net Liquidity, Yield Curve | InvestorMind94',
@@ -122,6 +129,7 @@ I.get('/v1/liquidity').then(function(d){
   '<div class="stat"><div class="stat-l">Next decision</div><div class="stat-s" style="line-height:1.6">Market-implied odds for the next FOMC meeting are on <a class="src" href="macro.html#fed">Macro intelligence</a>.</div></div>';
  var b=d.balance_sheet||[];
  $('l-bs').innerHTML=I.card(b[0],{label:'Fed total assets'})+I.card(b[1],{label:'Bank reserves'})+I.card(b[2],{label:'Treasury General Account'})+I.card(b[3],{label:'Overnight reverse repo'});
+ I.section('policy',I.has([p.effr,lo]));I.section('balance-sheet',I.has(b));
  var n=d.net_liquidity;
  if(n&&n.status!=='unavailable'){var c=n.components||{};
   $('l-net').innerHTML='<div class="stat-l">Net liquidity proxy '+I.badge(n.status)+'</div><div class="stat-v">'+IM.big(n.value)+'</div>'+
@@ -131,9 +139,9 @@ I.get('/v1/liquidity').then(function(d){
  $('l-money').innerHTML=m[0]&&m[0].status!=='unavailable'?'<div class="stat-l">M2 money supply '+I.badge(m[0].status)+'</div><div class="stat-v">'+IM.big(m[0].value)+'</div><div class="stat-s">'+IM.esc(I.date(m[0].date,'monthly'))+
    (m[1]&&m[1].value!=null?' · '+(m[1].value>=0?'+':'')+m[1].value.toFixed(1)+'% vs a year earlier '+I.badge(m[1].status):'')+'</div>':'<div class="stat-l">M2 money supply</div><div class="stat-v muted">—</div><div class="stat-s">'+I.badge('unavailable')+' Not available yet</div>';
  I.footer($('l-foot'),d);
-}).catch(function(){['l-policy','l-bs'].forEach(function(id){I.waiting($(id));});['l-net','l-money'].forEach(function(id){$(id).innerHTML='<div class="stat-s">'+I.badge('unavailable')+' Not available yet</div>';});});
+}).catch(function(){['l-policy','l-bs'].forEach(function(id){I.waiting($(id));});['policy','balance-sheet'].forEach(function(id){I.section(id,false);});['l-net','l-money'].forEach(function(id){$(id).innerHTML='<div class="stat-s">'+I.badge('unavailable')+' Not available yet</div>';});});
 I.get('/v1/yields').then(function(y){
- I.curve($('y-curve'),y.nominal,y.nominal_year_ago);
+ I.curve($('y-curve'),y.nominal,y.nominal_year_ago);I.section('yields',!!y.nominal);
  if(y.nominal)$('y-upd').textContent='Curve as of '+I.date(y.nominal.date);
  var s=y.spreads||[];$('y-spreads').innerHTML=s.length?s.map(function(x){return I.card(x,{label:x.name+(x.value<0?' (inverted)':'')});}).join('')+
   '<div class="stat"><div class="stat-l">Reading spreads</div><div class="stat-s" style="line-height:1.6">A negative spread (inverted curve) has preceded past US recessions, but timing varies widely.</div></div>':'';
@@ -143,7 +151,7 @@ I.get('/v1/yields').then(function(y){
   h+='<tr><td>'+t.toUpperCase()+'</td><td class="r mono">'+v.toFixed(2)+'%</td><td class="r mono">'+(a!=null?a.toFixed(2)+'%':'—')+'</td><td class="r mono '+(a==null?'':(v-a>=0?'up':'dn'))+'">'+(a!=null?((v-a)>=0?'+':'−')+Math.abs(Math.round((v-a)*100))+' bps':'—')+'</td><td class="r mono">'+(r!=null?r.toFixed(2)+'%':'—')+'</td></tr>';});
   $('y-foot').textContent='Source: Federal Reserve H.15 via FRED. Nominal '+I.date(nw.date)+(ag?'; a year earlier '+I.date(ag.date):'')+(rl?'; real yields '+I.date(rl.date):'')+'. Each column is one date.';}
  $('y-tbl').innerHTML=h||'<tr><td colspan="5" class="empty">Not available yet.</td></tr>';
-}).catch(function(){I.curve($('y-curve'),null);I.waiting($('y-spreads'));$('y-tbl').innerHTML='<tr><td colspan="5" class="empty">Not available yet.</td></tr>';});
-sw($('l-hist'),[['fed_assets','Fed assets','Federal Reserve H.4.1 via FRED'],['tga','TGA','Federal Reserve H.4.1 via FRED'],['on_rrp','Reverse repo','Federal Reserve Bank of New York via FRED'],['bank_reserves','Bank reserves','Federal Reserve H.4.1 via FRED'],['m2','M2','Federal Reserve H.6 via FRED']],'fed_assets');
-sw($('y-hist'),[['y_10y','10Y','Federal Reserve H.15 via FRED'],['y_2y','2Y','Federal Reserve H.15 via FRED'],['y_30y','30Y','Federal Reserve H.15 via FRED'],['spread_10y2y','10Y − 2Y','Federal Reserve Bank of St. Louis (FRED)'],['spread_10y3m','10Y − 3M','Federal Reserve Bank of St. Louis (FRED)'],['r_10y','10Y real','Federal Reserve H.15 via FRED']],'y_10y');
+}).catch(function(){I.curve($('y-curve'),null);I.section('yields',false);I.waiting($('y-spreads'));$('y-tbl').innerHTML='<tr><td colspan="5" class="empty">Not available yet.</td></tr>';});
+sw($('l-hist'),[['fed_assets','Fed assets','Federal Reserve H.4.1 via FRED'],['tga','TGA','Federal Reserve H.4.1 via FRED'],['on_rrp','Reverse repo','Federal Reserve Bank of New York via FRED'],['bank_reserves','Bank reserves','Federal Reserve H.4.1 via FRED'],['m2','M2','Federal Reserve H.6 via FRED']],'fed_assets','liquidity-history');
+sw($('y-hist'),[['y_10y','10Y','Federal Reserve H.15 via FRED'],['y_2y','2Y','Federal Reserve H.15 via FRED'],['y_30y','30Y','Federal Reserve H.15 via FRED'],['spread_10y2y','10Y − 2Y','Federal Reserve Bank of St. Louis (FRED)'],['spread_10y3m','10Y − 3M','Federal Reserve Bank of St. Louis (FRED)'],['r_10y','10Y real','Federal Reserve H.15 via FRED']],'y_10y','yields-history');
 })();</script>''')

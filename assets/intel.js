@@ -6,6 +6,20 @@
   var I = IM.intel = {};
   var meta = document.querySelector('meta[name="intel-api"]');
   I.API = meta ? meta.content.replace(/\/$/, '') : '';
+  var mode = document.querySelector('meta[name="intel-mode"]');
+  I.STAGING = !mode || mode.content !== 'production';
+  /* true when at least one item carries a real value */
+  I.has = function (items) {
+    return (items || []).some(function (x) { return x && x.status !== 'unavailable' && x.value != null; });
+  };
+  /* production hides a section that has no real data yet; staging keeps it, marked */
+  I.section = function (id, ok) {
+    var s = document.getElementById(id);
+    if (!s || ok) return;
+    if (!I.STAGING) { s.hidden = true; return; }
+    if (!s.querySelector('.stage-hide')) s.querySelector('.wrap').insertAdjacentHTML('afterbegin',
+      '<div class="stage-hide">Staging only: this section is hidden on the live site until real data is connected.</div>');
+  };
 
   I.get = function (path) {
     if (!I.API) return Promise.reject(new Error('not_connected'));
@@ -105,50 +119,77 @@
     svg.addEventListener('mouseleave', function () { tip.hidden = true; xl.setAttribute('x1', -10); xl.setAttribute('x2', -10); dot.setAttribute('cx', -10); });
   };
 
-  /* period selector + history chart for one series */
+  /* period selector + history chart for one series. Periods the stored history cannot fill are disabled. */
+  var DAYS = { '1M': 31, '3M': 92, '1Y': 366, '5Y': 1827 };
   I.historyChart = function (box, series, opt) {
     opt = opt || {};
     var periods = opt.periods || ['1M', '3M', '1Y', '5Y', 'MAX'], cur = opt.start || '1Y';
     box.innerHTML = '<div class="tabs per" role="tablist">' + periods.map(function (p) {
-      return '<button type="button" data-p="' + p + '" class="' + (p === cur ? 'on' : '') + '">' + p + '</button>';
-    }).join('') + '</div><div class="ch-body"></div><div class="note ch-note"></div>';
-    var body = box.querySelector('.ch-body'), note = box.querySelector('.ch-note');
-    function load(p) {
+      return '<button type="button" data-p="' + p + '" disabled>' + p + '</button>';
+    }).join('') + '</div><div class="ch-body"><div class="chart-empty">Loading…</div></div><div class="note ch-note"></div>';
+    var body = box.querySelector('.ch-body'), note = box.querySelector('.ch-note'), cache = {};
+    function empty() {
+      body.innerHTML = '<div class="chart-empty">History is not available yet.</div>'; note.textContent = '';
+      if (opt.onEmpty) opt.onEmpty();
+    }
+    function fetchP(p) {
+      if (cache[p]) return Promise.resolve(cache[p]);
+      return I.get('/v1/history?series=' + encodeURIComponent(series) + '&period=' + p).then(function (h) {
+        if (h.status !== 'actual' || !h.points || h.points.length < 2) throw 0;
+        return (cache[p] = h);
+      });
+    }
+    function draw(p) {
       cur = p;
       box.querySelectorAll('.per button').forEach(function (b) { b.classList.toggle('on', b.dataset.p === p); });
-      body.innerHTML = '<div class="chart-empty">Loading…</div>';
-      I.get('/v1/history?series=' + encodeURIComponent(series) + '&period=' + p).then(function (h) {
-        if (h.status !== 'actual' || !h.points || h.points.length < 2) throw 0;
+      fetchP(p).then(function (h) {
         I.chart(body, h.points, { unit: h.unit, label: opt.label || h.name, fmt: opt.fmt });
         note.innerHTML = 'Source: <a class="src" href="' + IM.esc(h.source_url) + '" target="_blank" rel="noopener">' +
-          IM.esc(opt.sourceName || 'official release') + '</a> · ' + h.points.length + ' observations';
-      }).catch(function () { body.innerHTML = '<div class="chart-empty">History is not available yet.</div>'; note.textContent = ''; });
+          IM.esc(opt.sourceName || 'official release') + '</a> · ' + h.points.length + ' observations, ' +
+          IM.esc(I.date(h.points[0][0])) + ' to ' + IM.esc(I.date(h.points[h.points.length - 1][0]));
+      }).catch(empty);
     }
-    box.addEventListener('click', function (e) { var b = e.target.closest('.per button'); if (b) load(b.dataset.p); });
-    load(cur);
+    /* the full stored history decides which periods have enough data (start within 10% of the window) */
+    fetchP('MAX').then(function (h) {
+      var first = Date.parse(h.points[0][0] + 'T00:00:00Z'), last = Date.parse(h.points[h.points.length - 1][0] + 'T00:00:00Z'),
+          span = (last - first) / 864e5, ok = {};
+      periods.forEach(function (p) { ok[p] = p === 'MAX' || span >= DAYS[p] * 0.9; });
+      box.querySelectorAll('.per button').forEach(function (b) {
+        b.disabled = !ok[b.dataset.p];
+        b.title = b.disabled ? 'Not enough history yet for this period' : '';
+      });
+      if (!ok[cur]) cur = periods.filter(function (p) { return ok[p] && p !== 'MAX'; }).pop() || 'MAX';
+      draw(cur);
+    }).catch(function () { empty(); });
+    box.addEventListener('click', function (e) { var b = e.target.closest('.per button'); if (b && !b.disabled) draw(b.dataset.p); });
   };
 
   /* estimated debt counter: separate from the official figure, rounded to $1M, method shown */
-  I.counter = function (el, c, official) {
-    if (!c || c.status === 'unavailable') { el.innerHTML = '<div class="stat-s">' + I.badge('unavailable') + ' Counter not available.</div>'; return; }
+  I.counter = function (el, c) {
+    if (!c || c.status === 'unavailable') { el.innerHTML = '<div class="stat-s">' + I.badge('unavailable') + ' Counter not available.</div>'; return false; }
     var why = { insufficient_history: 'not enough history yet', official_data_stale: 'official data is out of date',
                 debt_flat_or_falling: 'the debt is not rising on the 90-day trend (for example during a debt-limit period)' };
     var head = '<div class="stat-l">Estimated running total ' + I.badge(c.status === 'paused' ? 'paused' : 'estimated') + '</div>';
     var foot = '<div class="stat-s">' + IM.esc(c.method || '') + '</div>';
     if (c.status === 'paused') {
       el.innerHTML = head + '<div class="stat-v muted">Paused</div><div class="stat-s">Paused: ' + IM.esc(why[c.reason] || c.reason) + '.</div>' + foot;
-      return;
+      return true;
     }
+    var r = c.usd_per_second, rates = [['second', r], ['minute', r * 60], ['hour', r * 3600], ['day', r * 86400],
+                                        ['week', r * 604800], ['30 days', r * 2592000]];
+    function money(v) { return v >= 1e9 ? IM.big(v) : '$' + Math.round(v).toLocaleString('en-US'); }
     el.innerHTML = head + '<div class="stat-v counter mono" aria-live="off"></div>' +
-      '<div class="stat-s">≈ +' + IM.big(c.usd_per_second * 86400) + ' per day (average of ' + IM.esc(I.date(c.basis_from)) + ' to ' + IM.esc(I.date(c.anchor_date)) + ')</div>' + foot;
+      '<div class="stat-s">Not an official figure. Based on the average daily change from ' + IM.esc(I.date(c.basis_from)) +
+      ' to ' + IM.esc(I.date(c.anchor_date)) + ' (90 calendar days).</div>' +
+      '<div class="rates">' + rates.map(function (x) { return '<div><span>Per ' + x[0] + '</span><b class="mono">≈ +' + money(x[1]) + '</b></div>'; }).join('') + '</div>' + foot;
     var v = el.querySelector('.counter'), round = c.round_to || 1e6;
     function tick() {
-      var est = c.anchor_value + c.usd_per_second * (Date.now() / 1000 - c.anchor_ts);
+      var est = c.anchor_value + r * (Date.now() / 1000 - c.anchor_ts);
       v.textContent = '~$' + (Math.round(est / round) * round).toLocaleString('en-US');
     }
     tick(); setInterval(tick, 1000);
+    return true;
   };
-
 
   /* yield curve: tenors on an evenly spaced axis; today vs. a year ago, each from ONE date */
   I.curve = function (el, now, ago) {
