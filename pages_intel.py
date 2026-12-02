@@ -8,8 +8,8 @@ ENABLED = os.environ.get('INTEL_PAGES') == '1'
 import build as _b
 HEAD = (f'<meta name="intel-api" content="{INTEL_API}">' if INTEL_API else '') + \
        f'<meta name="intel-mode" content="{"staging" if _b.STAGING else "production"}">' + \
-       '<link rel="stylesheet" href="assets/intel.css?v=2">'
-JS = '<script src="assets/intel.js?v=2"></script>'
+       '<link rel="stylesheet" href="assets/intel.css?v=3">'
+JS = '<script src="assets/intel.js?v=3"></script>'
 
 ALL = []
 
@@ -33,17 +33,20 @@ LOADING = '<div class="stat"><div class="stat-s">Loading official data…</div><
 add('debt.html', 'US National Debt & Fiscal Tracker — Official Treasury Data | InvestorMind94',
     'The US national debt from Treasury Debt to the Penny, a clearly labelled estimated counter, debt-to-GDP, '
     'monthly receipts, outlays, deficit and interest, and Treasury auction results — with dates and sources.',
-    page_hd('Research', 'US debt &amp; <em>fiscal</em>',
+    page_hd('Intelligence', 'US debt &amp; <em>fiscal</em>',
             'Official figures from the US Treasury and FRED. Every number shows its date, its source and whether it is official, calculated or estimated.',
             'US debt &amp; fiscal') +
     sec(hd2('Debt to the Penny', 'Total public debt <em>outstanding</em>', '<span class="mono muted" id="d-upd" style="font-size:11px"></span>') +
         f'<div class="grid3" id="d-official">{LOADING}</div>'
-        '<div class="grid2" style="margin-top:16px"><div class="stat" id="d-counter"><div class="stat-s">Loading…</div></div>'
-        '<div class="stat"><div class="stat-l">How to read this</div><div class="stat-s" style="line-height:1.6">'
-        'The <b>official</b> total is published by the Treasury for the previous business day. '
-        'The <b>estimated running total</b> is our projection between releases and is never shown as an official figure.</div></div></div>',
+        '<div class="dc-hero" style="margin-top:16px"><div id="d-clock"></div>'
+        '<div class="share-row"><button class="btn btn-gold" type="button" id="d-share">Share debt snapshot</button>'
+        '<a class="btn btn-line" href="debt-clock.html">Open the live debt clock</a><span class="share-links"></span></div></div>'
+        '<p class="note">The <b>official</b> total is published by the Treasury for the previous business day. The <b>live estimate</b> is our '
+        'projection between releases and is never shown as an official figure.</p>',
         'debt', ' style="padding-top:18px"') +
     sec(hd2('History', 'Total debt <em>over time</em>') + '<div class="panel"><div class="panel-body" id="d-hist"></div></div>', 'history') +
+    sec(hd2('Change', 'How fast the debt is <em>growing</em>') + f'<div class="chg-grid" id="d-chg">{LOADING}</div>'
+        '<p class="note">Official total on the latest date against the last official total on or before the same date 1 month, 1 year and 5 years earlier.</p>', 'change') +
     sec(hd2('Size of the debt', 'Debt-to-GDP &amp; <em>per person</em>') + f'<div class="grid3" id="d-ratios">{LOADING}</div>', 'ratios') +
     sec(hd2('Monthly Treasury Statement', 'Receipts, outlays &amp; <em>interest</em>', '<span class="mono muted" id="f-upd" style="font-size:11px"></span>') +
         f'<div class="grid4" id="f-month">{LOADING}</div>'
@@ -66,12 +69,17 @@ function rows(tb,html,n){tb.innerHTML=html||'<tr><td colspan="'+n+'" class="empt
 I.get('/v1/debt').then(function(d){
  var o=d.official||[];
  $('d-official').innerHTML=I.card(o[0],{label:'Total public debt',short:false})+I.card(o[1],{label:'Held by the public'})+I.card(o[2],{label:'Intragovernmental holdings'});
- I.counter($('d-counter'),d.counter);if(o[0]&&o[0].date)$('d-upd').textContent='Official data as of '+I.date(o[0].date);
+ if(o[0]&&o[0].date)$('d-upd').textContent='Official data as of '+I.date(o[0].date);
  I.section('debt',I.has(o));
  var r=d.ratios||[];if(r[1]&&!r[1].date&&r[1].debt_date)r[1].date=r[1].debt_date;
  $('d-ratios').innerHTML=I.card(r[0],{label:'Debt-to-GDP (official, quarterly)'})+
   I.card(r[1],{label:'Debt-to-GDP (latest debt ÷ latest GDP)',dateLabel:'Debt as of',fmt:function(v){return v.toFixed(1)+'%';},note:r[1]&&r[1].gdp_quarter?'GDP: '+IM.esc(I.date(r[1].gdp_quarter,'quarterly')):''})+
-  I.card(r[2],{label:'Debt per person',short:false});
+  I.card(r[2],{label:'Debt per person',short:false,note:r[2]&&r[2].population_date?'Population '+IM.esc((r[2].population/1e6).toFixed(1))+'M ('+IM.esc(I.date(r[2].population_date,'monthly'))+') · <a class="src" href="'+IM.esc(r[2].population_source)+'" target="_blank" rel="noopener">BEA via FRED</a>':''});
+ var ch=d.changes||[];$('d-chg').innerHTML=ch.map(function(x){
+  if(x.status==='unavailable')return '<div class="stat"><div class="stat-l">'+x.period+'</div><div class="stat-v muted">—</div><div class="stat-s">'+I.badge('unavailable')+' Not enough history</div></div>';
+  return '<div class="stat"><div class="stat-l">Past '+({'1M':'month','1Y':'year','5Y':'5 years'})[x.period]+'</div><div class="stat-v up">+'+IM.big(x.change_usd)+'</div>'+
+   '<div class="stat-s">'+I.badge(x.status)+' '+(x.change_pct>=0?'+':'')+x.change_pct.toFixed(2)+'% · '+IM.esc(I.date(x.from_date))+' → '+IM.esc(I.date(x.to_date))+'</div></div>';}).join('');
+ I.section('change',ch.some(function(x){return x.status!=='unavailable';}));
  I.section('ratios',I.has(r));
  var f=d.fiscal_month||[];
  $('f-month').innerHTML=I.card(f[0],{label:'Receipts (month)'})+I.card(f[1],{label:'Outlays (month)'})+
@@ -93,6 +101,14 @@ I.get('/v1/debt').then(function(d){
  $('d-counter').innerHTML='<div class="stat-s">'+I.badge('unavailable')+' Counter not available.</div>';
  rows($('f-ytd'),'',4);rows($('a-recent'),'',5);rows($('a-next'),'',3);
  ['debt','ratios','fiscal','auctions'].forEach(function(id){I.section(id,false);});});
+var latest=null;I.debtClock($('d-clock'),{onData:function(d){latest=d;}});
+I.shareButton($('d-share'),function(){if(!latest)return null;var o=(latest.official||[])[0]||{},c=latest.counter||{},ch=(latest.changes||[]).filter(function(x){return x.period==='1Y'&&x.change_usd;})[0];
+ var est=c.status==='estimated'?c.anchor_value+c.usd_per_second*(Date.now()/1000-c.anchor_ts):null;
+ return {slug:'us-debt',title:'US National Debt',text:'US national debt: '+IM.big(o.value)+' (official, '+I.date(o.date)+').',
+  rows:[['Official total, '+I.date(o.date),'$'+Math.round(o.value).toLocaleString('en-US'),'official','US Treasury, Debt to the Penny'],
+   ['Live estimate (not official)',est?'$'+Math.round(est).toLocaleString('en-US'):'—','estimate','Latest official + 90-day average change'],
+   ['Growth per day (90-day avg)',c.usd_per_second?'+'+IM.big(c.usd_per_second*86400):'—','estimate',''],
+   ['Past year',ch?'+'+IM.big(ch.change_usd)+' ('+ch.change_pct.toFixed(1)+'%)':'—','official',ch?I.date(ch.from_date)+' → '+I.date(ch.to_date):'']]};});
 I.historyChart($('d-hist'),'debt_total',{label:'Total public debt',sourceName:'US Treasury, Debt to the Penny',start:'5Y',onEmpty:function(){I.section('history',false);}});
 })();</script>''')
 
@@ -105,10 +121,10 @@ SWITCH_JS = '''function sw(box,opts,start,sid){box.innerHTML='<div class="sw">'+
 add('liquidity.html', 'Fed Liquidity & Treasury Yields — Balance Sheet, Net Liquidity, Yield Curve | InvestorMind94',
     'Federal Reserve balance sheet, Treasury General Account, reverse repo, bank reserves, M2, a same-date net '
     'liquidity proxy, the full Treasury yield curve, TIPS real yields and curve spreads — official data with dates.',
-    page_hd('Research', 'Fed liquidity &amp; <em>yields</em>',
+    page_hd('Intelligence', 'Fed liquidity &amp; <em>yields</em>',
             'How much money the Federal Reserve is putting into — or taking out of — the system, and what bond markets are pricing. Official Federal Reserve and Treasury data via FRED.',
             'Fed liquidity &amp; yields') +
-    sec(hd2('Policy rate', 'Fed funds <em>target range</em>') + f'<div class="grid3" id="l-policy">{LOADING}</div>', 'policy', ' style="padding-top:18px"') +
+    sec(hd2('Policy rate', 'Fed funds <em>target range</em>') + f'<div class="grid2" id="l-policy">{LOADING}</div>', 'policy', ' style="padding-top:18px"') +
     sec(hd2('Fed balance sheet', 'Assets, Treasury cash &amp; <em>reverse repo</em>', '<span class="mono muted" style="font-size:11px">H.4.1 · weekly (Wednesday)</span>') +
         f'<div class="grid4" id="l-bs">{LOADING}</div>'
         '<div class="grid2" style="margin-top:16px"><div class="stat" id="l-net"><div class="stat-s">Loading…</div></div>'
@@ -128,8 +144,7 @@ I.get('/v1/liquidity').then(function(d){
  var p=d.policy||{},lo=p.target_low,hi=p.target_high,rng;
  if(lo&&hi&&lo.value!=null&&hi.value!=null&&lo.date===hi.date)rng='<div class="stat"><div class="stat-l">Target range</div><div class="stat-v">'+lo.value.toFixed(2)+'% – '+hi.value.toFixed(2)+'%</div><div class="stat-s">'+I.badge(lo.status)+' As of '+IM.esc(I.date(lo.date))+' · <a class="src" href="'+IM.esc(lo.source_url)+'" target="_blank" rel="noopener">Source</a></div></div>';
  else rng=I.card(null,{label:'Target range'});
- $('l-policy').innerHTML=rng+I.card(p.effr,{label:'Effective fed funds rate'})+
-  '<div class="stat"><div class="stat-l">Next decision</div><div class="stat-s" style="line-height:1.6">Market-implied odds for the next FOMC meeting are on <a class="src" href="macro.html#fed">Macro intelligence</a>.</div></div>';
+ $('l-policy').innerHTML=rng+I.card(p.effr,{label:'Effective fed funds rate'});
  var b=d.balance_sheet||[];
  $('l-bs').innerHTML=I.card(b[0],{label:'Fed total assets'})+I.card(b[1],{label:'Bank reserves'})+I.card(b[2],{label:'Treasury General Account'})+I.card(b[3],{label:'Overnight reverse repo'});
  I.section('policy',I.has([p.effr,lo]));I.section('balance-sheet',I.has(b));
@@ -160,13 +175,14 @@ sw($('y-hist'),[['y_10y','10Y','Federal Reserve H.15 via FRED'],['y_2y','2Y','Fe
 })();</script>''')
 
 # ── US economy (macro) ────────────────────────────────────
-add('economy.html', 'US Economy Dashboard — Inflation, Jobs & Growth, Official Data | InvestorMind94',
+add('macro.html', 'Macro Dashboard — US Inflation, Jobs & Growth, Official Data | InvestorMind94',
     'US inflation (CPI, PCE, breakevens), jobs (unemployment, payrolls, jobless claims, job openings) and growth '
     '(real GDP, retail sales, industrial production, housing starts) from official releases, with dates and sources.',
-    page_hd('Research', 'US <em>economy</em>',
+    page_hd('Intelligence', 'Macro <em>dashboard</em>',
             'The numbers that move the Fed and the markets: inflation, jobs and growth, straight from the BLS, BEA, Census Bureau and Federal Reserve via FRED.',
-            'US economy') +
+            'Macro dashboard') +
     sec(hd2('Inflation', 'Prices &amp; <em>expectations</em>') + f'<div class="grid4" id="m-infl">{LOADING}</div>'
+        f'<div class="grid4" id="m-mom" style="margin-top:16px">{LOADING}</div>'
         f'<div class="grid2" id="m-exp" style="margin-top:16px">{LOADING}</div>'
         '<p class="note">Year-on-year changes are our calculation from the official index, comparing the same month a year apart. '
         'Breakevens are the market-implied inflation rate from Treasury and TIPS yields.</p>', 'inflation', ' style="padding-top:18px"') +
@@ -181,6 +197,8 @@ I.get('/v1/macro').then(function(d){
  var inf=d.inflation||[],ex=d.expectations||[],jb=d.jobs||[],gr=d.growth||[];
  $('m-infl').innerHTML=I.card(inf[0],{label:'CPI inflation, y/y',dateLabel:'For'})+I.card(inf[1],{label:'Core CPI, y/y',dateLabel:'For'})+
   I.card(inf[2],{label:'PCE inflation, y/y',dateLabel:'For'})+I.card(inf[3],{label:'Core PCE, y/y (Fed target 2%)',dateLabel:'For'});
+ var mm=d.inflation_mom||[],pm=function(v){return (v>=0?'+':'−')+Math.abs(v).toFixed(2)+'%';};
+ $('m-mom').innerHTML=mm.map(function(x){return I.card(x,{label:x.name,dateLabel:'For',fmt:pm});}).join('');
  $('m-exp').innerHTML=I.card(ex[0],{label:'5-year breakeven'})+I.card(ex[1],{label:'10-year breakeven'});
  $('m-jobs').innerHTML=I.card(jb[0],{label:'Unemployment rate',dateLabel:'For',fmt:function(v){return v.toFixed(1)+'%';}})+
   I.card(jb[1],{label:'Payrolls added',dateLabel:'For',fmt:function(v){return (v>=0?'+':'−')+k(Math.abs(v));}})+
@@ -197,3 +215,205 @@ sw($('m-hist'),[['unemployment','Unemployment','US Bureau of Labor Statistics vi
  ['gdp_growth','Real GDP growth','US Bureau of Economic Analysis via FRED'],['breakeven_10y','10Y breakeven','Federal Reserve Bank of St. Louis (FRED)'],
  ['housing_starts','Housing starts','US Census Bureau via FRED']],'unemployment','economy-history');
 })();</script>''')
+
+
+# ── Live US debt clock (shareable) ────────────────────────
+add('debt-clock.html', 'US National Debt Clock — Live Estimate from Official Treasury Data | InvestorMind94',
+    'A live estimate of the US national debt, ticking every second from the latest official Treasury total and its '
+    '90-day average growth, with the official figure, method and source shown alongside.',
+    '<section class="sec" style="padding-top:26px"><div class="wrap">'
+    '<div class="crumbs"><a href="index.html">Home</a> / <a href="intelligence.html">Intelligence</a> / US debt clock</div>'
+    '<div class="eyebrow" style="margin-top:10px">US national debt clock</div>'
+    '<h1 class="h1" style="font:700 clamp(30px,4.6vw,52px)/1.08 var(--serif);margin:6px 0 18px">The US national debt, <em style="color:var(--gold)">right now</em></h1>'
+    '<div class="dc-hero"><div id="c-clock"></div>'
+    '<div class="share-row"><button class="btn btn-gold" type="button" id="c-share">Share snapshot</button>'
+    '<button class="btn btn-line" type="button" id="c-copy">Copy link</button><a class="btn btn-line" href="debt.html">Full debt &amp; fiscal dashboard</a>'
+    '<span class="share-links"></span></div></div>'
+    f'<div class="grid3" id="c-official" style="margin-top:16px">{LOADING}</div>'
+    '<div class="panel" style="margin-top:16px"><div class="panel-body prose" style="max-width:none">'
+    '<h2 style="margin-top:0">How the live estimate works</h2>'
+    '<p>The US Treasury publishes the official total public debt once a day, for the previous business day (Debt to the Penny). '
+    'Between releases we project it forward: the latest official total plus the average change per second over the previous 90 days, '
+    'counted from the official record date. The clock runs in your browser from a fixed reference time, so refreshing the page does not reset it.</p>'
+    '<p>When Treasury publishes a new figure the clock re-anchors to it automatically. If the official data is out of date, or the debt is not '
+    'rising on the 90-day trend (for example during a debt-limit period), the clock pauses and shows the official total instead.</p>'
+    '<p><b>The live number is an estimate, not an official real-time figure.</b></p></div></div>'
+    '<p class="method" id="c-foot" style="margin-top:14px"></p></div></section>',
+    scripts=r"""<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);},latest=null;
+I.debtClock($('c-clock'),{onData:function(d){latest=d;var o=d.official||[];
+ $('c-official').innerHTML=I.card(o[0],{label:'Official total public debt',short:false})+I.card(o[1],{label:'Held by the public'})+I.card(o[2],{label:'Intragovernmental holdings'});
+ I.footer($('c-foot'),d);}}).catch(function(){I.waiting($('c-official'));});
+I.shareButton($('c-share'),function(){if(!latest)return null;var o=(latest.official||[])[0]||{},c=latest.counter||{};
+ var est=c.status==='estimated'?c.anchor_value+c.usd_per_second*(Date.now()/1000-c.anchor_ts):null;
+ return {slug:'debt-clock',title:'US National Debt Clock',text:'US national debt live estimate: '+(est?'$'+Math.round(est).toLocaleString('en-US'):'n/a')+'.',
+  rows:[['Live estimate (not official)',est?'$'+Math.round(est).toLocaleString('en-US'):'—','estimate','Latest official + 90-day average change'],
+   ['Official total, '+I.date(o.date),'$'+Math.round(o.value).toLocaleString('en-US'),'official','US Treasury, Debt to the Penny'],
+   ['Per second',c.usd_per_second?'+$'+Math.round(c.usd_per_second).toLocaleString('en-US'):'—','estimate',''],
+   ['Per day',c.usd_per_second?'+'+IM.big(c.usd_per_second*86400):'—','estimate','']]};});
+$('c-copy').addEventListener('click',function(){var u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$('c-copy').textContent='Link copied';},function(){prompt('Copy this link',u);});});
+})();</script>""")
+
+# ── Intelligence dashboard ────────────────────────────────
+add('intelligence.html', 'Intelligence Dashboard — US Debt, Fed Liquidity, Yields & Macro at a Glance | InvestorMind94',
+    'One page with the live US debt estimate, Fed liquidity, Treasury yields, inflation, jobs and the dollar, all from '
+    'official sources with dates and labels.',
+    page_hd('Intelligence', 'Intelligence <em>dashboard</em>',
+            'The key official numbers behind markets on one page. Each block links to its full dashboard.', 'Intelligence dashboard') +
+    sec('<div class="grid2"><div class="dc-hero" id="i-clockbox"><div id="i-clock"></div>'
+        '<div class="share-row"><a class="btn btn-line" href="debt-clock.html">Open debt clock</a><a class="btn btn-line" href="debt.html">Debt &amp; fiscal</a></div></div>'
+        f'<div class="grid2" id="i-rates">{LOADING}</div></div>', 'i-top', ' style="padding-top:18px"') +
+    sec(hd2('Fed &amp; liquidity', 'Money in the <em>system</em>', '<a class="src mono" style="font-size:12px" href="liquidity.html">Full dashboard →</a>') +
+        f'<div class="grid4" id="i-liq">{LOADING}</div>', 'i-liquidity', ' class="tight"') +
+    sec(hd2('Macro', 'Inflation, jobs &amp; <em>growth</em>', '<a class="src mono" style="font-size:12px" href="macro.html">Full dashboard →</a>') +
+        f'<div class="grid4" id="i-mac">{LOADING}</div>', 'i-macro') +
+    sec(hd2('Dollar', 'The dollar &amp; <em>FX</em>', '<a class="src mono" style="font-size:12px" href="markets.html#fx">Overview &amp; FX →</a>') +
+        f'<div class="grid4" id="i-fx">{LOADING}</div>', 'i-dollar') +
+    sec(hd2('Dashboards', 'Go <em>deeper</em>') + '<div class="ilinks">'
+        '<a href="debt.html">US debt &amp; fiscal<small>Debt to the Penny, deficit, interest, auctions</small></a>'
+        '<a href="liquidity.html">Fed liquidity &amp; yields<small>Balance sheet, net liquidity, yield curve</small></a>'
+        '<a href="macro.html">Macro dashboard<small>Inflation, jobs, growth</small></a>'
+        '<a href="heatmaps.html">Heatmaps &amp; sectors<small>Rates heatmap, stock &amp; crypto maps</small></a>'
+        '<a href="markets.html">Overview &amp; FX<small>Markets and official exchange rates</small></a>'
+        '<a href="sources.html">Data sources<small>Where every number comes from</small></a></div>') +
+    sec('<p class="method" id="i-foot"></p>'),
+    scripts=r"""<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};
+I.debtClock($('i-clock'),{compact:true}).catch(function(){});
+I.get('/v1/yields').then(function(y){var n=y.nominal,s=y.spreads||[];if(!n)throw 0;var v={};n.tenors.forEach(function(t,i){v[t]=n.values[i];});
+ function c(lbl,val,note){return '<div class="stat"><div class="stat-l">'+lbl+'</div><div class="stat-v">'+val+'</div><div class="stat-s">'+I.badge(y.status)+' '+IM.esc(I.date(n.date))+(note?' · '+note:'')+'</div></div>';}
+ $('i-rates').innerHTML=c('2-year yield',v['2y'].toFixed(2)+'%')+c('10-year yield',v['10y'].toFixed(2)+'%')+c('30-year yield',v['30y'].toFixed(2)+'%')+
+  (s[0]?c('10Y − 2Y',(s[0].value>=0?'+':'')+s[0].value.toFixed(2)+' pts',s[0].value<0?'inverted':''):'');
+}).catch(function(){I.waiting($('i-rates'));I.section('i-top',false);});
+I.get('/v1/liquidity').then(function(d){var b=d.balance_sheet||[],p=d.policy||{},m=d.money||[];
+ var rng=p.target_low&&p.target_high&&p.target_low.value!=null?{name:'Fed funds target',value:null,status:p.target_low.status,date:p.target_low.date,source_url:p.target_low.source_url}:null;
+ $('i-liq').innerHTML=(rng?'<div class="stat"><div class="stat-l">Fed funds target</div><div class="stat-v">'+p.target_low.value.toFixed(2)+'–'+p.target_high.value.toFixed(2)+'%</div><div class="stat-s">'+I.badge(p.target_low.status)+' '+IM.esc(I.date(p.target_low.date))+'</div></div>':I.card(null,{label:'Fed funds target'}))+
+  I.card(b[0],{label:'Fed total assets'})+
+  (d.net_liquidity&&d.net_liquidity.status!=='unavailable'?I.card(d.net_liquidity,{label:'Net liquidity proxy',dateLabel:'Week of'}):I.card(null,{label:'Net liquidity proxy'}))+
+  I.card(m[1],{label:'M2, y/y',dateLabel:'For'});
+ I.section('i-liquidity',I.has(b));I.footer($('i-foot'),d);
+}).catch(function(){I.waiting($('i-liq'));I.section('i-liquidity',false);});
+I.get('/v1/macro').then(function(d){var inf=d.inflation||[],jb=d.jobs||[],gr=d.growth||[];
+ $('i-mac').innerHTML=I.card(inf[3],{label:'Core PCE, y/y',dateLabel:'For'})+I.card(inf[1],{label:'Core CPI, y/y',dateLabel:'For'})+
+  I.card(jb[0],{label:'Unemployment',dateLabel:'For',fmt:function(v){return v.toFixed(1)+'%';}})+I.card(gr[0],{label:'Real GDP growth',dateLabel:'For'});
+ I.section('i-macro',I.has([inf[3],inf[1],jb[0],gr[0]]));
+}).catch(function(){I.waiting($('i-mac'));I.section('i-macro',false);});
+I.get('/v1/fx').then(function(d){var r=(d.rates||[]).filter(function(x){return x.status!=='unavailable';}).slice(0,4);
+ $('i-fx').innerHTML=r.map(function(x){return I.card(x,{label:x.name.replace(' (H.10)',''),fmt:function(v){return x.unit==='index'?v.toFixed(2):v.toFixed(4);},note:x.change_1y_pct!=null?(x.change_1y_pct>=0?'+':'')+x.change_1y_pct.toFixed(1)+'% vs a year earlier':''});}).join('');
+ I.section('i-dollar',r.length>0);
+}).catch(function(){I.waiting($('i-fx'));I.section('i-dollar',false);});
+})();</script>""")
+
+# ── Data sources & attribution ────────────────────────────
+add('sources.html', 'Data Sources & Attribution | InvestorMind94',
+    'Where every number on InvestorMind94 comes from, its licence status and the attribution each provider requires.',
+    page_hd('About', 'Data sources &amp; <em>attribution</em>',
+            'Every figure on our intelligence pages comes from a named source. A provider’s data is shown only when its terms allow it; the status below is generated from our licensing register.',
+            'Data sources') +
+    sec('<div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Provider</th><th>Conditions</th><th>Status</th><th>Attribution / terms</th></tr></thead>'
+        '<tbody id="s-reg"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody></table></div></div>'
+        '<div class="prose" style="margin-top:22px"><h2>Labels you will see</h2><ul>'
+        '<li><b>Official</b>: published by the source exactly as shown.</li>'
+        '<li><b>Calculated</b>: our arithmetic on official figures (for example year-on-year changes); the method is shown.</li>'
+        '<li><b>Estimate</b>: a projection, such as the live debt clock. Never presented as an official figure.</li>'
+        '<li><b>Stale</b>: the source has not published a newer figure within its normal schedule.</li>'
+        '<li><b>Unavailable</b>: we could not verify the data, so nothing is shown.</li></ul>'
+        '<h2>Market prices elsewhere on the site</h2><p>Live crypto prices come from Binance (USDT pairs) and CoinGecko; other market prices from Yahoo Finance and may be delayed. Charts and heatmaps are provided by TradingView.</p>'
+        '<p id="s-fred"></p></div>', 'sources', ' style="padding-top:18px"'),
+    scripts=r"""<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};
+var LBL={verified:'Permitted',pending:'Pending permission',blocked:'Not permitted'};
+I.get('/v1/sources').then(function(d){var p=d.providers||[];if(!Array.isArray(p))p=Object.keys(p).map(function(k){return Object.assign({id:k},p[k]);});
+ $('s-reg').innerHTML=p.map(function(x){var st=x.status||'pending';
+  return '<tr><td><b>'+IM.esc(x.name||x.id)+'</b></td><td>'+IM.esc(x.conditions||'')+'</td><td><span class="dstat dstat-'+(st==='verified'?'actual':st==='blocked'?'unavailable':'stale')+'">'+(LBL[st]||st)+'</span></td><td>'+
+   IM.esc(x.attribution||'')+(x.terms_url?' <a class="src" href="'+IM.esc(x.terms_url)+'" target="_blank" rel="noopener">Terms</a>':'')+'</td></tr>';}).join('');
+ $('s-fred').innerHTML='This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. <a class="src" href="https://fred.stlouisfed.org/docs/api/terms_of_use.html" target="_blank" rel="noopener">FRED terms</a>.';
+}).catch(function(){$('s-reg').innerHTML='<tr><td colspan="4" class="empty">The register could not be loaded right now.</td></tr>';});
+})();</script>""")
+
+# ── Editorial standards & corrections ─────────────────────
+add('editorial.html', 'Editorial Standards & Corrections | InvestorMind94',
+    'How InvestorMind94 selects, verifies, labels and corrects market news and data.',
+    page_hd('About', 'Editorial standards &amp; <em>corrections</em>', 'How we choose what to publish, how we check it, and how we fix mistakes.', 'Editorial standards') +
+    sec('<div class="prose">'
+        '<h2>What we publish</h2><p>InvestorMind94 publishes market-moving news and data on macro, crypto, gold, US stocks, Pakistan and the UAE. '
+        'Every news post names its original source and links to it. We do not publish rumours as facts.</p>'
+        '<h2>How we verify</h2><ul><li>Official releases (central banks, statistics agencies, regulators) are published from the official source.</li>'
+        '<li>Stories from general news outlets need a second, independent outlet before they are posted.</li>'
+        '<li>"Breaking" and "Just in" labels are used only for stories that meet our materiality rules, never for opinion or speculation.</li>'
+        '<li>Price alerts state the price level and time; data pages show each figure’s date, source and whether it is official, calculated or an estimate.</li></ul>'
+        '<h2>Automation</h2><p>Headlines are collected and filtered automatically, with rules for freshness, duplicates and source confirmation. '
+        'The rules are reviewed regularly; automation is never a reason to leave a mistake uncorrected.</p>'
+        '<h2>Corrections</h2><p>If we publish something wrong, we remove or correct it on X, Telegram and this website, and we post a clearly marked '
+        '<b>CORRECTION</b> when the error was material. Every correction is logged with the date, what changed and why.</p>'
+        '<p>To report an error, message <a class="src" href="https://x.com/InvestorMind94" target="_blank" rel="noopener">@InvestorMind94 on X</a> or our '
+        '<a class="src" href="https://t.me/investormind_94" target="_blank" rel="noopener">Telegram channel</a>.</p>'
+        '<h2>Not financial advice</h2><p>Nothing on InvestorMind94 is investment advice. See our <a class="src" href="disclaimer.html">financial disclaimer</a>.</p>'
+        '</div>', 'editorial', ' style="padding-top:18px"'))
+
+# ── Heatmaps & sectors (keeps the existing TradingView maps, adds an official rates heatmap) ──
+def _existing(path):
+    import pages
+    for p in pages.ALL:
+        if p['path'] == path:
+            return p
+    return None
+
+_hm = _existing('heatmaps.html')
+if _hm:
+    add('heatmaps.html', 'Heatmaps & Sectors — Treasury Rates, US Stocks & Crypto | InvestorMind94',
+        'An official Treasury yield heatmap by maturity and period, plus US stock-sector and crypto heatmaps.',
+        page_hd('Intelligence', 'Heatmaps &amp; <em>sectors</em>', 'Where moves are concentrated: Treasury yields by maturity from official data, then stock sectors and crypto.', 'Heatmaps &amp; sectors') +
+        sec(hd2('Rates heatmap', 'Treasury yields: change by <em>maturity</em>', '<span class="mono muted" id="h-upd" style="font-size:12px"></span>') +
+            '<div class="panel"><div class="panel-body" style="overflow-x:auto"><table class="hm" id="h-rates"><tr><td class="l">Loading…</td></tr></table></div>'
+            '<div class="panel-foot"><span>Change in percentage points against the full curve on the date shown. Source: Federal Reserve H.15 via FRED.</span></div></div>',
+            'rates-heatmap', ' style="padding-top:18px"') +
+        _hm['body'].split('</section>', 1)[1],
+        scripts=_hm.get('scripts', '') + r"""<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};
+function col(pp){var a=Math.min(Math.abs(pp)/0.6,1),c=pp>=0?'201,73,73':'64,168,104';return 'background:rgba('+c+','+(0.15+a*0.7).toFixed(2)+')';}
+I.get('/v1/yields').then(function(y){var n=y.nominal,ch=y.changes||{},ks=['1W','1M','3M','1Y'].filter(function(k){return ch[k];});if(!n||!ks.length)throw 0;
+ var h='<tr><th>Maturity</th><th>Yield</th>'+ks.map(function(k){return '<th>'+k+'<br><small class="muted">'+IM.esc(I.date(ch[k].date))+'</small></th>';}).join('')+'</tr>';
+ n.tenors.forEach(function(t,i){h+='<tr><td class="l mono">'+t.toUpperCase()+'</td><td class="l mono">'+n.values[i].toFixed(2)+'%</td>'+
+  ks.map(function(k){var v=ch[k].pp[i];return '<td style="'+col(v)+'">'+(v>=0?'+':'−')+Math.abs(Math.round(v*100))+' bp</td>';}).join('')+'</tr>';});
+ $('h-rates').innerHTML=h;$('h-upd').textContent='Curve as of '+I.date(n.date)+' · red = yields up, green = yields down';
+}).catch(function(){I.section('rates-heatmap',false);});
+})();</script>""")
+
+# ── Overview & FX (existing overview + official exchange rates); forex.html and screener.html redirect ──
+_mk = _existing('markets.html')
+if _mk:
+    add('markets.html', 'Markets Overview & FX — Global Markets and Official Exchange Rates | InvestorMind94',
+        'Global markets at a glance plus official Federal Reserve exchange rates and the Nominal Broad Dollar Index.',
+        _mk['body'].replace('</main>', '') +
+        sec(hd2('Foreign exchange', 'The dollar &amp; <em>exchange rates</em>', '<span class="mono muted" id="fx-upd" style="font-size:12px"></span>') +
+            f'<div class="grid4" id="fx-cards">{LOADING}</div>'
+            '<div class="panel" style="margin-top:16px"><div class="panel-body" id="fx-hist"></div></div>'
+            '<p class="note" id="fx-note">Official noon buying rates in New York (Federal Reserve H.10, weekly release). The dollar index is the Federal Reserve’s Nominal Broad U.S. Dollar Index, not the ICE DXY.</p>', 'fx'),
+        scripts=_mk.get('scripts', '') + '<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};' + SWITCH_JS + r"""
+I.get('/v1/fx').then(function(d){var r=(d.rates||[]).filter(function(x){return x.status!=='unavailable';});if(!r.length)throw 0;
+ $('fx-cards').innerHTML=r.map(function(x){return I.card(x,{label:x.name.replace(' (H.10)',''),fmt:function(v){return x.unit==='index'?v.toFixed(2):v.toFixed(4);},
+  note:x.change_1y_pct!=null?(x.change_1y_pct>=0?'+':'')+x.change_1y_pct.toFixed(2)+'% vs '+IM.esc(I.date(x.year_ago_date)):''});}).join('')+
+  (d.aed_peg?'<div class="stat"><div class="stat-l">UAE dirham per US dollar</div><div class="stat-v">3.6725</div><div class="stat-s">'+I.badge('actual')+' Fixed peg · Central Bank of the UAE</div></div>':'');
+}).catch(function(){I.waiting($('fx-cards'));I.section('fx',false);});
+sw($('fx-hist'),[['dollar_broad','Broad dollar index','Federal Reserve H.10 via FRED'],['usd_per_eur','EUR','Federal Reserve H.10 via FRED'],['jpy_per_usd','JPY','Federal Reserve H.10 via FRED'],['usd_per_gbp','GBP','Federal Reserve H.10 via FRED'],['cny_per_usd','CNY','Federal Reserve H.10 via FRED'],['inr_per_usd','INR','Federal Reserve H.10 via FRED']],'dollar_broad','fx');
+})();</script>""")
+
+REDIRECT = ('<section class="sec"><div class="wrap"><p>This page has moved to <a class="src" href="{0}">{1}</a>.</p></div></section>'
+            '<script>location.replace("{0}"+location.hash);</script>')
+for _old, _new, _name in (('forex.html', 'markets.html#fx', 'Overview &amp; FX'), ('screener.html', 'heatmaps.html', 'Heatmaps &amp; sectors')):
+    ALL.append({'path': _old, 'title': 'Moved | InvestorMind94', 'description': 'This page has moved.',
+                'body': REDIRECT.format(_new, _name), 'head': f'<meta http-equiv="refresh" content="0; url={_new}"><meta name="robots" content="noindex">',
+                'scripts': ''})
+
+
+# ── Homepage: compact live debt clock (staging build only) ──
+HOME_BLOCK = ('<section class="sec tight" id="home-debt"><div class="wrap"><div class="dc-hero" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center">'
+              '<div id="home-clock"></div><div class="share-row" style="margin:0"><a class="btn btn-gold" href="debt-clock.html">Live debt clock</a>'
+              '<a class="btn btn-line" href="intelligence.html">Intelligence</a></div></div></div></section>'
+              '<style>@media(max-width:760px){#home-debt .dc-hero{grid-template-columns:1fr!important}}</style>')
+HOME_JS = JS + "<script>IM.intel.debtClock(document.getElementById('home-clock'),{compact:true}).catch(function(){document.getElementById('home-debt').hidden=true;});</script>"
+
+
+def patch_home(entry):
+    """Adds the compact debt clock under the homepage hero; everything else on the homepage is unchanged."""
+    body = entry['body']
+    i = body.find('</section>') + len('</section>')
+    return {**entry, 'body': body[:i] + HOME_BLOCK + body[i:], 'head': entry.get('head', '') + HEAD,
+            'scripts': entry.get('scripts', '') + HOME_JS}

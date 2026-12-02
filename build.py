@@ -28,8 +28,22 @@ NAV = [
                ('Financial calculators', 'tools.html', '')]),
 ]
 
-if os.environ.get('INTEL_PAGES') == '1':      # Phase A pages: staging only until approved
-    NAV[2][1][1:1] = [('US debt & fiscal', 'debt.html', 'New'), ('Fed liquidity & yields', 'liquidity.html', 'New'), ('US economy', 'economy.html', 'New')]
+if os.environ.get('INTEL_PAGES') == '1':      # Phase A 7-item menu: staging only until approved
+    NAV = [
+        ('Markets', [('Overview & FX', 'markets.html', ''), ('Cryptocurrency', 'crypto.html', ''), ('US stocks', 'stocks.html', ''),
+                     ('Pakistan PSX', 'psx.html', 'KSE-100'), ('UAE markets', 'uae.html', 'DFM · ADX'), ('Gold & commodities', 'gold.html', '')]),
+        ('Intelligence', [('Intelligence dashboard', 'intelligence.html', ''), ('US debt clock', 'debt-clock.html', 'Live'),
+                          ('US debt & fiscal', 'debt.html', ''), ('Fed liquidity & yields', 'liquidity.html', ''),
+                          ('Macro dashboard', 'macro.html', ''), ('Heatmaps & sectors', 'heatmaps.html', '')]),
+        ('News', [('InvestorMind Wire', 'news.html', 'Live'), ('Crypto news', 'news.html#crypto', ''),
+                  ('Markets & stocks', 'news.html#markets', ''), ('Economy & Fed', 'news.html#economy', ''),
+                  ('Geopolitics', 'news.html#geopolitics', '')]),
+        ('Analysis', 'analysis.html'),
+        ('Calendar', 'calendar.html'),
+        ('Tools', [('Financial calculators', 'tools.html', '')]),
+        ('About', [('About InvestorMind94', 'about.html', ''), ('Data sources', 'sources.html', ''),
+                   ('Editorial standards', 'editorial.html', ''), ('Contact', 'contact.html', '')]),
+    ]
 
 TG_URL = 'https://t.me/investormind_94'
 TG_ICON = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
@@ -45,13 +59,23 @@ STAGE_BAR = ('<div style="background:#7a1c1c;color:#fff;font:600 12px/1.4 system
 
 def header():
     items = []
+    seven = any(isinstance(links, str) for _, links in NAV)      # Phase A menu carries its own Calendar link
     for name, links in NAV:
+        if isinstance(links, str):
+            items.append(f'<li><a href="{links}">{name}</a></li>')
+            continue
         dd = ''.join(f'<a href="{h}">{t}{f"<small>{s}</small>" if s else ""}</a>' for t, h, s in links)
         items.append(f'<li><button type="button" aria-expanded="false" aria-haspopup="true">{name}<span class="chev"></span></button>'
                      f'<div class="dd">{dd}</div></li>')
-    items.append('<li><a href="calendar.html">Calendar</a></li>')
-    mob = ''.join('<details><summary>' + name + '</summary>' + ''.join(f'<a href="{h}">{t}</a>' for t, h, _ in links) + '</details>'
+    if not seven:
+        items.append('<li><a href="calendar.html">Calendar</a></li>')
+    mob = ''.join((f'<a class="mnav-l" href="{links}">{name}</a>' if isinstance(links, str) else
+                   '<details><summary>' + name + '</summary>' + ''.join(f'<a href="{h}">{t}</a>' for t, h, _ in links) + '</details>')
                   for name, links in NAV)
+    if seven:
+        mob_cal = ''
+    else:
+        mob_cal = '<details><summary>Calendar</summary><a href="calendar.html">Economic calendar</a></details>'
     return f'''<a class="sr-only" href="#main">Skip to content</a>
 <div class="status" role="status" aria-label="Market hours"><div class="wrap"><span id="status-items"></span><span class="st-clock mono" id="status-clock"></span></div></div>
 <header class="nav">
@@ -65,7 +89,7 @@ def header():
 <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>
 </div>
 <div class="ticker" aria-label="Live prices"><div class="ticker-track" id="ticker-track"><span class="tk">Loading live prices…</span></div></div>
-<div class="mnav" id="mnav">{mob}<details><summary>Calendar</summary><a href="calendar.html">Economic calendar</a></details>
+<div class="mnav" id="mnav">{mob}{mob_cal}
 <a class="mnav-x" href="https://x.com/InvestorMind94" target="_blank" rel="noopener">Follow @InvestorMind94 on 𝕏 ↗</a>
 <a class="mnav-x" href="{TG_URL}" target="_blank" rel="noopener">Join @investormind_94 on Telegram ↗</a></div>
 </header>
@@ -87,6 +111,20 @@ def footer():
 <div class="foot-bot"><span>© <span id="year">2026</span> InvestorMind94</span>
 <p>Not financial advice — see our <a href="disclaimer.html" style="color:inherit">disclaimer</a>. Crypto prices from Binance (USDT) and CoinGecko; other prices from Yahoo Finance and may be delayed. Charts by TradingView.</p></div>
 </div></footer>'''
+
+
+def footer_for_build():
+    """Phase A footer links (staging only): same layout, updated destinations."""
+    f = footer()
+    if os.environ.get('INTEL_PAGES') != '1':
+        return f
+    f = f.replace('<li><a href="forex.html">Forex</a></li>', '<li><a href="markets.html#fx">Overview &amp; FX</a></li>')
+    f = f.replace('<li><a href="macro.html">Macro intelligence</a></li>',
+                  '<li><a href="intelligence.html">Intelligence dashboard</a></li><li><a href="debt-clock.html">US debt clock</a></li><li><a href="macro.html">Macro dashboard</a></li>')
+    f = f.replace('<li><a href="screener.html">Asset screener</a></li>', '')
+    f = f.replace('<li><a href="contact.html">Contact</a></li>',
+                  '<li><a href="contact.html">Contact</a></li><li><a href="sources.html">Data sources</a></li><li><a href="editorial.html">Editorial standards</a></li>')
+    return f
 
 
 def page(title, description, path, body, extra_head='', extra_scripts='', crumbs=None, jsonld=None):
@@ -129,7 +167,7 @@ def page(title, description, path, body, extra_head='', extra_scripts='', crumbs
 <main id="main">
 {body}
 </main>
-{footer()}
+{footer_for_build()}
 <script src="assets/site.js?v={VER}"></script>
 {extra_scripts}
 </body>
@@ -153,7 +191,10 @@ def tv(script, config, height, fallback, extra_style=''):
 def build_all():
     import pages, pages_intel
     out = []
-    all_pages = pages.ALL + (pages_intel.ALL if pages_intel.ENABLED else [])
+    all_pages = pages.ALL
+    if pages_intel.ENABLED:                     # Phase A pages replace same-named pages (staging only)
+        new = {p['path']: p for p in pages_intel.ALL}
+        all_pages = [pages_intel.patch_home(p) if p['path'] == 'index.html' else new.pop(p['path'], p) for p in pages.ALL] + list(new.values())
     OUT.mkdir(exist_ok=True)
     for p in all_pages:
         (OUT / p['path']).write_text(page(p['title'], p['description'], p['path'], p['body'],

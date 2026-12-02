@@ -58,12 +58,21 @@
     return Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
   };
 
+  var WHY = { insufficient_history: 'The source has not published the comparison period',
+              previous_month_missing: 'Previous month not published by the source',
+              no_data: 'Not available yet' };
+  I.why = function (it) {
+    if (!it) return 'Not available yet';
+    if (it.reason && it.reason.indexOf('licence') === 0) return 'Waiting for the provider\u2019s permission';
+    return WHY[it.reason] || 'Not available yet';
+  };
+
   /* one figure as a card: label, value, status badge, observation date, source link */
   I.card = function (it, opt) {
     opt = opt || {};
     if (!it || it.status === 'unavailable' || it.value == null) {
       return '<div class="stat"><div class="stat-l">' + IM.esc(opt.label || (it && it.name) || '') + '</div>' +
-        '<div class="stat-v muted">—</div><div class="stat-s">' + I.badge('unavailable') + ' Not available yet</div></div>';
+        '<div class="stat-v muted">—</div><div class="stat-s">' + I.badge('unavailable') + ' ' + IM.esc(I.why(it)) + '</div></div>';
     }
     var src = it.source_url ? ' · <a class="src" href="' + IM.esc(it.source_url) + '" target="_blank" rel="noopener">Source</a>' : '';
     return '<div class="stat"><div class="stat-l">' + IM.esc(opt.label || it.name) + '</div>' +
@@ -97,12 +106,24 @@
       grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" class="ch-grid"/>' +
         '<text x="' + (L - 8) + '" y="' + (+yy + 4) + '" class="ch-ax" text-anchor="end">' + IM.esc(fmt(v)) + '</text>';
     }
+    function shortDate(t, span) {
+      var dt = new Date(t), m = MON[dt.getUTCMonth()];
+      return span > 400 * 864e5 ? m + ' ' + dt.getUTCFullYear() : dt.getUTCDate() + ' ' + m + (span > 120 * 864e5 ? ' ' + String(dt.getUTCFullYear()).slice(2) : '');
+    }
+    function xTicks() {
+      var n = narrow ? 3 : 5, out = '', span = x1 - x0;
+      for (var k = 0; k < n; k++) {
+        var t = x0 + span * k / (n - 1), anchor = k === 0 ? 'start' : k === n - 1 ? 'end' : 'middle';
+        out += '<line class="ch-tick" x1="' + X(t).toFixed(1) + '" x2="' + X(t).toFixed(1) + '" y1="' + (H - B) + '" y2="' + (H - B + 4) + '"/>' +
+          '<text x="' + X(t).toFixed(1) + '" y="' + (H - 8) + '" class="ch-ax" text-anchor="' + anchor + '">' + IM.esc(shortDate(t, span)) + '</text>';
+      }
+      return out;
+    }
     var d = points.map(function (p, i) { return (i ? 'L' : 'M') + X(xs[i]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('');
     var area = d + 'L' + X(x1).toFixed(1) + ' ' + (H - B) + 'L' + L + ' ' + (H - B) + 'Z';
     el.innerHTML = '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + IM.esc(opt.label || 'Chart') + '">' +
       grid + '<path d="' + area + '" class="ch-area"/><path d="' + d + '" class="ch-line"/>' +
-      '<text x="' + L + '" y="' + (H - 8) + '" class="ch-ax">' + IM.esc(I.date(points[0][0])) + '</text>' +
-      '<text x="' + (W - R) + '" y="' + (H - 8) + '" class="ch-ax" text-anchor="end">' + IM.esc(I.date(points[points.length - 1][0])) + '</text>' +
+      xTicks() +
       '<line class="ch-x" y1="' + T + '" y2="' + (H - B) + '" x1="-10" x2="-10"/><circle class="ch-dot" r="4" cx="-10" cy="-10"/></svg>' +
       '<div class="ch-tip" hidden></div></div>';
     var svg = el.querySelector('svg'), tip = el.querySelector('.ch-tip'), xl = el.querySelector('.ch-x'), dot = el.querySelector('.ch-dot');
@@ -209,6 +230,120 @@
       (ago && ago.values ? line(ago, 'cv-ago') : '') + line(now, 'cv-now') + '</svg></div>' +
       '<div class="cv-key"><span class="cv-k now"></span>' + IM.esc(I.date(now.date)) +
       (ago && ago.values ? ' <span class="cv-k ago"></span>' + IM.esc(I.date(ago.date)) : '') + '</div>';
+  };
+
+  /* ── Live US debt clock ─────────────────────────────────────────────────────────────
+     Estimate = latest official Debt to the Penny total + 90-day average change per second x seconds since
+     the official record date (21:00 UTC). Absolute time, so a page refresh never resets it. Runs fully in the
+     browser; the official data is re-checked every 10 minutes and the clock re-anchors when Treasury publishes. */
+  function digitsHTML(str) {
+    return str.split('').map(function (ch) {
+      return /\d/.test(ch) ? '<span class="dg"><span>' + ch + '</span></span>' : '<span class="sep">' + ch + '</span>';
+    }).join('');
+  }
+  I.debtClock = function (el, opt) {
+    opt = opt || {};
+    var c = null, official = null, timer = null, shown = '';
+    el.classList.add('dclock', opt.compact ? 'dclock-sm' : 'dclock-lg');
+    el.innerHTML = '<div class="dc-label"><span class="dc-live"><i></i>LIVE ESTIMATE</span> Not an official real-time figure</div>' +
+      '<div class="dc-num mono" aria-live="off" role="img"></div><div class="dc-sub"></div>' + (opt.compact ? '' : '<div class="rates dc-rates"></div>');
+    var num = el.querySelector('.dc-num'), sub = el.querySelector('.dc-sub'), rates = el.querySelector('.dc-rates');
+    function valueNow() { return c.anchor_value + c.usd_per_second * (Date.now() / 1000 - c.anchor_ts); }
+    function paint() {
+      var v = Math.round(valueNow()), str = '$' + v.toLocaleString('en-US');
+      num.setAttribute('aria-label', 'Estimated US national debt ' + str);
+      if (str.length !== shown.length) { num.innerHTML = digitsHTML(str); shown = str; return; }
+      var spans = num.children;
+      for (var i = 0; i < str.length; i++) {
+        if (str[i] !== shown[i] && spans[i] && spans[i].classList.contains('dg')) {
+          spans[i].innerHTML = '<span class="roll">' + str[i] + '</span>';
+        }
+      }
+      shown = str;
+    }
+    function render() {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (!c || c.status === 'unavailable') {
+        num.textContent = '—'; sub.innerHTML = I.badge('unavailable') + ' The live estimate is not available right now.'; return;
+      }
+      var offTxt = official && official.value != null ? 'Official total ' + IM.big(official.value) + ' on ' + IM.esc(I.date(official.date)) +
+        ' · <a class="src" href="' + IM.esc(official.source_url) + '" target="_blank" rel="noopener">US Treasury</a>' : '';
+      if (c.status === 'paused') {
+        var why = { insufficient_history: 'not enough history', official_data_stale: 'the official data is out of date',
+                    debt_flat_or_falling: 'the debt is not rising on the 90-day trend (for example during a debt-limit period)' };
+        num.innerHTML = digitsHTML('$' + Math.round(c.anchor_value).toLocaleString('en-US'));
+        sub.innerHTML = I.badge('paused') + ' Paused: ' + IM.esc(why[c.reason] || c.reason) + '. Showing the latest official total. ' + offTxt;
+        if (rates) rates.innerHTML = '';
+        return;
+      }
+      var r = c.usd_per_second;
+      sub.innerHTML = '≈ +' + IM.big(r * 86400) + ' a day, based on the average change from ' + IM.esc(I.date(c.basis_from)) + ' to ' +
+        IM.esc(I.date(c.anchor_date)) + ' (90 days). ' + offTxt;
+      if (rates) {
+        var list = [['second', r], ['minute', r * 60], ['hour', r * 3600], ['day', r * 86400], ['week', r * 604800], ['30 days', r * 2592000]];
+        rates.innerHTML = list.map(function (x) {
+          return '<div><span>Per ' + x[0] + '</span><b class="mono">+' + (x[1] >= 1e9 ? IM.big(x[1]) : '$' + Math.round(x[1]).toLocaleString('en-US')) + '</b></div>';
+        }).join('');
+      }
+      shown = ''; paint(); timer = setInterval(paint, 1000);
+    }
+    function load() {
+      return I.get('/v1/debt').then(function (d) {
+        var nc = d.counter, changed = !c || !nc || nc.anchor_date !== c.anchor_date || nc.status !== c.status;
+        official = (d.official || [])[0] || null;
+        if (changed) { c = nc; render(); }
+        if (opt.onData) opt.onData(d);
+        return d;
+      });
+    }
+    var first = load().catch(function () { c = null; render(); });
+    setInterval(function () { if (!document.hidden) load().catch(function () {}); }, 600000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) load().catch(function () {}); });
+    return first;
+  };
+
+  /* ── Share: branded, timestamped summary image for X and Telegram (made in the browser) ── */
+  I.share = function (title, rows, note) {
+    var W = 1200, H = 675, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var g = cv.getContext('2d'), now = new Date();
+    var grd = g.createRadialGradient(W * 0.75, -100, 50, W * 0.6, H * 0.4, 900);
+    grd.addColorStop(0, '#2a1f0c'); grd.addColorStop(1, '#080604'); g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#c9a84c'; g.fillRect(0, 0, W, 6); g.fillRect(0, H - 6, W, 6);
+    g.font = '800 26px "Space Grotesk", sans-serif'; g.fillStyle = '#c9a84c'; g.fillText('INVESTORMIND', 56, 62);
+    g.font = '500 20px "DM Mono", monospace'; g.fillStyle = '#a3957a'; g.textAlign = 'right';
+    g.fillText(now.toLocaleString('en-GB', { timeZone: 'Asia/Dubai', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' GST', W - 56, 62);
+    g.textAlign = 'left'; g.font = '700 50px "Playfair Display", serif'; g.fillStyle = '#f0ebe0'; g.fillText(title, 56, 140);
+    var y = 210, colW = (W - 112) / 2;
+    rows.slice(0, 6).forEach(function (r, i) {
+      var x = 56 + (i % 2) * colW, yy = y + Math.floor(i / 2) * 130;
+      g.font = '500 19px "DM Mono", monospace'; g.fillStyle = '#a3957a'; g.fillText(r[0].toUpperCase(), x, yy);
+      g.font = '700 46px "Space Grotesk", sans-serif'; g.fillStyle = r[2] === 'estimate' ? '#e8c97a' : '#f0ebe0'; g.fillText(r[1], x, yy + 52);
+      if (r[3]) { g.font = '500 17px "DM Mono", monospace'; g.fillStyle = '#c2b494'; g.fillText(r[3], x, yy + 82); }
+    });
+    g.font = '500 17px "DM Mono", monospace'; g.fillStyle = '#a3957a';
+    g.fillText(note || 'Sources: US Treasury, Federal Reserve via FRED. Estimates are labelled.', 56, H - 40);
+    g.textAlign = 'right'; g.fillStyle = '#c9a84c'; g.font = '700 20px "Space Grotesk", sans-serif'; g.fillText('investormind94.com · @InvestorMind94', W - 56, H - 40);
+    return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); });
+  };
+  I.shareButton = function (btn, build) {
+    btn.addEventListener('click', function () {
+      var spec = build(); if (!spec) return;
+      I.share(spec.title, spec.rows, spec.note).then(function (blob) {
+        var name = 'investormind94-' + spec.slug + '-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '') + '.png';
+        var file = new File([blob], name, { type: 'image/png' });
+        var text = spec.text + ' ' + location.href.split('#')[0] + ' via @InvestorMind94';
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: text }).catch(function () {});
+          return;
+        }
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        var box = btn.parentNode.querySelector('.share-links');
+        if (box) box.innerHTML = 'Image saved. Post it with: <a class="src" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' +
+          encodeURIComponent(text) + '">X</a> · <a class="src" target="_blank" rel="noopener" href="https://t.me/share/url?url=' +
+          encodeURIComponent(location.href.split('#')[0]) + '&text=' + encodeURIComponent(spec.text) + '">Telegram</a>';
+      });
+    });
   };
 
   I.footer = function (el, data) {
