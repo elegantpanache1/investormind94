@@ -34,6 +34,7 @@ if os.environ.get('INTEL_PAGES') == '1':      # Phase A 7-item menu: staging onl
                      ('Pakistan PSX', 'psx.html', 'KSE-100'), ('UAE markets', 'uae.html', 'DFM · ADX'), ('Gold & commodities', 'gold.html', '')]),
         ('Intelligence', [('Intelligence dashboard', 'intelligence.html', ''), ('US debt clock', 'debt-clock.html', 'Live'),
                           ('US debt & fiscal', 'debt.html', ''), ('Fed liquidity & yields', 'liquidity.html', ''),
+                          ('Central bank liquidity', 'central-banks.html', 'New'),
                           ('Macro dashboard', 'macro.html', ''), ('Heatmaps & sectors', 'heatmaps.html', '')]),
         ('News', [('InvestorMind Wire', 'news.html', 'Live'), ('Crypto news', 'news.html#crypto', ''),
                   ('Markets & stocks', 'news.html#markets', ''), ('Economy & Fed', 'news.html#economy', ''),

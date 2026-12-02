@@ -113,9 +113,27 @@
       (fx.rates || []).forEach(function (x) { checkItem('FX', x, x.name); if (x.year_ago) rec('FX', x.id + ' 1-year change', near((x.value / x.year_ago - 1) * 100, x.change_1y_pct, 0.002), x.change_1y_pct + '%'); });
     } catch (e) { rec('Macro', 'snapshot', false, e.message); }
 
+    /* Central banks */
+    try {
+      var cb = await I.get('/v1/centralbanks');
+      (cb.banks || []).forEach(function (b) {
+        if (b.status === 'coming_soon') { rec('Central banks', b.bank + ' shown as Coming Soon (no data)', !(b.items || []).length, b.reason || ''); return; }
+        (b.items || []).forEach(function (x) {
+          checkItem('Central banks', x, x.name);
+          (x.changes || []).forEach(function (c) { if (c.change != null && x.value != null) rec('Central banks', x.id + ' ' + c.period + ' change has a start date', !!c.from_date, c.from_date || 'missing'); });
+        });
+      });
+      var cmb = cb.combined;
+      if (cmb && cmb.value != null) {
+        rec('Central banks', 'combined name is not "G3" or "global"', !/g3|global/i.test(cmb.name), cmb.name);
+        var parts = cmb.components || {}, sum = (parts.fed && parts.fed.usd || 0) + (parts.ecb && parts.ecb.usd || 0);
+        rec('Central banks', 'combined equals Fed + Eurosystem (USD)', near(sum, cmb.value, 0.001), sum.toExponential(4));
+      }
+    } catch (e) { rec('Central banks', 'snapshot', false, e.message); }
+
     /* Charts: every series/period the pages use */
     var charts = ['debt_total', 'fed_assets', 'tga', 'on_rrp', 'bank_reserves', 'm2', 'y_10y', 'y_2y', 'y_30y', 'spread_10y2y', 'spread_10y3m', 'r_10y',
-      'unemployment', 'jobless_claims', 'gdp_growth', 'breakeven_10y', 'housing_starts', 'dollar_broad', 'usd_per_eur', 'jpy_per_usd', 'usd_per_gbp', 'cny_per_usd', 'inr_per_usd'];
+      'unemployment', 'jobless_claims', 'gdp_growth', 'breakeven_10y', 'housing_starts', 'dollar_broad', 'usd_per_eur', 'jpy_per_usd', 'usd_per_gbp', 'cny_per_usd', 'inr_per_usd', 'ecb_total_assets', 'boe_reserves', 'boe_apf_loan'];
     for (var i = 0; i < charts.length; i++) {
       try {
         var hm = await hist(charts[i], 'MAX'), p = hm.points || [];
@@ -134,7 +152,7 @@
     I.TIMEOUT_MS = keep;
 
     /* Pages: load each dashboard and check it finished loading */
-    var pages = ['index.html', 'intelligence.html', 'debt-clock.html', 'debt.html', 'liquidity.html', 'macro.html', 'heatmaps.html', 'markets.html', 'sources.html', 'editorial.html'];
+    var pages = ['index.html', 'intelligence.html', 'debt-clock.html', 'debt.html', 'liquidity.html', 'macro.html', 'heatmaps.html', 'markets.html', 'sources.html', 'editorial.html', 'central-banks.html'];
     for (var j = 0; j < pages.length; j++) await checkPage(pages[j]);
     rec('Summary', 'finished', null, Math.round((performance.now() - t0) / 1000) + ' s');
   }

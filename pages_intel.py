@@ -367,6 +367,15 @@ if _hm:
             '<div class="panel"><div class="panel-body" style="overflow-x:auto"><table class="hm" id="h-rates"><tr><td class="l">Loading…</td></tr></table></div>'
             '<div class="panel-foot"><span>Change in percentage points against the full curve on the date shown. Source: Federal Reserve H.15 via FRED.</span></div></div>',
             'rates-heatmap', ' style="padding-top:18px"') +
+        sec(hd2('Currencies', 'The dollar against major <em>currencies</em>', '<span class="mono muted" id="h-fx-upd" style="font-size:12px"></span>') +
+            '<div class="panel"><div class="panel-body"><div class="hm-tiles" id="h-fx"></div></div>'
+            '<div class="panel-foot"><span>Change in each currency\u2019s value against the US dollar over one year, each on its own latest H.10 date. Source: Federal Reserve H.10 via FRED.</span></div></div>', 'fx-heatmap') +
+        sec(hd2('Central banks', 'Balance sheet <em>changes</em>') +
+            '<div class="panel"><div class="panel-body" style="overflow-x:auto"><table class="hm" id="h-cb"></table></div>'
+            '<div class="panel-foot"><span>Percent change in each item, in its own currency. Sources: Federal Reserve, ECB statistics, Bank of England (OGL v3).</span></div></div>', 'cb-heatmap') +
+        sec(hd2('Economy', 'US indicators vs a <em>year earlier</em>') +
+            '<div class="panel"><div class="panel-body"><div class="hm-tiles" id="h-mac"></div></div>'
+            '<div class="panel-foot"><span>Year-on-year change, each for its own latest month. Source: BLS, BEA and the Federal Reserve via FRED.</span></div></div>', 'macro-heatmap') +
         '<div id="tv-maps" hidden>' + _hm['body'].split('</section>', 1)[1] + '</div>' +
         sec('<p class="note" id="tv-note"></p>', 'tv-status'),
         scripts=_hm.get('scripts', '') + r"""<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};
@@ -377,6 +386,21 @@ I.get('/v1/yields').then(function(y){var n=y.nominal,ch=y.changes||{},ks=['1W','
   ks.map(function(k){var v=ch[k].pp[i];return '<td style="'+col(v)+'">'+(v>=0?'+':'−')+Math.abs(Math.round(v*100))+' bp</td>';}).join('')+'</tr>';});
  $('h-rates').innerHTML=h;$('h-upd').textContent='Curve as of '+I.date(n.date)+' · red = yields up, green = yields down';
 }).catch(function(){I.section('rates-heatmap',false);});
+function tile(lbl,pct,sub,k){return '<div class="hm-tile" style="'+col(k===undefined?-pct/2.5:pct*k)+'"><b>'+IM.esc(lbl)+'</b><span>'+(pct>=0?'+':'−')+Math.abs(pct).toFixed(1)+'%</span><small>'+IM.esc(sub)+'</small></div>';}
+I.get('/v1/fx').then(function(d){var r=(d.rates||[]).filter(function(x){return x.change_1y_pct!=null&&x.unit==='fx';});if(!r.length)throw 0;
+ $('h-fx').innerHTML=r.map(function(x){var inv=/per US dollar/.test(x.name),p=inv?(1/(1+x.change_1y_pct/100)-1)*100:x.change_1y_pct;
+  var cur=x.name.replace(/US dollars? per |\s*per US dollar|\s*\(H\.10\)/g,'');return tile(cur,p,I.date(x.date));}).join('');
+ $('h-fx-upd').textContent='Green = currency stronger against the dollar';
+}).catch(function(){I.section('fx-heatmap',false);});
+I.get('/v1/centralbanks').then(function(d){var rows=[];(d.banks||[]).forEach(function(b){(b.items||[]).forEach(function(x){if(x.status!=='unavailable'&&x.changes)rows.push([b.bank,x]);});});
+ if(!rows.length)throw 0;
+ $('h-cb').innerHTML='<tr><th>Item</th><th>1 week</th><th>1 month</th><th>1 year</th></tr>'+rows.map(function(r){var x=r[1];
+  return '<tr><td class="l">'+IM.esc(x.name.replace(/ \(.*\)$/,''))+'<br><small class="muted mono">'+IM.esc(I.date(x.date))+'</small></td>'+x.changes.map(function(c){
+   return c.status==='unavailable'?'<td class="l muted">—</td>':'<td style="'+col(-c.change_pct/5)+'">'+(c.change_pct>=0?'+':'−')+Math.abs(c.change_pct).toFixed(1)+'%</td>';}).join('')+'</tr>';}).join('');
+}).catch(function(){I.section('cb-heatmap',false);});
+I.get('/v1/macro').then(function(d){var L=[].concat(d.inflation||[],(d.growth||[]).slice(2,3)).filter(function(x){return x&&x.status!=='unavailable'&&x.value!=null;});if(!L.length)throw 0;
+ $('h-mac').innerHTML=L.map(function(x){return tile(x.name.replace(', y/y',''),x.value,I.date(x.date,'monthly'),0.12);}).join('');
+}).catch(function(){I.section('macro-heatmap',false);});
 /* TradingView maps appear only when the licensing register says permitted (staging shows them, marked) */
 I.get('/v1/sources').then(function(d){var tv=(d.providers||[]).filter(function(p){return p.id==='tradingview';})[0];
  var ok=tv&&tv.status==='verified',box=$('tv-maps');
@@ -438,3 +462,46 @@ if _b.STAGING:
             '<div class="panel" style="margin-top:14px"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Area</th><th>Check</th><th>Result</th><th>Detail</th></tr></thead>'
             '<tbody id="st-rows"></tbody></table></div></div>', 'selftest', ' style="padding-top:18px"'),
         scripts='<script src="assets/selftest.js?v=1"></script>')
+
+
+# ── Central bank liquidity ────────────────────────────────
+SOON = ('<div class="stat soon-card"><div class="stat-l">{0}</div><div class="stat-s"><span class="soon">Coming soon</span> {1}</div></div>')
+add('central-banks.html', 'Central Bank Liquidity — Fed, ECB and Bank of England Balance Sheets | InvestorMind94',
+    'Federal Reserve, Eurosystem and Bank of England balance sheets from the central banks themselves: weekly, monthly '
+    'and yearly changes, US dollar conversions and source dates.',
+    page_hd('Intelligence', 'Central bank <em>liquidity</em>',
+            'How much the major central banks hold, and how fast it is changing. Each figure comes from the bank itself, with its own date; dollar conversions are our calculation.',
+            'Central bank liquidity') +
+    sec(hd2('Combined', 'Fed + Eurosystem <em>total assets</em>', '<span class="mono muted" id="cb-upd" style="font-size:12px"></span>') +
+        '<div class="grid2"><div class="stat" id="cb-comb"><div class="stat-s">Loading official data…</div></div>'
+        '<div class="stat"><div class="stat-l">What this is</div><div class="stat-s" id="cb-method" style="line-height:1.6"></div></div></div>',
+        'cb-combined', ' style="padding-top:18px"') +
+    sec(hd2('By central bank', 'Balance sheets &amp; <em>changes</em>') + f'<div id="cb-banks">{LOADING}</div>', 'cb-banks-sec') +
+    sec(hd2('History', 'Balance sheets <em>over time</em>') + '<div class="panel"><div class="panel-body" id="cb-hist"></div></div>', 'cb-history') +
+    sec('<p class="method" id="cb-foot"></p>'),
+    scripts='<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};' + SWITCH_JS + r"""
+var CUR={usd:'$',eur:'€',gbp:'£'};
+function money(v,u){if(v==null)return '—';var a=Math.abs(v),s=CUR[u]||'';return (v<0?'−':'')+s+(a>=1e12?(a/1e12).toFixed(2)+'T':a>=1e9?(a/1e9).toFixed(1)+'B':(a/1e6).toFixed(0)+'M');}
+function chg(c,u){if(!c||c.status==='unavailable')return '<td class="r muted">—</td>';var up=c.change>=0;
+ return '<td class="r mono '+(up?'up':'dn')+'" title="vs '+IM.esc(I.date(c.from_date))+'">'+(up?'+':'')+money(c.change,u)+'<br><small>'+(up?'+':'')+c.change_pct.toFixed(2)+'%</small></td>';}
+I.get('/v1/centralbanks').then(function(d){
+ var cmb=d.combined;
+ if(cmb&&cmb.status!=='unavailable'){var c=cmb.components;
+  $('cb-comb').innerHTML='<div class="stat-l">Fed + Eurosystem total assets '+I.badge('derived')+'</div><div class="stat-v">'+money(cmb.value,'usd')+'</div>'+
+   '<div class="stat-s">Fed '+money(c.fed.usd,'usd')+' ('+IM.esc(I.date(c.fed.date))+') + Eurosystem '+money(c.ecb.eur,'eur')+' = '+money(c.ecb.usd,'usd')+' ('+IM.esc(I.date(c.ecb.date))+', at $'+c.ecb.fx.toFixed(4)+' per euro on '+IM.esc(I.date(c.ecb.fx_date))+')</div>';
+  $('cb-method').textContent=cmb.method;$('cb-upd').textContent='Not a measure of global liquidity';
+ }else I.section('cb-combined',false);
+ var h='';(d.banks||[]).forEach(function(b){
+  if(b.status==='coming_soon'){h+='<div class="cb-row">'+SOONH(b.bank,b.reason)+'</div>';return;}
+  var rows=(b.items||[]).filter(function(x){return x.status!=='unavailable';});
+  if(!rows.length){h+='<div class="cb-row"><div class="stat"><div class="stat-l">'+IM.esc(b.bank)+'</div><div class="stat-s">'+I.badge('unavailable')+' Temporarily unavailable</div></div></div>';return;}
+  h+='<div class="panel cb-row"><div class="panel-hd"><div class="panel-title">'+IM.esc(b.bank)+'</div><span class="mono muted" style="font-size:12px">'+IM.esc(b.source_note)+'</span></div><div class="tbl-wrap"><table class="tbl">'+
+   '<thead><tr><th>Item</th><th class="r">Latest</th><th class="r">In US dollars</th><th class="r">1 week</th><th class="r">1 month</th><th class="r">1 year</th><th>Status</th></tr></thead><tbody>'+
+   rows.map(function(x){return '<tr><td>'+IM.esc(x.name)+'<br><small class="muted mono">'+IM.esc(I.date(x.date))+' · <a class="src" href="'+IM.esc(x.source_url)+'" target="_blank" rel="noopener">Source</a></small></td>'+
+    '<td class="r mono">'+money(x.value,x.unit)+'</td><td class="r mono">'+(x.usd?money(x.usd.usd,'usd')+(x.usd.fx?'<br><small class="muted">at '+x.usd.fx.toFixed(4)+', '+IM.esc(I.date(x.usd.fx_date))+'</small>':''):'—')+'</td>'+
+    chg(x.changes[0],x.unit)+chg(x.changes[1],x.unit)+chg(x.changes[2],x.unit)+'<td>'+I.badge(x.status)+'</td></tr>';}).join('')+'</tbody></table></div></div>';});
+ $('cb-banks').innerHTML=h;I.footer($('cb-foot'),d);
+}).catch(function(){I.waiting($('cb-banks'));I.section('cb-combined',false);});
+function SOONH(n,r){return '<div class="stat soon-card"><div class="stat-l">'+IM.esc(n)+'</div><div class="stat-s"><span class="soon">Coming soon</span> '+IM.esc(r)+'</div></div>';}
+sw($('cb-hist'),[['fed_assets','Fed total assets','Federal Reserve H.4.1 via FRED'],['ecb_total_assets','Eurosystem total assets','ECB statistics'],['boe_reserves','BoE reserve balances','Bank of England'],['boe_apf_loan','BoE APF loan','Bank of England']],'fed_assets','cb-history');
+})();</script>""")
