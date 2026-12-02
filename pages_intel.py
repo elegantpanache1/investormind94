@@ -68,9 +68,9 @@ I.get('/v1/debt').then(function(d){
  $('d-official').innerHTML=I.card(o[0],{label:'Total public debt',short:false})+I.card(o[1],{label:'Held by the public'})+I.card(o[2],{label:'Intragovernmental holdings'});
  I.counter($('d-counter'),d.counter);if(o[0]&&o[0].date)$('d-upd').textContent='Official data as of '+I.date(o[0].date);
  I.section('debt',I.has(o));
- var r=d.ratios||[];
+ var r=d.ratios||[];if(r[1]&&!r[1].date&&r[1].debt_date)r[1].date=r[1].debt_date;
  $('d-ratios').innerHTML=I.card(r[0],{label:'Debt-to-GDP (official, quarterly)'})+
-  I.card(r[1],{label:'Debt-to-GDP (latest debt ÷ latest GDP)',fmt:function(v){return v.toFixed(1)+'%';},note:r[1]&&r[1].gdp_quarter?'GDP: '+IM.esc(I.date(r[1].gdp_quarter,'quarterly')):''})+
+  I.card(r[1],{label:'Debt-to-GDP (latest debt ÷ latest GDP)',dateLabel:'Debt as of',fmt:function(v){return v.toFixed(1)+'%';},note:r[1]&&r[1].gdp_quarter?'GDP: '+IM.esc(I.date(r[1].gdp_quarter,'quarterly')):''})+
   I.card(r[2],{label:'Debt per person',short:false});
  I.section('ratios',I.has(r));
  var f=d.fiscal_month||[];
@@ -80,7 +80,7 @@ I.get('/v1/debt').then(function(d){
  I.section('auctions',(d.auctions_recent||[]).length+(d.auctions_upcoming||[]).length>0);
  var ar=d.auctions_recent||[];if(ar.length){var age=(Date.now()-Date.parse(ar[0].date+'T00:00:00Z'))/864e5;
   if(age>21)$('a-note').innerHTML=I.badge('stale')+' Treasury’s auction dataset has not published results after '+IM.esc(I.date(ar[0].date))+'. Shown as published.';}
- if(!(d.auctions_upcoming||[]).length)$('a-next').closest('.panel').hidden=true;
+ if(!(d.auctions_upcoming||[]).length){var pn=$('a-next').closest('.panel');pn.hidden=true;pn.parentNode.style.gridTemplateColumns='1fr';}
  var names={mts_receipts:'Receipts',mts_outlays:'Outlays',mts_deficit:'Deficit (positive = deficit)',interest_expense:'Interest expense'},y=d.fiscal_ytd||{},h='',fy='';
  Object.keys(names).forEach(function(k){var x=y[k];if(!x)return;
   if(x.status==='derived'){fy=x.fiscal_year;h+='<tr><td>'+names[k]+'</td><td class="r mono">'+IM.big(x.value)+'</td><td class="mono">'+IM.esc(I.date(x.from,'monthly'))+' – '+IM.esc(I.date(x.to,'monthly'))+'</td><td>'+I.badge('derived')+'</td></tr>';}
