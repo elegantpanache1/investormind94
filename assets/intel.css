@@ -1,0 +1,90 @@
+/* InvestorMind94 — intelligence pages (loaded only on those pages) */
+.dstat{display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--rule2);vertical-align:1px}
+.dstat-actual{color:var(--up);border-color:rgba(74,222,128,.45)}
+.dstat-derived{color:var(--gold2);border-color:var(--gold3)}
+.dstat-estimated,.dstat-paused{color:#e0a548;border-color:rgba(224,165,72,.55)}
+.dstat-stale,.dstat-delayed{color:#e0a548;border-color:rgba(224,165,72,.55);border-style:dashed}
+.dstat-unavailable{color:var(--muted);border-style:dashed}
+a.src{color:var(--gold);text-decoration:none}a.src:hover{color:var(--gold2);text-decoration:underline}
+.stat .stat-s+.stat-s{margin-top:6px}
+.counter{font-size:clamp(20px,3.2vw,30px)}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.ch-grid{stroke:var(--rule2);stroke-width:1}
+.ch-ax{fill:var(--muted);font:500 11px var(--mono)}
+.ch-line{fill:none;stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke}
+.ch-area{fill:rgba(201,168,76,.09)}
+.ch-x{stroke:var(--gold3);stroke-dasharray:3 3}
+.ch-dot{fill:var(--gold2)}
+.ch-tip{position:absolute;top:4px;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--gold3);border-radius:8px;padding:5px 9px;font:500 12px var(--mono);white-space:nowrap;pointer-events:none}
+.chart-empty{padding:48px 0;text-align:center;font:500 12px var(--mono);color:var(--muted)}
+.per{margin-bottom:12px}
+.per button{font:600 11px var(--mono);letter-spacing:.06em;padding:6px 11px;border-radius:999px;border:1px solid var(--rule2);background:none;color:var(--muted2);cursor:pointer}
+.per button.on,.per button:hover{border-color:var(--gold3);color:var(--gold2)}
+.method{font:500 12px/1.6 var(--mono);color:var(--muted)}
+.tbl td.r,.tbl th.r{text-align:right}
+.cv-now{fill:none;stroke:var(--gold);stroke-width:2.2;vector-effect:non-scaling-stroke}.cv-now-pt{fill:var(--gold2)}
+.cv-ago{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}.cv-ago-pt{fill:var(--muted)}
+.cv-key{margin-top:8px;font:500 12px var(--mono);color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cv-k{display:inline-block;width:18px;height:0;border-top:2px solid var(--gold)}.cv-k.ago{border-top:2px dashed var(--muted)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sw button{font:600 11px var(--mono);padding:6px 11px;border-radius:8px;border:1px solid var(--rule2);background:none;color:var(--muted2);cursor:pointer}
+.sw button.on,.sw button:hover{border-color:var(--gold3);color:var(--gold2)}
+.per button:disabled{opacity:.35;cursor:not-allowed}.per button:disabled:hover{border-color:var(--rule2);color:var(--muted2)}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.rates div{border:1px solid var(--rule2);border-radius:10px;padding:8px 10px}.rates span{display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rates b{display:block;margin-top:3px;font-size:14px;color:var(--gold2)}
+.stage-hide{margin-bottom:10px;padding:6px 10px;border:1px dashed #7a1c1c;border-radius:8px;font:500 11px var(--mono);color:#e08a8a}
+@media(max-width:520px){.rates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* debt clock */
+.dclock .dc-label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:500 12px var(--mono);color:var(--muted2);letter-spacing:.04em}
+.dc-live{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--mono);letter-spacing:.14em;color:#0b0805;background:var(--gold);padding:4px 9px;border-radius:999px}
+.dc-live i{width:7px;height:7px;border-radius:50%;background:#7a1c1c;animation:dcpulse 1.4s infinite}
+@keyframes dcpulse{50%{opacity:.25}}
+.dc-num{display:flex;flex-wrap:nowrap;font-weight:700;color:var(--gold2);letter-spacing:-.01em;margin:10px 0 8px;line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 0 28px rgba(201,168,76,.18)}
+.dclock-lg .dc-num{font-size:clamp(30px,6.2vw,78px)}
+.dclock-sm .dc-num{font-size:clamp(22px,3.4vw,34px)}
+.dc-num .dg{display:inline-block;overflow:hidden;height:1.05em}
+.dc-num .dg>span{display:inline-block}
+.dc-num .roll{animation:dcroll .28s ease-out}
+.dc-num .sep{color:var(--gold3)}
+@keyframes dcroll{from{transform:translateY(-70%);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.dc-num .roll,.dc-live i{animation:none}}
+.dc-sub{font:500 13px/1.6 var(--mono);color:var(--muted2)}
+.dc-rates{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:900px){.dc-rates{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.dc-rates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dc-hero{background:radial-gradient(ellipse at 70% -20%,rgba(201,168,76,.16),transparent 60%),var(--card);border:1px solid var(--gold3);border-radius:18px;padding:clamp(18px,3vw,34px)}
+.ch-tick{stroke:var(--rule2)}
+/* readability */
+.stat .stat-s{font-size:12.5px;color:var(--muted2);line-height:1.55}
+.stat-l{font-size:11px}
+.note,.method{font-size:12.5px;color:var(--muted2)}
+.chg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.chg-grid{grid-template-columns:1fr}}
+.share-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.share-links{font:500 12.5px var(--mono);color:var(--muted2)}
+.sec.tight{padding-top:8px}
+.ilinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ilinks a{display:block;padding:14px 16px;border:1px solid var(--rule2);border-radius:12px;background:var(--card);color:var(--fg);text-decoration:none}
+.ilinks a:hover{border-color:var(--gold3)}
+.ilinks small{display:block;margin-top:4px;font:500 12px var(--mono);color:var(--muted2)}
+.hm{width:100%;border-collapse:separate;border-spacing:3px;font:500 13px var(--mono)}
+.hm th{color:var(--muted2);font-weight:500;padding:6px;text-align:center}
+.hm th:first-child{text-align:left}
+.hm td{text-align:center;padding:10px 6px;border-radius:6px;color:#f7f1e3}
+.hm td.l{background:none;text-align:left;color:var(--fg)}
+.prose{max-width:72ch}.prose h2{font:700 24px var(--serif);margin:26px 0 8px}.prose p,.prose li{color:var(--muted2);line-height:1.7;margin-top:8px}.prose ul{padding-left:20px}
+.dc-prec{margin-top:8px;font:500 12px/1.5 var(--mono);color:var(--muted)}
+.cb-row{margin-bottom:16px}.soon-card{padding:12px 14px}.soon-card .stat-s{margin-top:6px}
+.hm-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.hm-tile{border-radius:8px;padding:12px 10px;color:#f7f1e3;display:flex;flex-direction:column;gap:3px}
+.hm-tile b{font:600 13px var(--sans)}.hm-tile span{font:700 18px var(--mono)}.hm-tile small{font:500 11px var(--mono);opacity:.85}
+
+/* production: the page body appears in one step once every data request has settled (no layout shift).
+   Until then sections are invisible and out of the flow but keep their real width, so charts are drawn at the
+   right size for the screen; the footer waits too, so nothing visible moves when the content appears. */
+html[data-intel-mode="production"]:not(.intel-done) main > section:not(.page-hd){visibility:hidden;position:absolute;left:0;right:0}
+html[data-intel-mode="production"]:not(.intel-done) .foot{visibility:hidden}
+a.src{text-decoration:underline;text-underline-offset:2px}

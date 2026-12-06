@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Investment Tools — PSX Projector &amp; US Debt Tracker | InvestorMind94</title>
-<script src="assets/analytics.js?v=1" defer></script>
+<script src="assets/analytics.js?v=3" defer></script>
 <meta name="description" content="Free investor tools: the PSX portfolio projector (financial freedom calculator) and a live US national debt tracker.">
-<link rel="canonical" href="https://investormind94.com/tools.html">
+<link rel="canonical" href="https://investormind94.com/tools">
 <meta property="og:site_name" content="InvestorMind94">
 <meta property="og:title" content="Free Investment Tools — PSX Projector &amp; US Debt Tracker | InvestorMind94">
 <meta property="og:description" content="Free investor tools: the PSX portfolio projector (financial freedom calculator) and a live US national debt tracker.">
-<meta property="og:url" content="https://investormind94.com/tools.html">
+<meta property="og:url" content="https://investormind94.com/tools">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://investormind94.com/og-image-v3.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
 <link rel="preconnect" href="https://investormind94-bot-production.up.railway.app">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 
 <style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 @keyframes tickRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -39,7 +39,7 @@
 .tool-panel.full{grid-column:span 2}
 .tool-badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:16px;display:inline-block}
 .badge-live{background:rgba(74,222,128,.12);color:var(--up)}
-.badge-soon{background:rgba(122,110,88,.12);color:var(--muted);border:1px solid var(--rule2)}
+.badge-soon{background:rgba(122,110,88,.12);color:#cbbd96;border:1px solid var(--rule2)}
 .tool-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:8px}
 .tool-desc{font-size:13px;color:var(--muted2);line-height:1.7;margin-bottom:24px}
 /* CALCULATOR */
@@ -72,10 +72,10 @@
 .proj-table tr.ff-row td{background:rgba(201,168,76,.06);color:var(--gold);font-weight:700}
 .proj-table tr:hover td{background:var(--bg2)}
 /* COMING SOON TOOLS */
-.soon-panel{opacity:.6}
+.soon-panel{opacity:.85}
 .soon-preview{background:var(--bg3);border:1px solid var(--rule);padding:24px;text-align:center}
 .soon-icon{font-size:32px;margin-bottom:12px}
-.soon-text{font-size:12px;color:var(--muted);font-style:italic}
+.soon-text{font-size:12px;color:var(--muted2);font-style:italic}
 /* DROPDOWN */
 .dd-item{display:flex;align-items:center;gap:12px;padding:11px 16px;text-decoration:none;color:var(--fg);border-bottom:1px solid var(--rule);transition:background .15s;cursor:pointer}
 .dd-item:last-child{border-bottom:none}
@@ -96,8 +96,8 @@
 <div class="status" role="status" aria-label="Market hours"><div class="wrap"><span id="status-items"></span><span class="st-clock mono" id="status-clock"></span></div></div>
 <header class="nav">
 <div class="wrap nav-row">
-<a class="logo" href="index.html" aria-label="InvestorMind94 home"><span class="im">Investor</span><span class="m">Mind</span><sup>94</sup></a>
-<nav aria-label="Main"><ul class="menu"><li><button type="button" aria-expanded="false" aria-haspopup="true">Markets<span class="chev"></span></button><div class="dd"><a href="markets.html">Global overview</a><a href="crypto.html">Cryptocurrency</a><a href="stocks.html">US stocks</a><a href="psx.html">Pakistan PSX<small>KSE-100</small></a><a href="uae.html">UAE markets<small>DFM · ADX</small></a><a href="gold.html">Gold & commodities</a><a href="forex.html">Forex</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">News<span class="chev"></span></button><div class="dd"><a href="news.html">InvestorMind Wire<small>Live</small></a><a href="news.html#crypto">Crypto news</a><a href="news.html#markets">Markets & stocks</a><a href="news.html#economy">Economy & Fed</a><a href="news.html#geopolitics">Geopolitics</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">Research<span class="chev"></span></button><div class="dd"><a href="macro.html">Macro intelligence</a><a href="macro.html#fed">Federal Reserve odds</a><a href="macro.html#odds">Prediction markets</a><a href="analysis.html">Market analysis</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">Tools<span class="chev"></span></button><div class="dd"><a href="heatmaps.html">Heatmaps</a><a href="screener.html">Asset screener</a><a href="tools.html">Financial calculators</a></div></li><li><a href="calendar.html">Calendar</a></li></ul></nav>
+<a class="logo" href="/" aria-label="InvestorMind94 home"><span class="im">Investor</span><span class="m">Mind</span><sup>94</sup></a>
+<nav aria-label="Main"><ul class="menu"><li><button type="button" aria-expanded="false" aria-haspopup="true">Markets<span class="chev"></span></button><div class="dd"><a href="/markets">Global overview</a><a href="/crypto">Cryptocurrency</a><a href="/stocks">US stocks</a><a href="/psx">Pakistan PSX<small>KSE-100</small></a><a href="/uae">UAE markets<small>DFM · ADX</small></a><a href="/gold">Gold & commodities</a><a href="/forex">Forex</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">News<span class="chev"></span></button><div class="dd"><a href="/news">InvestorMind Wire<small>Live</small></a><a href="/news#crypto">Crypto news</a><a href="/news#markets">Markets & stocks</a><a href="/news#economy">Economy & Fed</a><a href="/news#geopolitics">Geopolitics</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">Research<span class="chev"></span></button><div class="dd"><a href="/macro">Macro intelligence</a><a href="/intelligence">Intelligence dashboard</a><a href="/debt-clock">US Debt Clock</a><a href="/macro#fed">Federal Reserve odds</a><a href="/macro#odds">Prediction markets</a><a href="/analysis">Market analysis</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">Tools<span class="chev"></span></button><div class="dd"><a href="/heatmaps">Heatmaps</a><a href="/screener">Asset screener</a><a href="/tools">Financial calculators</a></div></li><li><a href="/calendar">Calendar</a></li></ul></nav>
 <div class="nav-cta"><button class="icon-btn" type="button" data-open-search aria-label="Search markets (press /)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
 <a class="icon-btn" href="https://t.me/investormind_94" target="_blank" rel="noopener" aria-label="Join our Telegram channel" title="Telegram @investormind_94"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg></a>
 <a class="btn btn-gold" href="https://x.com/InvestorMind94" target="_blank" rel="noopener">Follow on 𝕏</a></div>
@@ -105,7 +105,7 @@
 <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>
 </div>
 <div class="ticker" aria-label="Live prices"><div class="ticker-track" id="ticker-track"><span class="tk">Loading live prices…</span></div></div>
-<div class="mnav" id="mnav"><details><summary>Markets</summary><a href="markets.html">Global overview</a><a href="crypto.html">Cryptocurrency</a><a href="stocks.html">US stocks</a><a href="psx.html">Pakistan PSX</a><a href="uae.html">UAE markets</a><a href="gold.html">Gold & commodities</a><a href="forex.html">Forex</a></details><details><summary>News</summary><a href="news.html">InvestorMind Wire</a><a href="news.html#crypto">Crypto news</a><a href="news.html#markets">Markets & stocks</a><a href="news.html#economy">Economy & Fed</a><a href="news.html#geopolitics">Geopolitics</a></details><details><summary>Research</summary><a href="macro.html">Macro intelligence</a><a href="macro.html#fed">Federal Reserve odds</a><a href="macro.html#odds">Prediction markets</a><a href="analysis.html">Market analysis</a></details><details><summary>Tools</summary><a href="heatmaps.html">Heatmaps</a><a href="screener.html">Asset screener</a><a href="tools.html">Financial calculators</a></details><details><summary>Calendar</summary><a href="calendar.html">Economic calendar</a></details>
+<div class="mnav" id="mnav"><details><summary>Markets</summary><a href="/markets">Global overview</a><a href="/crypto">Cryptocurrency</a><a href="/stocks">US stocks</a><a href="/psx">Pakistan PSX</a><a href="/uae">UAE markets</a><a href="/gold">Gold & commodities</a><a href="/forex">Forex</a></details><details><summary>News</summary><a href="/news">InvestorMind Wire</a><a href="/news#crypto">Crypto news</a><a href="/news#markets">Markets & stocks</a><a href="/news#economy">Economy & Fed</a><a href="/news#geopolitics">Geopolitics</a></details><details><summary>Research</summary><a href="/macro">Macro intelligence</a><a href="/intelligence">Intelligence dashboard</a><a href="/debt-clock">US Debt Clock</a><a href="/macro#fed">Federal Reserve odds</a><a href="/macro#odds">Prediction markets</a><a href="/analysis">Market analysis</a></details><details><summary>Tools</summary><a href="/heatmaps">Heatmaps</a><a href="/screener">Asset screener</a><a href="/tools">Financial calculators</a></details><details><summary>Calendar</summary><a href="/calendar">Economic calendar</a></details>
 <a class="mnav-x" href="https://x.com/InvestorMind94" target="_blank" rel="noopener">Follow @InvestorMind94 on 𝕏 ↗</a>
 <a class="mnav-x" href="https://t.me/investormind_94" target="_blank" rel="noopener">Join @investormind_94 on Telegram ↗</a></div>
 </header>
@@ -113,7 +113,7 @@
 <input id="search-in" type="search" placeholder="Search markets, coins, stocks, pages…" autocomplete="off" aria-label="Search">
 <div class="search-res" id="search-res"></div><div class="search-hint">Press Esc to close · / to open</div></div></div>
 <main id="main">
-<section class="page-hd"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Calculators</div><div class="eyebrow">Tools</div><h1>Investor <em>toolkit</em></h1><p>Practical calculators to plan your investing — more tools are on the way.</p></div></section><!-- TOOLS -->
+<section class="page-hd"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Calculators</div><div class="eyebrow">Tools</div><h1>Investor <em>toolkit</em></h1><p>Practical calculators to plan your investing — more tools are on the way.</p></div></section><!-- TOOLS -->
 <div class="tools-area">
 <div class="tools-grid" id="coming-soon">
 
@@ -133,7 +133,7 @@
             <span class="input-val" id="lbl-portfolio">Rs 500,000</span>
           </div>
           <div class="range-row">
-            <input class="calc-range" type="range" id="r-portfolio" min="0" max="10000000" step="50000" value="500000" oninput="syncInput('portfolio',this.value)">
+            <input class="calc-range" type="range" id="r-portfolio" aria-label="Current portfolio (PKR)" min="0" max="10000000" step="50000" value="500000" oninput="syncInput('portfolio',this.value)">
             <input class="calc-input" type="number" id="i-portfolio" value="500000" oninput="syncRange('portfolio',this.value)" placeholder="PKR">
           </div>
         </div>
@@ -144,7 +144,7 @@
             <span class="input-val" id="lbl-monthly">Rs 25,000</span>
           </div>
           <div class="range-row">
-            <input class="calc-range" type="range" id="r-monthly" min="0" max="500000" step="5000" value="25000" oninput="syncInput('monthly',this.value)">
+            <input class="calc-range" type="range" id="r-monthly" aria-label="Monthly investment (PKR)" min="0" max="500000" step="5000" value="25000" oninput="syncInput('monthly',this.value)">
             <input class="calc-input" type="number" id="i-monthly" value="25000" oninput="syncRange('monthly',this.value)" placeholder="PKR">
           </div>
         </div>
@@ -155,7 +155,7 @@
             <span class="input-val" id="lbl-return">18%</span>
           </div>
           <div class="range-row">
-            <input class="calc-range" type="range" id="r-return" min="5" max="50" step="0.5" value="18" oninput="syncInput('return',this.value)">
+            <input class="calc-range" type="range" id="r-return" aria-label="Expected annual return (%)" min="5" max="50" step="0.5" value="18" oninput="syncInput('return',this.value)">
             <input class="calc-input" type="number" id="i-return" value="18" oninput="syncRange('return',this.value)" placeholder="%">
           </div>
         </div>
@@ -166,7 +166,7 @@
             <span class="input-val" id="lbl-target">Rs 10,000,000</span>
           </div>
           <div class="range-row">
-            <input class="calc-range" type="range" id="r-target" min="1000000" max="100000000" step="500000" value="10000000" oninput="syncInput('target',this.value)">
+            <input class="calc-range" type="range" id="r-target" aria-label="Target amount (PKR)" min="1000000" max="100000000" step="500000" value="10000000" oninput="syncInput('target',this.value)">
             <input class="calc-input" type="number" id="i-target" value="10000000" oninput="syncRange('target',this.value)" placeholder="PKR">
           </div>
         </div>
@@ -177,7 +177,7 @@
             <span class="input-val" id="lbl-div">8%</span>
           </div>
           <div class="range-row">
-            <input class="calc-range" type="range" id="r-div" min="0" max="20" step="0.5" value="8" oninput="syncInput('div',this.value)">
+            <input class="calc-range" type="range" id="r-div" aria-label="Dividend yield (%)" min="0" max="20" step="0.5" value="8" oninput="syncInput('div',this.value)">
             <input class="calc-input" type="number" id="i-div" value="8" oninput="syncRange('div',this.value)" placeholder="%">
           </div>
         </div>
@@ -404,17 +404,17 @@
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-grid">
-<div class="foot-brand"><a class="logo" href="index.html"><span class="im">Investor</span><span class="m">Mind</span><sup>94</sup></a>
+<div class="foot-brand"><a class="logo" href="/"><span class="im">Investor</span><span class="m">Mind</span><sup>94</sup></a>
 <p class="foot-tag">Macro, crypto, gold, PSX and UAE market intelligence. Based in Dubai, UAE.</p></div>
-<div><h4>Markets</h4><ul><li><a href="markets.html">Global overview</a></li><li><a href="crypto.html">Crypto</a></li><li><a href="stocks.html">US stocks</a></li><li><a href="psx.html">Pakistan PSX</a></li><li><a href="uae.html">UAE markets</a></li><li><a href="gold.html">Gold &amp; commodities</a></li><li><a href="forex.html">Forex</a></li></ul></div>
-<div><h4>News &amp; research</h4><ul><li><a href="news.html">InvestorMind Wire</a></li><li><a href="macro.html">Macro intelligence</a></li><li><a href="analysis.html">Market analysis</a></li><li><a href="calendar.html">Economic calendar</a></li><li><a href="heatmaps.html">Heatmaps</a></li><li><a href="screener.html">Asset screener</a></li><li><a href="tools.html">Calculators</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://x.com/InvestorMind94" target="_blank" rel="noopener">X / Twitter</a></li><li><a href="https://t.me/investormind_94" target="_blank" rel="noopener">Telegram</a></li></ul></div>
-<div><h4>Legal</h4><ul><li><a href="disclaimer.html">Financial disclaimer</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li></ul></div>
+<div><h4>Markets</h4><ul><li><a href="/markets">Global overview</a></li><li><a href="/crypto">Crypto</a></li><li><a href="/stocks">US stocks</a></li><li><a href="/psx">Pakistan PSX</a></li><li><a href="/uae">UAE markets</a></li><li><a href="/gold">Gold &amp; commodities</a></li><li><a href="/forex">Forex</a></li></ul></div>
+<div><h4>News &amp; research</h4><ul><li><a href="/news">InvestorMind Wire</a></li><li><a href="/macro">Macro intelligence</a></li><li><a href="/intelligence">Intelligence dashboard</a></li><li><a href="/debt-clock">US Debt Clock</a></li><li><a href="/analysis">Market analysis</a></li><li><a href="/calendar">Economic calendar</a></li><li><a href="/heatmaps">Heatmaps</a></li><li><a href="/screener">Asset screener</a></li><li><a href="/tools">Calculators</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/methodology">Methodology &amp; Transparency</a></li><li><a href="https://x.com/InvestorMind94" target="_blank" rel="noopener">X / Twitter</a></li><li><a href="https://t.me/investormind_94" target="_blank" rel="noopener">Telegram</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="/disclaimer">Financial disclaimer</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of use</a></li></ul></div>
 </div>
 <div class="foot-bot"><span>© <span id="year">2026</span> InvestorMind94 · Operated by Arslan Ali Online Seller, Dubai, UAE</span>
-<p>Not financial advice — see our <a href="disclaimer.html" style="color:inherit">disclaimer</a>. Crypto prices from Binance (USDT) and CoinGecko; other prices from Yahoo Finance and may be delayed. Charts by TradingView.</p></div>
+<p>Not financial advice — see our <a href="/disclaimer" style="color:inherit">disclaimer</a>. Crypto prices from Binance (USDT) and CoinGecko; other prices from Yahoo Finance and may be delayed. Charts by TradingView.</p></div>
 </div></footer>
-<script src="assets/site.js?v=7"></script>
+<script src="assets/site.js?v=8"></script>
 
 
 <script>

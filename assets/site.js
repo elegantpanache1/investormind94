@@ -71,10 +71,10 @@
   };
 
   /* ── shared market data (one request per page) ── */
-  IM.LINKS = { btc: 'crypto.html', eth: 'crypto.html', gold: 'gold.html', silver: 'gold.html', oil: 'gold.html', brent: 'gold.html',
-    sp500: 'stocks.html', nasdaq: 'stocks.html', dow: 'stocks.html', vix: 'stocks.html', kse100: 'psx.html',
-    us10y: 'macro.html', us30y: 'macro.html', dxy: 'forex.html', eurusd: 'forex.html', gbpusd: 'forex.html',
-    usdjpy: 'forex.html', usdpkr: 'forex.html', usdaed: 'forex.html', usdinr: 'forex.html' };
+  IM.LINKS = { btc: '/crypto', eth: '/crypto', gold: '/gold', silver: '/gold', oil: '/gold', brent: '/gold',
+    sp500: '/stocks', nasdaq: '/stocks', dow: '/stocks', vix: '/stocks', kse100: '/psx',
+    us10y: '/macro', us30y: '/macro', dxy: '/forex', eurusd: '/forex', gbpusd: '/forex',
+    usdjpy: '/forex', usdpkr: '/forex', usdaed: '/forex', usdinr: '/forex' };
   var mkPromise = null;
   IM.markets = function (fresh) {
     if (!mkPromise || fresh) mkPromise = IM.getJSON('/api/markets.json');
@@ -84,11 +84,14 @@
     var up = (m.change_bps != null ? m.change_bps : (m.change_pct || 0)) >= 0, src = (m.source || '').split(' (')[0];
     var st = m.status === '24/7' ? '<span class="mk-st always"><i></i>24/7</span>'
       : '<span class="mk-st ' + (m.status === 'open' ? 'open' : '') + '"><i></i>' + (m.status === 'open' ? 'Open' : 'Closed') + '</span>';
-    return '<a class="mk" href="' + (IM.LINKS[m.key] || 'markets.html') + '" title="' + IM.esc(m.source) + '">' +
+    return '<a class="mk" href="' + (IM.LINKS[m.key] || '/markets') + '" title="' + IM.esc(m.source) + '">' +
       '<div class="mk-top"><span class="mk-name">' + IM.esc(m.name) + '</span><span class="mk-grp">' + IM.esc(m.group) + '</span></div>' +
       '<div class="mk-px">' + IM.price(m) + '</div><div class="mk-chg">' + IM.change(m) + '</div>' + IM.spark(m.spark, up) +
       '<div class="mk-meta">' + st + '<span><span class="mk-src">' + IM.esc(src) + ' · </span>' + IM.gst(m.time) + '</span></div></a>';
   };
+  IM.NAMES = { btc: 'Bitcoin', eth: 'Ethereum', gold: 'Gold', silver: 'Silver', oil: 'Crude oil', brent: 'Brent', sp500: 'S&P 500',
+    nasdaq: 'Nasdaq', dow: 'Dow Jones', vix: 'VIX', kse100: 'KSE-100', us10y: 'US 10Y', us30y: 'US 30Y', dxy: 'US Dollar',
+    eurusd: 'EUR/USD', gbpusd: 'GBP/USD', usdjpy: 'USD/JPY', usdpkr: 'USD/PKR', usdaed: 'USD/AED', usdinr: 'USD/INR' };
   IM.skeleton = function (names) {
     return names.map(function (n) {
       return '<div class="mk"><div class="mk-top"><span class="mk-name">' + IM.esc(n) + '</span></div><div class="mk-px muted">—</div>' +
@@ -98,6 +101,8 @@
   /* Fill a .mkts grid with the given asset keys; updEl shows the refresh time */
   IM.fillMarkets = function (el, keys, updEl) {
     if (!el) return;
+    // reserve the grid's final size straight away (placeholder cards), so nothing below jumps when prices arrive
+    if (!el.children.length) el.innerHTML = IM.skeleton(keys.map(function (k) { return IM.NAMES[k] || k.toUpperCase(); }));
     function run(fresh) {
       IM.markets(fresh).then(function (d) {
         var by = {}; (d.items || []).forEach(function (m) { by[m.key] = m; });
@@ -109,6 +114,15 @@
     run(false);
     setInterval(function () { run(true); }, 60000);
   };
+
+  /* ── permanent story URL: /news/<headline>-<id>. IM.slug must match im_slug() in inc/lib.php ── */
+  IM.slug = function (text) {
+    var t = String(text || '').replace(/\n+via [^\n]+$/, '').replace(/^\s*(🚨\s*)?(BREAKING|JUST IN|UPDATE):\s*/, '')
+      .replace(/\s+/g, ' ').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (t.length > 70) { t = t.slice(0, 70); var cut = t.lastIndexOf('-'); if (cut > 30) t = t.slice(0, cut); }
+    return t || 'story';
+  };
+  IM.storyPath = function (i) { return '/news/' + IM.slug(i.text) + '-' + i.id; };
 
   /* ── wire item renderer (home + news page) ── */
   IM.wireItem = function (i) {
@@ -128,14 +142,15 @@
     var pub = i.source_image && /^https:\/\//.test(i.source_image) && i.link && (IM.storyView || !imgs.length);
     if (pub) imgs = [];
     var media = pub ? '<a class="wi-pub" href="' + IM.esc(i.link) + '" target="_blank" rel="noopener nofollow">' +
-      '<img loading="lazy" referrerpolicy="no-referrer" src="' + IM.esc(i.source_image) + '" alt="Photo for: ' + IM.esc(clean.slice(0, 90)) +
+      '<img loading="lazy" decoding="async" width="1200" height="675" referrerpolicy="no-referrer" src="' + IM.esc(i.source_image) + '" alt="Photo for: ' + IM.esc(clean.slice(0, 90)) +
       '" onerror="this.parentNode.remove()"><span>Image: ' + IM.esc(i.source || 'publisher') + '</span></a>' : imgs.length ? '<div class="wi-imgs' + (imgs.length === 1 ? ' one' : '') + '">' + imgs.map(function (u) {
-      return '<img loading="lazy" src="' + IM.API + u + '" alt="Image for: ' + IM.esc(clean.slice(0, 90)) + '">';
+      return '<img loading="lazy" decoding="async" width="1200" height="675" src="' + IM.API + u + '" alt="Image for: ' + IM.esc(clean.slice(0, 90)) + '">';
     }).join('') + '</div>' : '';
-    var page = 'https://investormind94.com/news.html' + (i.kind === 'news' && i.id ? '?id=' + encodeURIComponent(i.id) : '');
+    var story = i.kind === 'news' && i.id ? IM.storyPath(i) : null;
+    var page = 'https://investormind94.com' + (story || '/news');
     var share = 'https://x.com/intent/post?text=' + encodeURIComponent(clean.replace(/^🚨 BREAKING: |^JUST IN: /, '') + '\n\nvia @InvestorMind94') +
       '&url=' + encodeURIComponent(page);
-    var acts = (i.kind === 'news' && i.id && !IM.storyView ? '<a href="news.html?id=' + encodeURIComponent(i.id) + '">Open story →</a>' : '') +
+    var acts = (i.kind === 'news' && i.id && !IM.storyView ? '<a href="' + story + '">Open story →</a>' : '') +
       (i.link ? '<a href="' + IM.esc(i.link) + '" target="_blank" rel="noopener nofollow">Read the full article at ' + IM.esc(i.source || 'the source') + ' ↗</a>' : '') +
       '<a href="' + share + '" target="_blank" rel="noopener">Share on 𝕏</a>';
     var sum = i.summary ? '<p class="wi-sum">' + IM.esc(i.summary) + '</p>' : '';
@@ -189,17 +204,17 @@
       ((r[1] || {}).items || []).forEach(function (m) { by[m.key] = m; });
       if (nf) {
         var top = fo && fo.outcomes && fo.outcomes.length && fo.meeting === nf.date ? fo.outcomes.slice().sort(function (a, b) { return b.probability - a.probability; })[0] : null;
-        h += '<a class="stat stat-link" href="macro.html#fed"><div class="stat-l">Next Fed decision</div><div class="stat-v">' + IM.dur(nf.ms / 60000) + '</div>' +
+        h += '<a class="stat stat-link" href="/macro#fed"><div class="stat-l">Next Fed decision</div><div class="stat-v">' + IM.dur(nf.ms / 60000) + '</div>' +
           '<div class="stat-s">' + IM.fomcLabel(nf) + (top ? ' · ' + IM.esc(top.label) + ' ' + top.probability.toFixed(0) + '%' : '') + '</div></a>';
       }
       var f = d.fear_greed;
-      if (f) h += '<a class="stat stat-link" href="crypto.html#sentiment-sec"><div class="stat-l">Crypto Fear &amp; Greed</div><div class="stat-v">' + f.value + ' <span class="muted" style="font-size:15px">' + IM.esc(f.label) + '</span></div>' +
+      if (f) h += '<a class="stat stat-link" href="/crypto#sentiment-sec"><div class="stat-l">Crypto Fear &amp; Greed</div><div class="stat-v">' + f.value + ' <span class="muted" style="font-size:15px">' + IM.esc(f.label) + '</span></div>' +
         '<div class="gauge"><i style="left:' + f.value + '%"></i></div><div class="stat-s">alternative.me · daily</div></a>';
       var v = by.vix;
-      if (v) h += '<a class="stat stat-link" href="stocks.html"><div class="stat-l">VIX volatility</div><div class="stat-v">' + IM.fmt(v.price, 2) + ' <span class="muted" style="font-size:15px">' + IM.vixLevel(v.price) + '</span></div>' +
+      if (v) h += '<a class="stat stat-link" href="/stocks"><div class="stat-l">VIX volatility</div><div class="stat-v">' + IM.fmt(v.price, 2) + ' <span class="muted" style="font-size:15px">' + IM.vixLevel(v.price) + '</span></div>' +
         '<div class="stat-s">' + IM.pct(v.change_pct) + ' · Yahoo, delayed</div></a>';
       var g = d.crypto_global;
-      if (g) h += '<a class="stat stat-link" href="crypto.html"><div class="stat-l">Bitcoin dominance</div><div class="stat-v">' + g.btc_dominance.toFixed(1) + '%</div>' +
+      if (g) h += '<a class="stat stat-link" href="/crypto"><div class="stat-l">Bitcoin dominance</div><div class="stat-v">' + g.btc_dominance.toFixed(1) + '%</div>' +
         '<div class="stat-s">' + (g.eth_dominance != null ? 'ETH ' + g.eth_dominance.toFixed(1) + '% · ' : '') + IM.esc(g.source || 'CoinGecko') + '</div></a>';
       el.innerHTML = h || '<p class="muted">Sentiment data is reconnecting…</p>';
     });
@@ -247,7 +262,7 @@
       var by = {}; (d.items || []).forEach(function (m) { by[m.key] = m; });
       var html = TICK.filter(function (k) { return by[k]; }).map(function (k) {
         var m = by[k];
-        return '<a class="tk" href="' + (IM.LINKS[k] || 'markets.html') + '">' + IM.esc(m.name) + ' <b>' + IM.price(m) + '</b> ' + IM.change(m) + '</a>';
+        return '<a class="tk" href="' + (IM.LINKS[k] || '/markets') + '">' + IM.esc(m.name) + ' <b>' + IM.price(m) + '</b> ' + IM.change(m) + '</a>';
       }).join('');
       if (html) tr.innerHTML = html + html;      /* doubled for a seamless loop */
     }).catch(function () { tr.innerHTML = '<span class="tk">Live prices reconnecting…</span>'; });
@@ -272,26 +287,26 @@
     var o = mnav.classList.toggle('open');
     burger.setAttribute('aria-expanded', o ? 'true' : 'false');
   });
-  var here = location.pathname.split('/').pop() || 'index.html';
+  var here = '/' + (location.pathname.split('/').filter(Boolean)[0] || '').replace(/\.html$/, '').replace(/^index$/, '');
   document.querySelectorAll('.menu a, .dd a').forEach(function (a) {
     if (a.getAttribute('href') === here) a.classList.add('active');
   });
 
   /* ── search: markets, coins and pages ── */
   var INDEX = [
-    ['Bitcoin BTC', 'crypto.html', 'Crypto'], ['Ethereum ETH', 'crypto.html', 'Crypto'], ['Top 10 crypto rankings', 'crypto.html', 'Crypto'],
-    ['Crypto Fear & Greed index', 'crypto.html#sentiment', 'Crypto'], ['Bitcoin dominance', 'crypto.html#sentiment', 'Crypto'],
-    ['Gold XAU', 'gold.html', 'Commodities'], ['Silver XAG', 'gold.html', 'Commodities'], ['Crude oil WTI Brent', 'gold.html', 'Commodities'],
-    ['S&P 500 SPX', 'stocks.html', 'US stocks'], ['Nasdaq', 'stocks.html', 'US stocks'], ['Dow Jones', 'stocks.html', 'US stocks'], ['VIX volatility', 'stocks.html', 'US stocks'],
-    ['Nvidia NVDA', 'stocks.html#megacaps', 'US stocks'], ['Apple AAPL', 'stocks.html#megacaps', 'US stocks'], ['Microsoft MSFT', 'stocks.html#megacaps', 'US stocks'],
-    ['Tesla TSLA', 'stocks.html#megacaps', 'US stocks'], ['Amazon AMZN', 'stocks.html#megacaps', 'US stocks'],
-    ['KSE-100 PSX Pakistan', 'psx.html', 'Pakistan'], ['OGDC MEBL FFC LUCK PPL HBL', 'psx.html#bluechips', 'Pakistan'], ['USD/PKR rupee', 'forex.html', 'Forex'],
-    ['DFM Dubai Financial Market', 'uae.html', 'UAE'], ['ADX Abu Dhabi', 'uae.html', 'UAE'], ['Emaar ADNOC Aldar FAB IHC', 'uae.html#stocks', 'UAE'],
-    ['EUR/USD GBP/USD USD/JPY', 'forex.html', 'Forex'], ['US Dollar DXY', 'forex.html', 'Forex'], ['USD/AED dirham', 'forex.html', 'Forex'],
-    ['US 10Y Treasury yield', 'macro.html', 'Macro'], ['Fed rate odds FOMC', 'macro.html#fed', 'Macro'], ['Polymarket prediction markets', 'macro.html#odds', 'Macro'],
-    ['InvestorMind Wire news', 'news.html', 'News'], ['Economic calendar', 'calendar.html', 'Calendar'], ['Heatmaps', 'heatmaps.html', 'Tools'],
-    ['Asset screener', 'screener.html', 'Tools'], ['Financial calculators tools', 'tools.html', 'Tools'], ['Global market overview', 'markets.html', 'Markets'],
-    ['Market analysis', 'analysis.html', 'Research'], ['About InvestorMind94', 'about.html', 'Info'], ['Contact', 'contact.html', 'Info']
+    ['Bitcoin BTC', '/crypto', 'Crypto'], ['Ethereum ETH', '/crypto', 'Crypto'], ['Top 10 crypto rankings', '/crypto', 'Crypto'],
+    ['Crypto Fear & Greed index', '/crypto#sentiment', 'Crypto'], ['Bitcoin dominance', '/crypto#sentiment', 'Crypto'],
+    ['Gold XAU', '/gold', 'Commodities'], ['Silver XAG', '/gold', 'Commodities'], ['Crude oil WTI Brent', '/gold', 'Commodities'],
+    ['S&P 500 SPX', '/stocks', 'US stocks'], ['Nasdaq', '/stocks', 'US stocks'], ['Dow Jones', '/stocks', 'US stocks'], ['VIX volatility', '/stocks', 'US stocks'],
+    ['Nvidia NVDA', '/stocks#megacaps', 'US stocks'], ['Apple AAPL', '/stocks#megacaps', 'US stocks'], ['Microsoft MSFT', '/stocks#megacaps', 'US stocks'],
+    ['Tesla TSLA', '/stocks#megacaps', 'US stocks'], ['Amazon AMZN', '/stocks#megacaps', 'US stocks'],
+    ['KSE-100 PSX Pakistan', '/psx', 'Pakistan'], ['OGDC MEBL FFC LUCK PPL HBL', '/psx#bluechips', 'Pakistan'], ['USD/PKR rupee', '/forex', 'Forex'],
+    ['DFM Dubai Financial Market', '/uae', 'UAE'], ['ADX Abu Dhabi', '/uae', 'UAE'], ['Emaar ADNOC Aldar FAB IHC', '/uae#stocks', 'UAE'],
+    ['EUR/USD GBP/USD USD/JPY', '/forex', 'Forex'], ['US Dollar DXY', '/forex', 'Forex'], ['USD/AED dirham', '/forex', 'Forex'],
+    ['US 10Y Treasury yield', '/macro', 'Macro'], ['Fed rate odds FOMC', '/macro#fed', 'Macro'], ['Polymarket prediction markets', '/macro#odds', 'Macro'],
+    ['InvestorMind Wire news', '/news', 'News'], ['Economic calendar', '/calendar', 'Calendar'], ['Heatmaps', '/heatmaps', 'Tools'],
+    ['Asset screener', '/screener', 'Tools'], ['Financial calculators tools', '/tools', 'Tools'], ['Global market overview', '/markets', 'Markets'],
+    ['Market analysis', '/analysis', 'Research'], ['About InvestorMind94', '/about', 'Info'], ['Contact', '/contact', 'Info']
   ];
   var sBox = document.getElementById('search'), sIn = document.getElementById('search-in'), sRes = document.getElementById('search-res');
   function openSearch() { if (!sBox) return; sBox.classList.add('open'); sIn.value = ''; renderSearch(''); setTimeout(function () { sIn.focus(); }, 30); }
@@ -339,7 +354,7 @@
     el.dataset.failed = '1';
     var link = el.dataset.fallback || 'https://www.tradingview.com/';
     el.innerHTML = '<div class="tv-fallback">This chart could not load right now. <a href="' + link + '" target="_blank" rel="noopener">Open it on TradingView ↗</a></div>';
-    el.style.height = 'auto';
+    // keep the reserved height: the page below must not jump when a chart cannot load (e.g. blocked)
   }
   var lazy = document.querySelectorAll('.tv-lazy');
   if ('IntersectionObserver' in window) {

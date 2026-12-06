@@ -1,0 +1,71 @@
+# InvestorMind94 — clean URLs, permanent redirects, article pages, sitemaps (Package 1, Dec 2026)
+# Apache / LiteSpeed (Hostinger). Old links keep working: every legacy .html address 301-redirects to its clean URL
+# with its query string (UTM tags, ?id=) intact; old Telegram story links (news.html?id=...) go to the article page.
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# one host name: www -> investormind94.com (path and query kept)
+RewriteCond %{HTTP_HOST} ^www\.investormind94\.com$ [NC]
+RewriteRule ^ https://investormind94.com%{REQUEST_URI} [R=301,L]
+
+# never serve server-side includes, tests, internal docs or dot-files directly (/.well-known/ stays reachable)
+RewriteRule ^\.well-known/ - [L]
+RewriteRule (^|/)\. - [F]
+RewriteRule ^(inc|tests|docs|staging)(/|$) - [F]
+RewriteRule ^(?:README|CHANGELOG|LICENSE|Dockerfile|Makefile)(?:\.[a-z0-9]+)?$ - [F,NC]
+RewriteRule \.(?:env|ini|log|sql|sqlite3?|db|bak|old|swp|zip|tar|gz|pem|key)$ - [F,NC]
+
+# Consolidated transparency page; keep historical links working.
+RewriteRule ^(?:sources|editorial)(?:\.html)?/?$ /methodology [R=301,L]
+
+# legacy story links: /news.html?id=<12 hex>&utm_... -> /news/<id>?id=...&utm_... (article.php then 301s to the
+# canonical /news/<headline>-<id>, keeping utm_* and dropping id=)
+RewriteCond %{QUERY_STRING} (^|&)id=([0-9a-f]{12})(&|$)
+RewriteRule ^news\.html$ /news/%2 [R=301,L]
+
+# legacy page links: /index.html -> /, /crypto.html -> /crypto (only on the visitor's request, query kept)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.html[\s?]
+RewriteCond %{DOCUMENT_ROOT}/%1.html -f
+RewriteRule ^([a-z0-9-]+)\.html$ /$1 [R=301,L]
+
+# article pages: /news/<headline>-<id> (also /news/<id>) rendered on the server for search engines
+RewriteRule ^news/(?:[a-z0-9-]+-)?([0-9a-f]{12})/?$ /article.php?id=$1 [L,QSA]
+
+# sitemaps (generated, always current)
+RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+RewriteRule ^news-sitemap\.xml$ /news-sitemap.php [L]
+
+# clean page URLs: /crypto -> crypto.html (internal, no redirect)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)/?$ /$1.html [L]
+</IfModule>
+
+# Browser caching (Package 3). CSS/JS are versioned (?v=N in every page), so they can be cached for a year;
+# images a month; pages and generated XML only briefly so news stays current.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 5 minutes"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType application/xml "access plus 5 minutes"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>

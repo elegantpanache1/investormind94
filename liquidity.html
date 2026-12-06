@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-intel-mode="production">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="assets/analytics.js?v=3" defer></script>
+<meta name="theme-color" content="#080604">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://investormind94-bot-production.up.railway.app">
+<link rel="stylesheet" href="assets/site.css?v=8">
+
+
+<title>Fed Liquidity &amp; Treasury Yields — Balance Sheet, Net Liquidity, Yield Curve | InvestorMind94</title>
+<meta name="description" content="Federal Reserve balance sheet, Treasury General Account, reverse repo, bank reserves, M2, a same-date net liquidity proxy, the full Treasury yield curve, TIPS real yields and curve spreads — official data with dates.">
+<meta property="og:site_name" content="InvestorMind94">
+<meta property="og:title" content="Fed Liquidity &amp; Treasury Yields — Balance Sheet, Net Liquidity, Yield Curve | InvestorMind94">
+<meta property="og:description" content="Federal Reserve balance sheet, Treasury General Account, reverse repo, bank reserves, M2, a same-date net liquidity proxy, the full Treasury yield curve, TIPS real yields and curve spreads — official data with dates.">
+<meta property="og:url" content="https://investormind94.com/liquidity">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://investormind94.com/og-image-v3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@InvestorMind94">
+<meta name="twitter:title" content="Fed Liquidity &amp; Treasury Yields — Balance Sheet, Net Liquidity, Yield Curve | InvestorMind94">
+<meta name="twitter:description" content="Federal Reserve balance sheet, Treasury General Account, reverse repo, bank reserves, M2, a same-date net liquidity proxy, the full Treasury yield curve, TIPS real yields and curve spreads — official data with dates.">
+<meta name="twitter:image" content="https://investormind94.com/og-image-v3.jpg">
+<link rel="canonical" href="https://investormind94.com/liquidity">
+<link rel="stylesheet" href="assets/intel.css?v=5">
+<meta name="intel-mode" content="production">
+<meta name="intel-api" content="https://investormind94-intel-production.up.railway.app">
+<link rel="preconnect" href="https://investormind94-intel-production.up.railway.app" crossorigin>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="status" role="status" aria-label="Market hours"><div class="wrap"><span id="status-items"></span><span class="st-clock mono" id="status-clock"></span></div></div>
+<header class="nav">
+<div class="wrap nav-row">
+<a class="logo" href="/" aria-label="InvestorMind94 home"><span class="im">Investor</span><span class="m">Mind</span><sup>94</sup></a>
+<nav aria-label="Main"><ul class="menu"><li><button type="button" aria-expanded="false" aria-haspopup="true">Markets<span class="chev"></span></button><div class="dd"><a href="/markets">Global overview</a><a href="/crypto">Cryptocurrency</a><a href="/stocks">US stocks</a><a href="/psx">Pakistan PSX<small>KSE-100</small></a><a href="/uae">UAE markets<small>DFM · ADX</small></a><a href="/gold">Gold & commodities</a><a href="/forex">Forex</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">News<span class="chev"></span></button><div class="dd"><a href="/news">InvestorMind Wire<small>Live</small></a><a href="/news#crypto">Crypto news</a><a href="/news#markets">Markets & stocks</a><a href="/news#economy">Economy & Fed</a><a href="/news#geopolitics">Geopolitics</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">Research<span class="chev"></span></button><div class="dd"><a href="/macro">Macro intelligence</a><a href="/intelligence">Intelligence dashboard</a><a href="/debt-clock">US Debt Clock</a><a href="/macro#fed">Federal Reserve odds</a><a href="/macro#odds">Prediction markets</a><a href="/analysis">Market analysis</a></div></li><li><button type="button" aria-expanded="false" aria-haspopup="true">Tools<span class="chev"></span></button><div class="dd"><a href="/heatmaps">Heatmaps</a><a href="/screener">Asset screener</a><a href="/tools">Financial calculators</a></div></li><li><a href="/calendar">Calendar</a></li></ul></nav>
+<div class="nav-cta"><button class="icon-btn" type="button" data-open-search aria-label="Search markets (press /)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<a class="icon-btn" href="https://t.me/investormind_94" target="_blank" rel="noopener" aria-label="Join our Telegram channel" title="Telegram @investormind_94"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg></a>
+<a class="btn btn-gold" href="https://x.com/InvestorMind94" target="_blank" rel="noopener">Follow on 𝕏</a></div>
+<div class="mob-tools"><button class="icon-btn" type="button" data-open-search aria-label="Search markets"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>
+</div>
+<div class="ticker" aria-label="Live prices"><div class="ticker-track" id="ticker-track"><span class="tk">Loading live prices…</span></div></div>
+<div class="mnav" id="mnav"><details><summary>Markets</summary><a href="/markets">Global overview</a><a href="/crypto">Cryptocurrency</a><a href="/stocks">US stocks</a><a href="/psx">Pakistan PSX</a><a href="/uae">UAE markets</a><a href="/gold">Gold & commodities</a><a href="/forex">Forex</a></details><details><summary>News</summary><a href="/news">InvestorMind Wire</a><a href="/news#crypto">Crypto news</a><a href="/news#markets">Markets & stocks</a><a href="/news#economy">Economy & Fed</a><a href="/news#geopolitics">Geopolitics</a></details><details><summary>Research</summary><a href="/macro">Macro intelligence</a><a href="/intelligence">Intelligence dashboard</a><a href="/debt-clock">US Debt Clock</a><a href="/macro#fed">Federal Reserve odds</a><a href="/macro#odds">Prediction markets</a><a href="/analysis">Market analysis</a></details><details><summary>Tools</summary><a href="/heatmaps">Heatmaps</a><a href="/screener">Asset screener</a><a href="/tools">Financial calculators</a></details><details><summary>Calendar</summary><a href="/calendar">Economic calendar</a></details>
+<a class="mnav-x" href="https://x.com/InvestorMind94" target="_blank" rel="noopener">Follow @InvestorMind94 on 𝕏 ↗</a>
+<a class="mnav-x" href="https://t.me/investormind_94" target="_blank" rel="noopener">Join @investormind_94 on Telegram ↗</a></div>
+</header>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search"><div class="search-box">
+<input id="search-in" type="search" placeholder="Search markets, coins, stocks, pages…" autocomplete="off" aria-label="Search">
+<div class="search-res" id="search-res"></div><div class="search-hint">Press Esc to close · / to open</div></div></div>
+<main id="main">
+<section class="page-hd"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / Fed liquidity &amp; yields</div><div class="eyebrow">Intelligence</div><h1>Fed liquidity &amp; <em>yields</em></h1><p>How much money the Federal Reserve is putting into — or taking out of — the system, and what bond markets are pricing. Official Federal Reserve and Treasury data via FRED.</p></div></section><section class="sec" id="policy" data-intel style="padding-top:18px"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Policy rate</div><h2 class="h2">Fed funds <em>target range</em></h2></div></div><div class="grid2" id="l-policy"><div class="stat"><div class="stat-s">Loading official data…</div></div></div></div></section><section class="sec" id="balance-sheet" data-intel><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Fed balance sheet</div><h2 class="h2">Assets, Treasury cash &amp; <em>reverse repo</em></h2></div><span class="mono muted" style="font-size:11px">H.4.1 · weekly (Wednesday)</span></div><div class="grid4" id="l-bs"><div class="stat"><div class="stat-s">Loading official data…</div></div></div><div class="grid2" style="margin-top:16px"><div class="stat" id="l-net"><div class="stat-s">Loading…</div></div><div class="stat" id="l-money"><div class="stat-s">Loading…</div></div></div></div></section><section class="sec" id="liquidity-history"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">History</div><h2 class="h2">Liquidity <em>over time</em></h2></div></div><div class="panel"><div class="panel-body" id="l-hist"></div></div></div></section><section class="sec" id="yields" data-intel><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">Treasury yields</div><h2 class="h2">The yield <em>curve</em></h2></div><span class="mono muted" id="y-upd" style="font-size:11px"></span></div><div class="panel"><div class="panel-body" id="y-curve"><div class="chart-empty">Loading…</div></div></div><div class="grid3" id="y-spreads" style="margin-top:16px"><div class="stat"><div class="stat-s">Loading official data…</div></div></div><div class="panel" style="margin-top:16px"><div class="panel-hd"><div class="panel-title">Yields by maturity</div></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Maturity</th><th class="r">Nominal</th><th class="r">A year earlier</th><th class="r">Change</th><th class="r">Real (TIPS)</th></tr></thead><tbody id="y-tbl"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div><div class="panel-foot"><span id="y-foot">Source: Federal Reserve H.15 via FRED. Each column is one date; dates are never mixed.</span></div></div></div></section><section class="sec" id="yields-history"><div class="wrap"><div class="sec-hd"><div><div class="eyebrow">History</div><h2 class="h2">Yields &amp; spreads <em>over time</em></h2></div></div><div class="panel"><div class="panel-body" id="y-hist"></div></div></div></section><section class="sec"><div class="wrap"><p class="method" id="l-foot"></p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="logo" href="/"><span class="im">Investor</span><span class="m">Mind</span><sup>94</sup></a>
+<p class="foot-tag">Macro, crypto, gold, PSX and UAE market intelligence. Based in Dubai, UAE.</p></div>
+<div><h4>Markets</h4><ul><li><a href="/markets">Global overview</a></li><li><a href="/crypto">Crypto</a></li><li><a href="/stocks">US stocks</a></li><li><a href="/psx">Pakistan PSX</a></li><li><a href="/uae">UAE markets</a></li><li><a href="/gold">Gold &amp; commodities</a></li><li><a href="/forex">Forex</a></li></ul></div>
+<div><h4>News &amp; research</h4><ul><li><a href="/news">InvestorMind Wire</a></li><li><a href="/macro">Macro intelligence</a></li><li><a href="/intelligence">Intelligence dashboard</a></li><li><a href="/debt-clock">US Debt Clock</a></li><li><a href="/analysis">Market analysis</a></li><li><a href="/calendar">Economic calendar</a></li><li><a href="/heatmaps">Heatmaps</a></li><li><a href="/screener">Asset screener</a></li><li><a href="/tools">Calculators</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/methodology">Methodology &amp; Transparency</a></li><li><a href="https://x.com/InvestorMind94" target="_blank" rel="noopener">X / Twitter</a></li><li><a href="https://t.me/investormind_94" target="_blank" rel="noopener">Telegram</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="/disclaimer">Financial disclaimer</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of use</a></li></ul></div>
+</div>
+<div class="foot-bot"><span>© <span id="year">2026</span> InvestorMind94 · Operated by Arslan Ali Online Seller, Dubai, UAE</span>
+<p>Not financial advice — see our <a href="/disclaimer" style="color:inherit">disclaimer</a>. Crypto prices from Binance (USDT) and CoinGecko; other prices from Yahoo Finance and may be delayed. Charts by TradingView.</p></div>
+</div></footer>
+<script src="assets/site.js?v=8"></script>
+<script src="assets/intel.js?v=5"></script>
+<script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};function sw(box,opts,start,sid){box.innerHTML='<div class="sw">'+opts.map(function(o){return '<button type="button" data-s="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div><div class="swc"></div>';
+ var c=box.querySelector('.swc');function go(id){box.querySelectorAll('.sw button').forEach(function(b){b.classList.toggle('on',b.dataset.s===id);});
+  var o=opts.filter(function(x){return x[0]===id;})[0];IM.intel.historyChart(c,id,{label:o[1],sourceName:o[2],start:'5Y',onEmpty:id===start?function(){IM.intel.section(sid,false);}:null});}
+ box.querySelector('.sw').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.s);});go(start);}
+I.get('/v1/liquidity').then(function(d){
+ var p=d.policy||{},lo=p.target_low,hi=p.target_high,rng;
+ if(lo&&hi&&lo.value!=null&&hi.value!=null&&lo.date===hi.date)rng='<div class="stat"><div class="stat-l">Target range</div><div class="stat-v">'+lo.value.toFixed(2)+'% – '+hi.value.toFixed(2)+'%</div><div class="stat-s">'+I.badge(lo.status)+' As of '+IM.esc(I.date(lo.date))+' · <a class="src" href="'+IM.esc(lo.source_url)+'" target="_blank" rel="noopener">Source</a></div></div>';
+ else rng=I.card(null,{label:'Target range'});
+ $('l-policy').innerHTML=rng+I.card(p.effr,{label:'Effective fed funds rate'});
+ var b=d.balance_sheet||[];
+ $('l-bs').innerHTML=I.card(b[0],{label:'Fed total assets'})+I.card(b[1],{label:'Bank reserves'})+I.card(b[2],{label:'Treasury General Account'})+I.card(b[3],{label:'Overnight reverse repo'});
+ I.section('policy',I.has([p.effr,lo]));I.section('balance-sheet',I.has(b));
+ var n=d.net_liquidity;
+ if(n&&n.status!=='unavailable'){var c=n.components||{};
+  $('l-net').innerHTML='<div class="stat-l">Net liquidity proxy '+I.badge(n.status)+'</div><div class="stat-v">'+IM.big(n.value)+'</div>'+
+   '<div class="stat-s">Week of '+IM.esc(I.date(n.date))+': assets '+IM.big(c.fed_assets)+' − TGA '+IM.big(c.tga)+' − RRP '+IM.big(c.on_rrp)+'</div><div class="stat-s">'+IM.esc(n.method)+'</div>';}
+ else $('l-net').innerHTML='<div class="stat-l">Net liquidity proxy</div><div class="stat-v muted">—</div><div class="stat-s">'+I.badge('unavailable')+' Not available yet</div>';
+ var m=d.money||[];
+ $('l-money').innerHTML=m[0]&&m[0].status!=='unavailable'?'<div class="stat-l">M2 money supply '+I.badge(m[0].status)+'</div><div class="stat-v">'+IM.big(m[0].value)+'</div><div class="stat-s">'+IM.esc(I.date(m[0].date,'monthly'))+
+   (m[1]&&m[1].value!=null?' · '+(m[1].value>=0?'+':'')+m[1].value.toFixed(1)+'% vs a year earlier '+I.badge(m[1].status):'')+'</div>':'<div class="stat-l">M2 money supply</div><div class="stat-v muted">—</div><div class="stat-s">'+I.badge('unavailable')+' Not available yet</div>';
+ I.footer($('l-foot'),d);
+}).catch(function(){['l-policy','l-bs'].forEach(function(id){I.waiting($(id));});['policy','balance-sheet'].forEach(function(id){I.section(id,false);});['l-net','l-money'].forEach(function(id){$(id).innerHTML='<div class="stat-s">'+I.badge('unavailable')+' Not available yet</div>';});});
+I.get('/v1/yields').then(function(y){
+ I.curve($('y-curve'),y.nominal,y.nominal_year_ago);I.section('yields',!!y.nominal);
+ if(y.nominal)$('y-upd').textContent='Curve as of '+I.date(y.nominal.date);
+ var s=y.spreads||[];$('y-spreads').innerHTML=s.length?s.map(function(x){return I.card(x,{label:x.name+(x.value<0?' (inverted)':'')});}).join('')+
+  '<div class="stat"><div class="stat-l">Reading spreads</div><div class="stat-s" style="line-height:1.6">A negative spread (inverted curve) has preceded past US recessions, but timing varies widely.</div></div>':'';
+ if(!s.length)I.waiting($('y-spreads'));
+ var nw=y.nominal,ag=y.nominal_year_ago,rl=y.real,h='';
+ if(nw){nw.tenors.forEach(function(t,i){var a=ag?ag.values[i]:null,ri=rl?rl.tenors.indexOf(t):-1,r=ri>=0?rl.values[ri]:null,v=nw.values[i];
+  h+='<tr><td>'+t.toUpperCase()+'</td><td class="r mono">'+v.toFixed(2)+'%</td><td class="r mono">'+(a!=null?a.toFixed(2)+'%':'—')+'</td><td class="r mono '+(a==null?'':(v-a>=0?'up':'dn'))+'">'+(a!=null?((v-a)>=0?'+':'−')+Math.abs(Math.round((v-a)*100))+' bps':'—')+'</td><td class="r mono">'+(r!=null?r.toFixed(2)+'%':'—')+'</td></tr>';});
+  $('y-foot').textContent='Source: Federal Reserve H.15 via FRED. Nominal '+I.date(nw.date)+(ag?'; a year earlier '+I.date(ag.date):'')+(rl?'; real yields '+I.date(rl.date):'')+'. Each column is one date.';}
+ $('y-tbl').innerHTML=h||'<tr><td colspan="5" class="empty">Not available yet.</td></tr>';
+}).catch(function(){I.curve($('y-curve'),null);I.section('yields',false);I.waiting($('y-spreads'));$('y-tbl').innerHTML='<tr><td colspan="5" class="empty">Not available yet.</td></tr>';});
+sw($('l-hist'),[['fed_assets','Fed assets','Federal Reserve H.4.1 via FRED'],['tga','TGA','Federal Reserve H.4.1 via FRED'],['on_rrp','Reverse repo','Federal Reserve Bank of New York via FRED'],['bank_reserves','Bank reserves','Federal Reserve H.4.1 via FRED'],['m2','M2','Federal Reserve H.6 via FRED']],'fed_assets','liquidity-history');
+sw($('y-hist'),[['y_10y','10Y','Federal Reserve H.15 via FRED'],['y_2y','2Y','Federal Reserve H.15 via FRED'],['y_30y','30Y','Federal Reserve H.15 via FRED'],['spread_10y2y','10Y − 2Y','Federal Reserve Bank of St. Louis (FRED)'],['spread_10y3m','10Y − 3M','Federal Reserve Bank of St. Louis (FRED)'],['r_10y','10Y real','Federal Reserve H.15 via FRED']],'y_10y','yields-history');
+})();</script>
+</body>
+</html>
