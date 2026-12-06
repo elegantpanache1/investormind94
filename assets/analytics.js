@@ -42,13 +42,16 @@
   function store(v) { try { if (v === undefined) return localStorage.getItem(KEY); localStorage.setItem(KEY, v); } catch (e) { return null; } }
 
   /* ── what to send ─────────────────────────────────────── */
-  var file = (path.split('/').pop() || 'index.html').toLowerCase();
+  // clean URLs (/crypto, /news/<headline>-<id>) and legacy ones (/crypto.html) map to the same page names
+  var segs = path.toLowerCase().split('/').filter(Boolean);
+  var storyId = segs[0] === 'news' && segs[1] ? (segs[1].match(/([0-9a-f]{12})$/) || [])[1] : null;
+  var file = storyId ? 'news.html' : (segs[segs.length - 1] || 'index.html').replace(/\.html$/, '') + '.html';
   var GROUPS = [
     [/^(macro|intelligence|liquidity|central-bank|overview|data-sources)[\w-]*\.html$/, 'Market intelligence'],
     [/^heatmaps?[\w-]*\.html$/, 'Heatmaps'],
     [/^debt[\w-]*\.html$/, 'US Debt Clock'],
     [/^calendar[\w-]*\.html$/, 'Economic calendar'],
-    [/^news\.html$/, params.get('id') ? 'News story' : 'News'],
+    [/^news\.html$/, storyId || params.get('id') ? 'News story' : 'News'],
     [/^(markets|crypto|stocks|psx|uae|gold|forex|screener)\.html$/, 'Markets'],
     [/^tools\.html$/, 'Tools'],
     [/^analysis\.html$/, 'Research'],
@@ -80,7 +83,7 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
     gtag('js', new Date());
-    var story = group === 'News story';
+    var story = group === 'News story' && !storyId;     // /news/<headline>-<id> is rendered on the server
     var cfg = {
       page_location: cleanLocation(), content_group: group,
       allow_google_signals: false, allow_ad_personalization_signals: false,
