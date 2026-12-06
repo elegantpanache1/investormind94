@@ -14,10 +14,10 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.investormind94\.com$ [NC]
 RewriteRule ^ https://investormind94.com%{REQUEST_URI} [R=301,L]
 
-# never serve server-side includes, tests or dot-files directly (/.well-known/ stays reachable)
+# never serve server-side includes, tests, internal docs or dot-files directly (/.well-known/ stays reachable)
 RewriteRule ^\.well-known/ - [L]
 RewriteRule (^|/)\. - [F]
-RewriteRule ^(inc|tests)/ - [F]
+RewriteRule ^(inc|tests|docs)/ - [F]
 
 # legacy story links: /news.html?id=<12 hex>&utm_... -> /news/<id>?id=...&utm_... (article.php then 301s to the
 # canonical /news/<headline>-<id>, keeping utm_* and dropping id=)

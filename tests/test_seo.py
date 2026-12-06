@@ -78,7 +78,8 @@ r = get('/news/ffffffffffff')
 check('Price alerts are not article pages (404)', r.status_code == 404)
 r = get('/no-such-page')
 check('Missing page -> real 404 status with the branded 404 page', r.status_code == 404 and 'Page <em>not found</em>' in r.text)
-check('Server code and templates not downloadable', get('/inc/lib.php').status_code == 403 and get('/.htaccess').status_code == 403)
+check('Server code, templates, tests and internal docs not downloadable', get('/inc/lib.php').status_code == 403 and get('/.htaccess').status_code == 403
+      and get('/docs/HOSTINGER_CHECKLIST.md').status_code == 403 and get('/tests/test_seo.py').status_code == 403)
 r = get('/crypto', host='www.investormind94.com')
 check('www -> 301 investormind94.com', r.status_code == 301 and loc(r) == 'https://investormind94.com/crypto', loc(r))
 
