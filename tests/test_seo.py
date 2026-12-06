@@ -59,7 +59,7 @@ check('Valid NewsArticle structured data (headline, datePublished, dateModified,
 check('Attribution: source named and linked to the original article', 'Source: <strong>Business Recorder</strong>' in html
       and 'href="https://www.brecorder.com/x"' in html and 'Read the full article at Business Recorder' in html)
 check('Same site shell: navigation, footer, cookie consent/analytics script, site.js',
-      '<header' in html and '<footer class="foot">' in html and 'assets/analytics.js?v=2' in html and 'assets/site.js?v=8' in html
+      '<header' in html and '<footer class="foot">' in html and re.search(r'assets/analytics\.js\?v=\d+', html) and re.search(r'assets/site\.js\?v=\d+', html)
       and '<base href="/">' in html)
 check('Internal linking: related stories link to article URLs', re.search(r'<ul class="story-rel"><li><a href="https://investormind94\.com/news/[a-z0-9-]+-[0-9a-f]{12}"', html))
 r = get('/news/wrong-slug-4e5ee38ffa72?utm_source=x')

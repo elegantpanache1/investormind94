@@ -47,7 +47,7 @@
   var storyId = segs[0] === 'news' && segs[1] ? (segs[1].match(/([0-9a-f]{12})$/) || [])[1] : null;
   var file = storyId ? 'news.html' : (segs[segs.length - 1] || 'index.html').replace(/\.html$/, '') + '.html';
   var GROUPS = [
-    [/^(macro|intelligence|liquidity|central-bank|overview|data-sources)[\w-]*\.html$/, 'Market intelligence'],
+    [/^(macro|intelligence|liquidity|central-bank|overview|data-sources|sources|economy)[\w-]*\.html$/, 'Market intelligence'],
     [/^heatmaps?[\w-]*\.html$/, 'Heatmaps'],
     [/^debt[\w-]*\.html$/, 'US Debt Clock'],
     [/^calendar[\w-]*\.html$/, 'Economic calendar'],
