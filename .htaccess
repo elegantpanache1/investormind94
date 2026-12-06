@@ -17,7 +17,9 @@ RewriteRule ^ https://investormind94.com%{REQUEST_URI} [R=301,L]
 # never serve server-side includes, tests, internal docs or dot-files directly (/.well-known/ stays reachable)
 RewriteRule ^\.well-known/ - [L]
 RewriteRule (^|/)\. - [F]
-RewriteRule ^(inc|tests|docs)/ - [F]
+RewriteRule ^(inc|tests|docs|staging)(/|$) - [F]
+RewriteRule ^(?:README|CHANGELOG|LICENSE|Dockerfile|Makefile)(?:\.[a-z0-9]+)?$ - [F,NC]
+RewriteRule \.(?:env|ini|log|sql|sqlite3?|db|bak|old|swp|zip|tar|gz|pem|key)$ - [F,NC]
 
 # Consolidated transparency page; keep historical links working.
 RewriteRule ^(?:sources|editorial)(?:\.html)?/?$ /methodology [R=301,L]
