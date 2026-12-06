@@ -1,0 +1,31 @@
+name: Public website release smoke check
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  public-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check production routes and redirects (read-only)
+        run: |
+          set -e
+          base=https://investormind94.com
+          for p in / /crypto /news /debt-clock /debt /liquidity /central-banks /intelligence /methodology /sitemap.xml /news-sitemap.xml; do
+            status=$(curl -sS --max-time 15 -o /tmp/im94-response -w '%{http_code}' "$base$p")
+            echo "$p $status"
+            test "$status" = 200
+            if [ "$p" = /debt-clock ]; then grep -qi 'Live estimate' /tmp/im94-response; fi
+            if [ "$p" = /news-sitemap.xml ]; then grep -q 'news-sitemap' /tmp/im94-response; fi
+          done
+          for p in /crypto.html /sources /editorial; do
+            status=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "$base$p")
+            echo "$p $status"
+            test "$status" = 301
+          done
+          for p in /inc/lib.php /tests/test_seo.py /docs/HOSTINGER_CHECKLIST.md; do
+            status=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "$base$p")
+            echo "$p $status"
+            test "$status" = 403
+          done
