@@ -8,7 +8,7 @@ $pages = ['index' => ['', 'hourly', '1.0'], 'news' => ['news', 'always', '0.9'],
           'uae' => ['uae', 'hourly', '0.8'], 'gold' => ['gold', 'hourly', '0.8'], 'forex' => ['forex', 'hourly', '0.7'],
           'macro' => ['macro', 'daily', '0.8'], 'intelligence' => ['intelligence', 'daily', '0.8'], 'debt-clock' => ['debt-clock', 'daily', '0.8'],
           'debt' => ['debt', 'daily', '0.7'], 'liquidity' => ['liquidity', 'weekly', '0.7'], 'central-banks' => ['central-banks', 'weekly', '0.6'],
-          'sources' => ['sources', 'monthly', '0.4'], 'editorial' => ['editorial', 'monthly', '0.3'], 'heatmaps' => ['heatmaps', 'daily', '0.7'], 'screener' => ['screener', 'weekly', '0.6'],
+          'methodology' => ['methodology', 'monthly', '0.4'], 'heatmaps' => ['heatmaps', 'daily', '0.7'], 'screener' => ['screener', 'weekly', '0.6'],
           'calendar' => ['calendar', 'daily', '0.7'], 'analysis' => ['analysis', 'weekly', '0.6'], 'tools' => ['tools', 'weekly', '0.7'],
           'about' => ['about', 'monthly', '0.4'], 'contact' => ['contact', 'monthly', '0.3'], 'disclaimer' => ['disclaimer', 'yearly', '0.2'],
           'privacy' => ['privacy', 'yearly', '0.2'], 'terms' => ['terms', 'yearly', '0.2'], 'data-deletion' => ['data-deletion', 'yearly', '0.1']];

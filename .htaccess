@@ -19,6 +19,9 @@ RewriteRule ^\.well-known/ - [L]
 RewriteRule (^|/)\. - [F]
 RewriteRule ^(inc|tests|docs)/ - [F]
 
+# Consolidated transparency page; keep historical links working.
+RewriteRule ^(?:sources|editorial)(?:\.html)?/?$ /methodology [R=301,L]
+
 # legacy story links: /news.html?id=<12 hex>&utm_... -> /news/<id>?id=...&utm_... (article.php then 301s to the
 # canonical /news/<headline>-<id>, keeping utm_* and dropping id=)
 RewriteCond %{QUERY_STRING} (^|&)id=([0-9a-f]{12})(&|$)
