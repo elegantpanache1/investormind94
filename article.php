@@ -29,7 +29,8 @@ $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
 $keep = array_filter($_GET, function ($v, $k) { return preg_match('/^utm_(source|medium|campaign|content|term)$/', $k); }, ARRAY_FILTER_USE_BOTH);
 parse_str((string)parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY), $orig_q);
 if ($path !== parse_url($canonical, PHP_URL_PATH) || array_key_exists('id', $orig_q)) {
-    header('Location: ' . $canonical . ($keep ? '?' . http_build_query($keep) : ''), true, 301);
+    // Keep test redirects inside staging; canonical metadata remains production-oriented.
+    header('Location: ' . parse_url($canonical, PHP_URL_PATH) . ($keep ? '?' . http_build_query($keep) : ''), true, 301);
     exit;
 }
 
