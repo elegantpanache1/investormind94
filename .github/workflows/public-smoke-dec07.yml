@@ -17,7 +17,7 @@ jobs:
             echo "$p $status"
             test "$status" = 200
             if [ "$p" = /debt-clock ]; then grep -qi 'Live estimate' /tmp/im94-response; fi
-            if [ "$p" = /news-sitemap.xml ]; then grep -q 'news-sitemap' /tmp/im94-response; fi
+            if [ "$p" = /news-sitemap.xml ]; then python3 -c 'import xml.etree.ElementTree as E; assert E.parse("/tmp/im94-response").getroot().tag.endswith("urlset")'; fi
           done
           for p in /crypto.html /sources /editorial; do
             status=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "$base$p")
