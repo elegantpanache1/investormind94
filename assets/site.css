@@ -109,7 +109,7 @@ button,input{font:inherit;color:inherit}
 .page-hd h1{font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:700;text-wrap:balance}
 .page-hd p{color:var(--muted2);max-width:68ch;margin-top:10px;font-size:16px}
 .crumbs{font:500 11px var(--mono);color:var(--muted);margin-bottom:12px;letter-spacing:.06em}
-.crumbs a{color:var(--muted2);text-decoration:none}
+.crumbs a{color:var(--muted2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(201,166,70,.5)}
 
 /* ── Panels ── */
 .panel{background:var(--card);border:1px solid var(--rule2);border-radius:14px;overflow:hidden}
@@ -244,3 +244,8 @@ a.stat-link:hover{border-color:var(--gold3)}
 .wi-pub{display:block;position:relative;margin-top:12px;border-radius:14px;overflow:hidden;max-width:640px;background:var(--bg3)}
 .wi-pub img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .wi-pub span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#ddd;font:500 11px var(--mono);padding:3px 7px;border-radius:4px}
+
+.tv .tv-fallback{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+.wi-imgs img,.wi-pub img{height:auto}
+.story-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.story-img figcaption{font:500 11px var(--mono);color:var(--muted);margin-top:6px}

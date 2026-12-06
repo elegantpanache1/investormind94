@@ -1,0 +1,32 @@
+{
+ "aria-required-children": {
+  "impact": "critical",
+  "pages": 3,
+  "nodes": 3,
+  "ex": ".tabs"
+ },
+ "link-in-text-block": {
+  "impact": "serious",
+  "pages": 20,
+  "nodes": 20,
+  "ex": ".crumbs > a[href=\"index.html\"]"
+ },
+ "color-contrast": {
+  "impact": "serious",
+  "pages": 1,
+  "nodes": 8,
+  "ex": ".soon-panel.tool-panel:nth-child(1) > .badge-soon.tool-badge"
+ },
+ "label": {
+  "impact": "critical",
+  "pages": 1,
+  "nodes": 5,
+  "ex": "#r-portfolio"
+ },
+ "html-has-lang": {
+  "impact": "serious",
+  "pages": 1,
+  "nodes": 1,
+  "ex": "html"
+ }
+}

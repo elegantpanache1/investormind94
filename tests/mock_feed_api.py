@@ -15,8 +15,12 @@ ITEMS = [
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path); q = parse_qs(u.query)
-        if u.path != '/api/feed.json' or 'down' in sys.argv:
+        if 'down' in sys.argv:
             self.send_response(503); self.end_headers(); return
+        if u.path != '/api/feed.json':
+            b = json.dumps({'updated': now, 'items': []}).encode()
+            self.send_response(200); self.send_header('Content-Type', 'application/json')
+            self.send_header('Access-Control-Allow-Origin', '*'); self.end_headers(); self.wfile.write(b); return
         it = ITEMS
         if 'id' in q: it = [i for i in it if i['id'] == q['id'][0]]
         if 'kind' in q: it = [i for i in it if i['kind'] == q['kind'][0]]

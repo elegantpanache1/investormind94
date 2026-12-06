@@ -89,6 +89,9 @@
       '<div class="mk-px">' + IM.price(m) + '</div><div class="mk-chg">' + IM.change(m) + '</div>' + IM.spark(m.spark, up) +
       '<div class="mk-meta">' + st + '<span><span class="mk-src">' + IM.esc(src) + ' · </span>' + IM.gst(m.time) + '</span></div></a>';
   };
+  IM.NAMES = { btc: 'Bitcoin', eth: 'Ethereum', gold: 'Gold', silver: 'Silver', oil: 'Crude oil', brent: 'Brent', sp500: 'S&P 500',
+    nasdaq: 'Nasdaq', dow: 'Dow Jones', vix: 'VIX', kse100: 'KSE-100', us10y: 'US 10Y', us30y: 'US 30Y', dxy: 'US Dollar',
+    eurusd: 'EUR/USD', gbpusd: 'GBP/USD', usdjpy: 'USD/JPY', usdpkr: 'USD/PKR', usdaed: 'USD/AED', usdinr: 'USD/INR' };
   IM.skeleton = function (names) {
     return names.map(function (n) {
       return '<div class="mk"><div class="mk-top"><span class="mk-name">' + IM.esc(n) + '</span></div><div class="mk-px muted">—</div>' +
@@ -98,6 +101,8 @@
   /* Fill a .mkts grid with the given asset keys; updEl shows the refresh time */
   IM.fillMarkets = function (el, keys, updEl) {
     if (!el) return;
+    // reserve the grid's final size straight away (placeholder cards), so nothing below jumps when prices arrive
+    if (!el.children.length) el.innerHTML = IM.skeleton(keys.map(function (k) { return IM.NAMES[k] || k.toUpperCase(); }));
     function run(fresh) {
       IM.markets(fresh).then(function (d) {
         var by = {}; (d.items || []).forEach(function (m) { by[m.key] = m; });
@@ -137,9 +142,9 @@
     var pub = i.source_image && /^https:\/\//.test(i.source_image) && i.link && (IM.storyView || !imgs.length);
     if (pub) imgs = [];
     var media = pub ? '<a class="wi-pub" href="' + IM.esc(i.link) + '" target="_blank" rel="noopener nofollow">' +
-      '<img loading="lazy" referrerpolicy="no-referrer" src="' + IM.esc(i.source_image) + '" alt="Photo for: ' + IM.esc(clean.slice(0, 90)) +
+      '<img loading="lazy" decoding="async" width="1200" height="675" referrerpolicy="no-referrer" src="' + IM.esc(i.source_image) + '" alt="Photo for: ' + IM.esc(clean.slice(0, 90)) +
       '" onerror="this.parentNode.remove()"><span>Image: ' + IM.esc(i.source || 'publisher') + '</span></a>' : imgs.length ? '<div class="wi-imgs' + (imgs.length === 1 ? ' one' : '') + '">' + imgs.map(function (u) {
-      return '<img loading="lazy" src="' + IM.API + u + '" alt="Image for: ' + IM.esc(clean.slice(0, 90)) + '">';
+      return '<img loading="lazy" decoding="async" width="1200" height="675" src="' + IM.API + u + '" alt="Image for: ' + IM.esc(clean.slice(0, 90)) + '">';
     }).join('') + '</div>' : '';
     var story = i.kind === 'news' && i.id ? IM.storyPath(i) : null;
     var page = 'https://investormind94.com' + (story || '/news');
@@ -349,7 +354,7 @@
     el.dataset.failed = '1';
     var link = el.dataset.fallback || 'https://www.tradingview.com/';
     el.innerHTML = '<div class="tv-fallback">This chart could not load right now. <a href="' + link + '" target="_blank" rel="noopener">Open it on TradingView ↗</a></div>';
-    el.style.height = 'auto';
+    // keep the reserved height: the page below must not jump when a chart cannot load (e.g. blocked)
   }
   var lazy = document.querySelectorAll('.tv-lazy');
   if ('IntersectionObserver' in window) {
