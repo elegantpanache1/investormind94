@@ -1,7 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /staging/
-Disallow: /inc/
-
-Sitemap: https://investormind94.com/sitemap.xml
-Sitemap: https://investormind94.com/news-sitemap.xml
+Disallow: /
