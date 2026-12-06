@@ -30,6 +30,7 @@
     if (revealed) return;
     revealed = true;
     [].forEach.call(document.querySelectorAll('[data-intel]'), function (sec) { sec.classList.add('intel-ready'); });
+    document.documentElement.classList.add('intel-done');
   }
   function settle() { if (--pending <= 0) setTimeout(reveal, 0); }
   setTimeout(reveal, I.TIMEOUT_MS + 1000);

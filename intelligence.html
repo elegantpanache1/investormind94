@@ -28,9 +28,10 @@
 <meta name="twitter:description" content="One page with the live US debt estimate, Fed liquidity, Treasury yields, inflation, jobs and the dollar, all from official sources with dates and labels.">
 <meta name="twitter:image" content="https://investormind94.com/og-image-v3.jpg">
 <link rel="canonical" href="https://investormind94.com/intelligence">
-<link rel="stylesheet" href="assets/intel.css?v=4">
+<link rel="stylesheet" href="assets/intel.css?v=5">
 <meta name="intel-mode" content="production">
-<meta name="intel-api" content="">
+<meta name="intel-api" content="https://investormind94-intel-production.up.railway.app">
+<link rel="preconnect" href="https://investormind94-intel-production.up.railway.app" crossorigin>
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -69,7 +70,7 @@
 <p>Not financial advice — see our <a href="/disclaimer" style="color:inherit">disclaimer</a>. Crypto prices from Binance (USDT) and CoinGecko; other prices from Yahoo Finance and may be delayed. Charts by TradingView.</p></div>
 </div></footer>
 <script src="assets/site.js?v=8"></script>
-<script src="assets/intel.js?v=4"></script>
+<script src="assets/intel.js?v=5"></script>
 <script>(function(){var I=IM.intel,$=function(id){return document.getElementById(id);};
 I.debtClock($('i-clock'),{compact:true}).catch(function(){});
 I.get('/v1/yields').then(function(y){var n=y.nominal,s=y.spreads||[];if(!n)throw 0;var v={};n.tenors.forEach(function(t,i){v[t]=n.values[i];});

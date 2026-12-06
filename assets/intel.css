@@ -82,6 +82,9 @@ a.src{color:var(--gold);text-decoration:none}a.src:hover{color:var(--gold2);text
 .hm-tile{border-radius:8px;padding:12px 10px;color:#f7f1e3;display:flex;flex-direction:column;gap:3px}
 .hm-tile b{font:600 13px var(--sans)}.hm-tile span{font:700 18px var(--mono)}.hm-tile small{font:500 11px var(--mono);opacity:.85}
 
-/* production: data sections appear together once their data has settled (no layout shift) */
-html[data-intel-mode="production"] [data-intel]:not(.intel-ready){display:none}
+/* production: the page body appears in one step once every data request has settled (no layout shift).
+   Until then sections are invisible and out of the flow but keep their real width, so charts are drawn at the
+   right size for the screen; the footer waits too, so nothing visible moves when the content appears. */
+html[data-intel-mode="production"]:not(.intel-done) main > section:not(.page-hd){visibility:hidden;position:absolute;left:0;right:0}
+html[data-intel-mode="production"]:not(.intel-done) .foot{visibility:hidden}
 a.src{text-decoration:underline;text-underline-offset:2px}
